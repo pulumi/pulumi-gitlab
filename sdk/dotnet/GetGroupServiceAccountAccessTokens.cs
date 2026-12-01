@@ -44,12 +44,12 @@ namespace Pulumi.GitLab
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["tokenNames"] = .Select(token =&gt; 
-        ///         {
+        ///         ["tokenNames"] = .Select(token =&gt; {
         ///             return token.Name;
         ///         }).ToList(),
-        ///         ["activeTokens"] = .Where(token =&gt; token.Active).Select(token =&gt; 
-        ///         {
+        ///         ["activeTokens"] = .Where(token =&gt; {
+        ///             return token.Active;
+        ///         }).Select(token =&gt; {
         ///             return token;
         ///         }).ToList(),
         ///     };
@@ -92,12 +92,12 @@ namespace Pulumi.GitLab
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["tokenNames"] = .Select(token =&gt; 
-        ///         {
+        ///         ["tokenNames"] = .Select(token =&gt; {
         ///             return token.Name;
         ///         }).ToList(),
-        ///         ["activeTokens"] = .Where(token =&gt; token.Active).Select(token =&gt; 
-        ///         {
+        ///         ["activeTokens"] = .Where(token =&gt; {
+        ///             return token.Active;
+        ///         }).Select(token =&gt; {
         ///             return token;
         ///         }).ToList(),
         ///     };
@@ -140,12 +140,12 @@ namespace Pulumi.GitLab
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["tokenNames"] = .Select(token =&gt; 
-        ///         {
+        ///         ["tokenNames"] = .Select(token =&gt; {
         ///             return token.Name;
         ///         }).ToList(),
-        ///         ["activeTokens"] = .Where(token =&gt; token.Active).Select(token =&gt; 
-        ///         {
+        ///         ["activeTokens"] = .Where(token =&gt; {
+        ///             return token.Active;
+        ///         }).Select(token =&gt; {
         ///             return token;
         ///         }).ToList(),
         ///     };

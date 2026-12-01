@@ -643,6 +643,7 @@ namespace Pulumi.GitLab
         /// Whether Secret Push Detection is enabled. Requires GitLab Ultimate.
         /// </summary>
         [Output("preReceiveSecretDetectionEnabled")]
+        [Obsolete(@"The `PreReceiveSecretDetectionEnabled` attribute is deprecated. Use the `gitlab.ProjectSecuritySettings` resource's `SecretPushProtectionEnabled` attribute instead.")]
         public Output<bool> PreReceiveSecretDetectionEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -667,6 +668,7 @@ namespace Pulumi.GitLab
         /// If true, jobs can be viewed by non-project members.
         /// </summary>
         [Output("publicBuilds")]
+        [Obsolete(@"The `PublicBuilds` attribute has been deprecated in favor of `PublicJobs` and will be removed in the next major version of the provider.")]
         public Output<bool> PublicBuilds { get; private set; } = null!;
 
         /// <summary>
@@ -679,6 +681,7 @@ namespace Pulumi.GitLab
         /// Push rules for the project. Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.
         /// </summary>
         [Output("pushRules")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.")]
         public Output<Outputs.ProjectPushRules> PushRules { get; private set; } = null!;
 
         /// <summary>
@@ -1386,6 +1389,7 @@ namespace Pulumi.GitLab
         /// Whether Secret Push Detection is enabled. Requires GitLab Ultimate.
         /// </summary>
         [Input("preReceiveSecretDetectionEnabled")]
+        [Obsolete(@"The `PreReceiveSecretDetectionEnabled` attribute is deprecated. Use the `gitlab.ProjectSecuritySettings` resource's `SecretPushProtectionEnabled` attribute instead.")]
         public Input<bool>? PreReceiveSecretDetectionEnabled { get; set; }
 
         /// <summary>
@@ -1410,6 +1414,7 @@ namespace Pulumi.GitLab
         /// If true, jobs can be viewed by non-project members.
         /// </summary>
         [Input("publicBuilds")]
+        [Obsolete(@"The `PublicBuilds` attribute has been deprecated in favor of `PublicJobs` and will be removed in the next major version of the provider.")]
         public Input<bool>? PublicBuilds { get; set; }
 
         /// <summary>
@@ -1422,6 +1427,7 @@ namespace Pulumi.GitLab
         /// Push rules for the project. Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.
         /// </summary>
         [Input("pushRules")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.")]
         public Input<Inputs.ProjectPushRulesArgs>? PushRules { get; set; }
 
         /// <summary>
@@ -2098,6 +2104,7 @@ namespace Pulumi.GitLab
         /// Whether Secret Push Detection is enabled. Requires GitLab Ultimate.
         /// </summary>
         [Input("preReceiveSecretDetectionEnabled")]
+        [Obsolete(@"The `PreReceiveSecretDetectionEnabled` attribute is deprecated. Use the `gitlab.ProjectSecuritySettings` resource's `SecretPushProtectionEnabled` attribute instead.")]
         public Input<bool>? PreReceiveSecretDetectionEnabled { get; set; }
 
         /// <summary>
@@ -2122,6 +2129,7 @@ namespace Pulumi.GitLab
         /// If true, jobs can be viewed by non-project members.
         /// </summary>
         [Input("publicBuilds")]
+        [Obsolete(@"The `PublicBuilds` attribute has been deprecated in favor of `PublicJobs` and will be removed in the next major version of the provider.")]
         public Input<bool>? PublicBuilds { get; set; }
 
         /// <summary>
@@ -2134,6 +2142,7 @@ namespace Pulumi.GitLab
         /// Push rules for the project. Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.
         /// </summary>
         [Input("pushRules")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `gitlab.ProjectPushRules` instead.")]
         public Input<Inputs.ProjectPushRulesGetArgs>? PushRules { get; set; }
 
         /// <summary>

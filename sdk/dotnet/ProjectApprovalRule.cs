@@ -104,8 +104,7 @@ namespace Pulumi.GitLab
     ///         Project = "5",
     ///         Name = "Example Rule 3",
     ///         ApprovalsRequired = 3,
-    ///         UserIds = (users).Values.Select(user =&gt; 
-    ///         {
+    ///         UserIds = (users).Values.Select(user =&gt; {
     ///             return user.Id;
     ///         }).ToList(),
     ///     });
