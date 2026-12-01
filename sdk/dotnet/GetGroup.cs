@@ -120,6 +120,7 @@ namespace Pulumi.GitLab
         /// <summary>
         /// Whether developers and maintainers can push to the applicable default branch. Use `DefaultBranchProtectionDefaults` instead, to be removed in 19.0.
         /// </summary>
+        [Obsolete(@"Use `DefaultBranchProtectionDefaults` instead, to be removed in 19.0.")]
         public readonly int DefaultBranchProtection;
         /// <summary>
         /// Default protection settings applied to the default branch of new projects in this group.
@@ -140,6 +141,7 @@ namespace Pulumi.GitLab
         /// <summary>
         /// Whether email notifications are disabled for this group. Use `EmailsEnabled` instead, to be removed in 19.0.
         /// </summary>
+        [Obsolete(@"Use `EmailsEnabled` instead, to be removed in 19.0.")]
         public readonly bool EmailsDisabled;
         /// <summary>
         /// Whether email notifications are enabled for this group.
@@ -447,12 +449,16 @@ namespace Pulumi.GitLab
             CrmEnabled = crmEnabled;
             CustomAttributes = customAttributes;
             DefaultBranch = defaultBranch;
+#pragma warning disable CS0618
             DefaultBranchProtection = defaultBranchProtection;
+#pragma warning restore CS0618
             DefaultBranchProtectionDefaults = defaultBranchProtectionDefaults;
             Description = description;
             DuoAvailability = duoAvailability;
             DuoFeaturesEnabled = duoFeaturesEnabled;
+#pragma warning disable CS0618
             EmailsDisabled = emailsDisabled;
+#pragma warning restore CS0618
             EmailsEnabled = emailsEnabled;
             EnabledGitAccessProtocol = enabledGitAccessProtocol;
             ExperimentFeaturesEnabled = experimentFeaturesEnabled;

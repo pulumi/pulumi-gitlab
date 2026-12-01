@@ -195,6 +195,7 @@ namespace Pulumi.GitLab
         /// See https://docs.gitlab.com/api/groups/#options-for-default*branch*protection. Valid values are: `0`, `1`, `2`, `3`, `4`.
         /// </summary>
         [Output("defaultBranchProtection")]
+        [Obsolete(@"Deprecated in GitLab 17.0, due for removal in v5 of the API. Use DefaultBranchProtectionDefaults instead.")]
         public Output<int> DefaultBranchProtection { get; private set; } = null!;
 
         /// <summary>
@@ -533,6 +534,7 @@ namespace Pulumi.GitLab
         /// See https://docs.gitlab.com/api/groups/#options-for-default*branch*protection. Valid values are: `0`, `1`, `2`, `3`, `4`.
         /// </summary>
         [Input("defaultBranchProtection")]
+        [Obsolete(@"Deprecated in GitLab 17.0, due for removal in v5 of the API. Use DefaultBranchProtectionDefaults instead.")]
         public Input<int>? DefaultBranchProtection { get; set; }
 
         /// <summary>
@@ -817,6 +819,7 @@ namespace Pulumi.GitLab
         /// See https://docs.gitlab.com/api/groups/#options-for-default*branch*protection. Valid values are: `0`, `1`, `2`, `3`, `4`.
         /// </summary>
         [Input("defaultBranchProtection")]
+        [Obsolete(@"Deprecated in GitLab 17.0, due for removal in v5 of the API. Use DefaultBranchProtectionDefaults instead.")]
         public Input<int>? DefaultBranchProtection { get; set; }
 
         /// <summary>

@@ -12,7 +12,7 @@ The Gitlab provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/gitlab`](https://www.npmjs.com/package/@pulumi/gitlab)
 * Python: [`pulumi-gitlab`](https://pypi.org/project/pulumi-gitlab/)
 * Go: [`github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab`](https://github.com/pulumi/pulumi-gitlab)
-* .NET: [`Pulumi.Gitlab`](https://www.nuget.org/packages/Pulumi.Gitlab)
+* .NET: [`Pulumi.GitLab`](https://www.nuget.org/packages/Pulumi.GitLab)
 * Java: [`com.pulumi/gitlab`](https://central.sonatype.com/artifact/com.pulumi/gitlab)
 
 ## Overview
@@ -59,18 +59,12 @@ which are applied in the following order:
 3. (experimental) Configuration file (see <https://gitlab.com/gitlab-org/api/client-go#use-the-config-package-experimental>)
 ## Example Usage
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
+```bash
+pulumi config set --secret gitlab:token <gitlab_token>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as gitlab from "@pulumi/gitlab";
@@ -109,16 +103,6 @@ const sampleGroupProject = new gitlab.Project("sample_group_project", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
-```
-
 ```python
 import pulumi
 import pulumi_gitlab as gitlab
@@ -152,16 +136,6 @@ sample_group_project = gitlab.Project("sample_group_project",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -220,16 +194,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
-```
-
 ```go
 package main
 
@@ -300,16 +264,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
-```
-
-```yaml
 resources:
   # Add a project owned by the user
   sampleProject:
@@ -359,16 +313,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    gitlab:token:
-        value: 'TODO: var.gitlab_token'
-
-```
-
 ```java
 package generated_program;
 
@@ -506,6 +450,7 @@ resource "gitlab_project" "sample_group_project" {
 {{% /choosable %}}
 {{< /chooser >}}
 ## Configuration Reference
+### Optional
 
 - `baseUrl` (String) This is the target GitLab base API endpoint. Providing a value is a requirement when working with GitLab CE or GitLab Enterprise e.g. `https://my.gitlab.server/api/v4/`. It is optional to provide this value and it can also be sourced from the `GITLAB_BASE_URL` environment variable. The value must end with a slash.
 - `cacertFile` (String) This is a file containing the ca cert to verify the gitlab instance. This is available for use when working with GitLab CE or Gitlab Enterprise with a locally-issued or self-signed certificate chain.

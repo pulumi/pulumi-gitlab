@@ -2186,6 +2186,7 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*enabled or throttle*unauthenticated*api*enabled instead.) (**If enabled, requires**: throttle*unauthenticated*period*in*seconds and throttle*unauthenticated*requests*per*period) Enable unauthenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots).
         /// </summary>
         [Output("throttleUnauthenticatedEnabled")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebEnabled or ThrottleUnauthenticatedApiEnabled instead. (Deprecated in GitLab 14.3)")]
         public Output<bool> ThrottleUnauthenticatedEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -2246,12 +2247,14 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*period*in*seconds or throttle*unauthenticated*api*period*in*seconds instead.) Rate limit period in seconds.
         /// </summary>
         [Output("throttleUnauthenticatedPeriodInSeconds")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebPeriodInSeconds or ThrottleUnauthenticatedApiPeriodInSeconds instead. (Deprecated in GitLab 14.3)")]
         public Output<int> ThrottleUnauthenticatedPeriodInSeconds { get; private set; } = null!;
 
         /// <summary>
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*requests*per*period or throttle*unauthenticated*api*requests*per*period instead.) Maximum requests per period per IP.
         /// </summary>
         [Output("throttleUnauthenticatedRequestsPerPeriod")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebRequestsPerPeriod or ThrottleUnauthenticatedApiRequestsPerPeriod instead. (Deprecated in GitLab 14.3)")]
         public Output<int> ThrottleUnauthenticatedRequestsPerPeriod { get; private set; } = null!;
 
         /// <summary>
@@ -4942,6 +4945,7 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*enabled or throttle*unauthenticated*api*enabled instead.) (**If enabled, requires**: throttle*unauthenticated*period*in*seconds and throttle*unauthenticated*requests*per*period) Enable unauthenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots).
         /// </summary>
         [Input("throttleUnauthenticatedEnabled")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebEnabled or ThrottleUnauthenticatedApiEnabled instead. (Deprecated in GitLab 14.3)")]
         public Input<bool>? ThrottleUnauthenticatedEnabled { get; set; }
 
         /// <summary>
@@ -5002,12 +5006,14 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*period*in*seconds or throttle*unauthenticated*api*period*in*seconds instead.) Rate limit period in seconds.
         /// </summary>
         [Input("throttleUnauthenticatedPeriodInSeconds")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebPeriodInSeconds or ThrottleUnauthenticatedApiPeriodInSeconds instead. (Deprecated in GitLab 14.3)")]
         public Input<int>? ThrottleUnauthenticatedPeriodInSeconds { get; set; }
 
         /// <summary>
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*requests*per*period or throttle*unauthenticated*api*requests*per*period instead.) Maximum requests per period per IP.
         /// </summary>
         [Input("throttleUnauthenticatedRequestsPerPeriod")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebRequestsPerPeriod or ThrottleUnauthenticatedApiRequestsPerPeriod instead. (Deprecated in GitLab 14.3)")]
         public Input<int>? ThrottleUnauthenticatedRequestsPerPeriod { get; set; }
 
         /// <summary>
@@ -7658,6 +7664,7 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*enabled or throttle*unauthenticated*api*enabled instead.) (**If enabled, requires**: throttle*unauthenticated*period*in*seconds and throttle*unauthenticated*requests*per*period) Enable unauthenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots).
         /// </summary>
         [Input("throttleUnauthenticatedEnabled")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebEnabled or ThrottleUnauthenticatedApiEnabled instead. (Deprecated in GitLab 14.3)")]
         public Input<bool>? ThrottleUnauthenticatedEnabled { get; set; }
 
         /// <summary>
@@ -7718,12 +7725,14 @@ namespace Pulumi.GitLab
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*period*in*seconds or throttle*unauthenticated*api*period*in*seconds instead.) Rate limit period in seconds.
         /// </summary>
         [Input("throttleUnauthenticatedPeriodInSeconds")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebPeriodInSeconds or ThrottleUnauthenticatedApiPeriodInSeconds instead. (Deprecated in GitLab 14.3)")]
         public Input<int>? ThrottleUnauthenticatedPeriodInSeconds { get; set; }
 
         /// <summary>
         /// (Deprecated in GitLab 14.3. Use throttle*unauthenticated*web*requests*per*period or throttle*unauthenticated*api*requests*per*period instead.) Maximum requests per period per IP.
         /// </summary>
         [Input("throttleUnauthenticatedRequestsPerPeriod")]
+        [Obsolete(@"Use ThrottleUnauthenticatedWebRequestsPerPeriod or ThrottleUnauthenticatedApiRequestsPerPeriod instead. (Deprecated in GitLab 14.3)")]
         public Input<int>? ThrottleUnauthenticatedRequestsPerPeriod { get; set; }
 
         /// <summary>

@@ -28,6 +28,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// The number of approvals needed in a merge request.
         /// </summary>
+        [Obsolete(@"Use the Merge Request Approvals API instead, to be removed in 20.0.")]
         public readonly int ApprovalsBeforeMerge;
         /// <summary>
         /// Whether the project is in read-only mode (archived).
@@ -148,6 +149,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether the container registry is enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `ContainerRegistryAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool ContainerRegistryEnabled;
         /// <summary>
         /// The image prefix used by the container registry for this project.
@@ -256,6 +258,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether issues are enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `IssuesAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool IssuesEnabled;
         /// <summary>
         /// Default description template for new issues.
@@ -264,6 +267,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether jobs are enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `BuildsAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool JobsEnabled;
         /// <summary>
         /// Disable or enable the ability to keep the latest artifact for this project.
@@ -296,6 +300,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Timestamp at which the project was marked for deletion. Premium and Ultimate only.
         /// </summary>
+        [Obsolete(@"Use `MarkedForDeletionOn` instead, to be removed in 20.0.")]
         public readonly string MarkedForDeletionAt;
         /// <summary>
         /// Timestamp at which the project was marked for deletion. Premium and Ultimate only.
@@ -332,6 +337,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether merge requests are enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `MergeRequestsAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool MergeRequestsEnabled;
         /// <summary>
         /// Default description template for new merge requests.
@@ -396,6 +402,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// The namespace (group or user) ID of the project. Alias for `namespace[0].id`.
         /// </summary>
+        [Obsolete(@"Use `namespace[0].id` instead, to be removed in 20.0.")]
         public readonly int NamespaceId;
         /// <summary>
         /// Namespace of the project (parent group/s).
@@ -432,6 +439,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether packages are enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `PackageRegistryAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool PackagesEnabled;
         /// <summary>
         /// Set the GitLab Pages access level. Valid values are `Disabled`, `Private`, `Enabled`.
@@ -468,6 +476,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// If true, jobs can be viewed by non-project members. Alias for `PublicJobs`.
         /// </summary>
+        [Obsolete(@"Use `PublicJobs` instead, to be removed in 20.0.")]
         public readonly bool PublicBuilds;
         /// <summary>
         /// If true, jobs can be viewed by non-project members.
@@ -516,6 +525,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Allow only users with the Maintainer role to pass user-defined variables when triggering a pipeline.
         /// </summary>
+        [Obsolete(@"Use `CiPipelineVariablesMinimumOverrideRole` instead, to be removed in 20.0.")]
         public readonly bool RestrictUserDefinedVariables;
         /// <summary>
         /// The strategy used to automatically assign reviewers to merge requests. Valid values are `Disabled`, `CodeOwners`, `DapPowered`. Premium and Ultimate only.
@@ -560,6 +570,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether snippets are enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `SnippetsAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool SnippetsEnabled;
         /// <summary>
         /// Template used to create squash commit message in merge requests.
@@ -588,6 +599,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// The list of project topics (formerly project tags).
         /// </summary>
+        [Obsolete(@"Use `Topics` instead, to be removed in 20.0.")]
         public readonly ImmutableArray<string> TagLists;
         /// <summary>
         /// The list of topics for the project.
@@ -604,6 +616,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// The visibility of the project. Alias for `Visibility`.
         /// </summary>
+        [Obsolete(@"Use `Visibility` instead, to be removed in 20.0.")]
         public readonly string VisibilityLevel;
         /// <summary>
         /// URL that can be used to find the project in a browser.
@@ -616,6 +629,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// Whether wiki is enabled for the project.
         /// </summary>
+        [Obsolete(@"Use `WikiAccessLevel` instead, to be removed in 20.0.")]
         public readonly bool WikiEnabled;
 
         [OutputConstructor]
@@ -925,7 +939,9 @@ namespace Pulumi.GitLab.Outputs
             AllowMergeOnSkippedPipeline = allowMergeOnSkippedPipeline;
             AllowPipelineTriggerApproveDeployment = allowPipelineTriggerApproveDeployment;
             AnalyticsAccessLevel = analyticsAccessLevel;
+#pragma warning disable CS0618
             ApprovalsBeforeMerge = approvalsBeforeMerge;
+#pragma warning restore CS0618
             Archived = archived;
             AutoCancelPendingPipelines = autoCancelPendingPipelines;
             AutoDevopsDeployStrategy = autoDevopsDeployStrategy;
@@ -955,7 +971,9 @@ namespace Pulumi.GitLab.Outputs
             ComplianceFrameworks = complianceFrameworks;
             ContainerExpirationPolicies = containerExpirationPolicies;
             ContainerRegistryAccessLevel = containerRegistryAccessLevel;
+#pragma warning disable CS0618
             ContainerRegistryEnabled = containerRegistryEnabled;
+#pragma warning restore CS0618
             ContainerRegistryImagePrefix = containerRegistryImagePrefix;
             CreatedAt = createdAt;
             CreatorId = creatorId;
@@ -982,9 +1000,13 @@ namespace Pulumi.GitLab.Outputs
             InfrastructureAccessLevel = infrastructureAccessLevel;
             IssueBranchTemplate = issueBranchTemplate;
             IssuesAccessLevel = issuesAccessLevel;
+#pragma warning disable CS0618
             IssuesEnabled = issuesEnabled;
+#pragma warning restore CS0618
             IssuesTemplate = issuesTemplate;
+#pragma warning disable CS0618
             JobsEnabled = jobsEnabled;
+#pragma warning restore CS0618
             KeepLatestArtifact = keepLatestArtifact;
             LastActivityAt = lastActivityAt;
             LfsEnabled = lfsEnabled;
@@ -992,7 +1014,9 @@ namespace Pulumi.GitLab.Outputs
             Licenses = licenses;
             Links = links;
             MarkedForDeletion = markedForDeletion;
+#pragma warning disable CS0618
             MarkedForDeletionAt = markedForDeletionAt;
+#pragma warning restore CS0618
             MarkedForDeletionOn = markedForDeletionOn;
             MaxArtifactsSize = maxArtifactsSize;
             MergeCommitTemplate = mergeCommitTemplate;
@@ -1001,7 +1025,9 @@ namespace Pulumi.GitLab.Outputs
             MergeRequestTitleRegex = mergeRequestTitleRegex;
             MergeRequestTitleRegexDescription = mergeRequestTitleRegexDescription;
             MergeRequestsAccessLevel = mergeRequestsAccessLevel;
+#pragma warning disable CS0618
             MergeRequestsEnabled = mergeRequestsEnabled;
+#pragma warning restore CS0618
             MergeRequestsTemplate = mergeRequestsTemplate;
             MergeTrainEnforcement = mergeTrainEnforcement;
             MergeTrainsEnabled = mergeTrainsEnabled;
@@ -1017,7 +1043,9 @@ namespace Pulumi.GitLab.Outputs
             MrDefaultTitleTemplate = mrDefaultTitleTemplate;
             Name = name;
             NameWithNamespace = nameWithNamespace;
+#pragma warning disable CS0618
             NamespaceId = namespaceId;
+#pragma warning restore CS0618
             Namespaces = namespaces;
             OnlyAllowMergeIfAllDiscussionsAreResolved = onlyAllowMergeIfAllDiscussionsAreResolved;
             OnlyAllowMergeIfPipelineSucceeds = onlyAllowMergeIfPipelineSucceeds;
@@ -1026,7 +1054,9 @@ namespace Pulumi.GitLab.Outputs
             OperationsAccessLevel = operationsAccessLevel;
             Owners = owners;
             PackageRegistryAccessLevel = packageRegistryAccessLevel;
+#pragma warning disable CS0618
             PackagesEnabled = packagesEnabled;
+#pragma warning restore CS0618
             PagesAccessLevel = pagesAccessLevel;
             Path = path;
             PathWithNamespace = pathWithNamespace;
@@ -1035,7 +1065,9 @@ namespace Pulumi.GitLab.Outputs
             PreventMergeWithoutJiraIssue = preventMergeWithoutJiraIssue;
             PrintingMergeRequestLinkEnabled = printingMergeRequestLinkEnabled;
             ProtectMergeRequestPipelines = protectMergeRequestPipelines;
+#pragma warning disable CS0618
             PublicBuilds = publicBuilds;
+#pragma warning restore CS0618
             PublicJobs = publicJobs;
             ReadmeUrl = readmeUrl;
             ReleasesAccessLevel = releasesAccessLevel;
@@ -1047,7 +1079,9 @@ namespace Pulumi.GitLab.Outputs
             RequirementsEnabled = requirementsEnabled;
             ResolveOutdatedDiffDiscussions = resolveOutdatedDiffDiscussions;
             ResourceGroupDefaultProcessMode = resourceGroupDefaultProcessMode;
+#pragma warning disable CS0618
             RestrictUserDefinedVariables = restrictUserDefinedVariables;
+#pragma warning restore CS0618
             ReviewerAssignmentStrategy = reviewerAssignmentStrategy;
             RunnerTokenExpirationInterval = runnerTokenExpirationInterval;
             RunnersToken = runnersToken;
@@ -1058,21 +1092,29 @@ namespace Pulumi.GitLab.Outputs
             SharedRunnersEnabled = sharedRunnersEnabled;
             SharedWithGroups = sharedWithGroups;
             SnippetsAccessLevel = snippetsAccessLevel;
+#pragma warning disable CS0618
             SnippetsEnabled = snippetsEnabled;
+#pragma warning restore CS0618
             SquashCommitTemplate = squashCommitTemplate;
             SquashOption = squashOption;
             SshUrlToRepo = sshUrlToRepo;
             StarCount = starCount;
             Statistics = statistics;
             SuggestionCommitMessage = suggestionCommitMessage;
+#pragma warning disable CS0618
             TagLists = tagLists;
+#pragma warning restore CS0618
             Topics = topics;
             UpdatedAt = updatedAt;
             Visibility = visibility;
+#pragma warning disable CS0618
             VisibilityLevel = visibilityLevel;
+#pragma warning restore CS0618
             WebUrl = webUrl;
             WikiAccessLevel = wikiAccessLevel;
+#pragma warning disable CS0618
             WikiEnabled = wikiEnabled;
+#pragma warning restore CS0618
         }
     }
 }

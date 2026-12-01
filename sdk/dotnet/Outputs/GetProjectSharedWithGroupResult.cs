@@ -20,6 +20,7 @@ namespace Pulumi.GitLab.Outputs
         /// <summary>
         /// The human-readable access level name of the shared group (e.g. `Developer`, `Maintainer`). Computed from `GroupAccessLevel`.
         /// </summary>
+        [Obsolete(@"Use `GroupAccessLevel` instead, to be removed in 20.0.")]
         public readonly string GroupAccessLevelName;
         /// <summary>
         /// The full path of the group shared with.
@@ -47,7 +48,9 @@ namespace Pulumi.GitLab.Outputs
             string groupName)
         {
             GroupAccessLevel = groupAccessLevel;
+#pragma warning disable CS0618
             GroupAccessLevelName = groupAccessLevelName;
+#pragma warning restore CS0618
             GroupFullPath = groupFullPath;
             GroupId = groupId;
             GroupName = groupName;

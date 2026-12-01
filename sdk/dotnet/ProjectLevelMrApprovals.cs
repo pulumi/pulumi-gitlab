@@ -87,6 +87,7 @@ namespace Pulumi.GitLab
         /// Set to `True` to require authentication to approve merge requests. Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.
         /// </summary>
         [Output("requirePasswordToApprove")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.")]
         public Output<bool> RequirePasswordToApprove { get; private set; } = null!;
 
         /// <summary>
@@ -181,6 +182,7 @@ namespace Pulumi.GitLab
         /// Set to `True` to require authentication to approve merge requests. Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.
         /// </summary>
         [Input("requirePasswordToApprove")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.")]
         public Input<bool>? RequirePasswordToApprove { get; set; }
 
         /// <summary>
@@ -237,6 +239,7 @@ namespace Pulumi.GitLab
         /// Set to `True` to require authentication to approve merge requests. Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.
         /// </summary>
         [Input("requirePasswordToApprove")]
+        [Obsolete(@"Deprecated, to be removed in 20.0. Use `RequireReauthenticationToApprove` instead.")]
         public Input<bool>? RequirePasswordToApprove { get; set; }
 
         /// <summary>

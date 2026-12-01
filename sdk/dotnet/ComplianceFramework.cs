@@ -98,6 +98,7 @@ namespace Pulumi.GitLab
         /// Full path of the compliance pipeline configuration stored in a project repository, such as `.gitlab/.compliance-gitlab-ci.yml@compliance/hipaa`. Required format: `path/file.y[a]ml@group-name/project-name`. Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead. **Note**: Ultimate license required.
         /// </summary>
         [Output("pipelineConfigurationFullPath")]
+        [Obsolete(@"Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead.")]
         public Output<string?> PipelineConfigurationFullPath { get; private set; } = null!;
 
 
@@ -180,6 +181,7 @@ namespace Pulumi.GitLab
         /// Full path of the compliance pipeline configuration stored in a project repository, such as `.gitlab/.compliance-gitlab-ci.yml@compliance/hipaa`. Required format: `path/file.y[a]ml@group-name/project-name`. Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead. **Note**: Ultimate license required.
         /// </summary>
         [Input("pipelineConfigurationFullPath")]
+        [Obsolete(@"Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead.")]
         public Input<string>? PipelineConfigurationFullPath { get; set; }
 
         public ComplianceFrameworkArgs()
@@ -230,6 +232,7 @@ namespace Pulumi.GitLab
         /// Full path of the compliance pipeline configuration stored in a project repository, such as `.gitlab/.compliance-gitlab-ci.yml@compliance/hipaa`. Required format: `path/file.y[a]ml@group-name/project-name`. Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead. **Note**: Ultimate license required.
         /// </summary>
         [Input("pipelineConfigurationFullPath")]
+        [Obsolete(@"Deprecated in GitLab 17.4, to be removed in 20.0. Use pipeline execution policies instead.")]
         public Input<string>? PipelineConfigurationFullPath { get; set; }
 
         public ComplianceFrameworkState()
