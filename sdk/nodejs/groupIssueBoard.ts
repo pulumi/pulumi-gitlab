@@ -13,6 +13,44 @@ import * as utilities from "./utilities";
  *
  * **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as gitlab from "@pulumi/gitlab";
+ *
+ * const example = new gitlab.Group("example", {
+ *     name: "test_group",
+ *     path: "test_group",
+ *     description: "An example group",
+ * });
+ * // Basic example
+ * const basic = new gitlab.GroupIssueBoard("basic", {
+ *     group: example.id,
+ *     name: "issue board 6",
+ * });
+ * const label = new gitlab.GroupLabel("label", {
+ *     group: example.id,
+ *     name: "label-1",
+ *     color: "#FF0000",
+ * });
+ * // Example with all optional EE attributes
+ * const allAttributes = new gitlab.GroupIssueBoard("all_attributes", {
+ *     group: example.id,
+ *     name: "issue board 6",
+ *     milestoneId: 4,
+ *     labels: [label.labelId.apply(x =>String(x))],
+ * });
+ * // Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+ * const statusLists = new gitlab.GroupIssueBoard("status_lists", {
+ *     group: example.id,
+ *     name: "issue board 7",
+ *     lists: [{
+ *         statusId: 1,
+ *     }],
+ * });
+ * ```
+ *
  * ## Import
  *
  * Starting in Terraform v1.5.0, you can use an import block to import `gitlab.GroupIssueBoard`. For example:

@@ -25,6 +25,14 @@ import * as utilities from "./utilities";
  *     project: "1",
  *     url: "https://username:password@github.com/org/repository.git",
  * });
+ * // Credentials can also be set separately from the URL
+ * const bar = new gitlab.ProjectPushMirror("bar", {
+ *     project: "1",
+ *     url: "https://github.com/org/repository.git",
+ *     authMethod: "password",
+ *     authUser: "username",
+ *     authPassword: mirrorPassword,
+ * });
  * ```
  *
  * ## Import
@@ -83,6 +91,14 @@ export class ProjectPushMirror extends pulumi.CustomResource {
      */
     declare public readonly authMethod: pulumi.Output<string>;
     /**
+     * Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     */
+    declare public readonly authPassword: pulumi.Output<string | undefined>;
+    /**
+     * Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     */
+    declare public readonly authUser: pulumi.Output<string | undefined>;
+    /**
      * Determines if the mirror is enabled.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
@@ -111,7 +127,7 @@ export class ProjectPushMirror extends pulumi.CustomResource {
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      */
     declare public readonly url: pulumi.Output<string>;
 
@@ -129,6 +145,8 @@ export class ProjectPushMirror extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ProjectPushMirrorState | undefined;
             resourceInputs["authMethod"] = state?.authMethod;
+            resourceInputs["authPassword"] = state?.authPassword;
+            resourceInputs["authUser"] = state?.authUser;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["hostKeys"] = state?.hostKeys;
             resourceInputs["keepDivergentRefs"] = state?.keepDivergentRefs;
@@ -146,6 +164,8 @@ export class ProjectPushMirror extends pulumi.CustomResource {
                 throw new Error("Missing required property 'url'");
             }
             resourceInputs["authMethod"] = args?.authMethod;
+            resourceInputs["authPassword"] = args?.authPassword ? pulumi.secret(args.authPassword) : undefined;
+            resourceInputs["authUser"] = args?.authUser;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["hostKeys"] = args?.hostKeys;
             resourceInputs["keepDivergentRefs"] = args?.keepDivergentRefs;
@@ -156,7 +176,7 @@ export class ProjectPushMirror extends pulumi.CustomResource {
             resourceInputs["mirrorId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["url"] };
+        const secretOpts = { additionalSecretOutputs: ["authPassword", "url"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ProjectPushMirror.__pulumiType, name, resourceInputs, opts);
     }
@@ -170,6 +190,14 @@ export interface ProjectPushMirrorState {
      * Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
      */
     authMethod?: pulumi.Input<string | undefined>;
+    /**
+     * Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     */
+    authPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     */
+    authUser?: pulumi.Input<string | undefined>;
     /**
      * Determines if the mirror is enabled.
      */
@@ -199,7 +227,7 @@ export interface ProjectPushMirrorState {
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      */
     url?: pulumi.Input<string | undefined>;
 }
@@ -212,6 +240,14 @@ export interface ProjectPushMirrorArgs {
      * Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
      */
     authMethod?: pulumi.Input<string | undefined>;
+    /**
+     * Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     */
+    authPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     */
+    authUser?: pulumi.Input<string | undefined>;
     /**
      * Determines if the mirror is enabled.
      */
@@ -237,7 +273,7 @@ export interface ProjectPushMirrorArgs {
      */
     project: pulumi.Input<string>;
     /**
-     * The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      */
     url: pulumi.Input<string>;
 }

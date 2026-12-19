@@ -312,6 +312,9 @@ class ProjectIssueBoard(pulumi.CustomResource):
                 {
                     "milestone_id": example_project_milestone.milestone_id,
                 },
+                {
+                    "status_id": 1,
+                },
             ],
             opts = pulumi.ResourceOptions(depends_on=[example_project_membership]))
         ```
@@ -385,6 +388,9 @@ class ProjectIssueBoard(pulumi.CustomResource):
                 },
                 {
                     "milestone_id": example_project_milestone.milestone_id,
+                },
+                {
+                    "status_id": 1,
                 },
             ],
             opts = pulumi.ResourceOptions(depends_on=[example_project_membership]))

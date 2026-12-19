@@ -12,6 +12,8 @@ namespace Pulumi.GitLab
     /// <summary>
     /// The `gitlab.SystemHook` resource manages the lifecycle of a system hook.
     /// 
+    /// Use `TokenWo` and `SigningTokenWo` with an ephemeral input, together with `TokenWoVersion` and `SigningTokenWoVersion`, to keep the hook secrets out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+    /// 
     /// **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/system_hooks/)
     /// 
     /// ## Example Usage
@@ -98,7 +100,7 @@ namespace Pulumi.GitLab
         public Output<bool> RepositoryUpdateEvents { get; private set; } = null!;
 
         /// <summary>
-        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `SigningTokenWo`. This attribute persists the value in state.
         /// </summary>
         [Output("signingToken")]
         public Output<string?> SigningToken { get; private set; } = null!;
@@ -110,16 +112,42 @@ namespace Pulumi.GitLab
         public Output<bool> SigningTokenPresent { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `SigningToken`. Change `SigningTokenWoVersion` to update the remote value.
+        /// </summary>
+        [Output("signingTokenWo")]
+        public Output<string?> SigningTokenWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Non-empty change marker for `SigningTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `SigningTokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Output("signingTokenWoVersion")]
+        public Output<string?> SigningTokenWoVersion { get; private set; } = null!;
+
+        /// <summary>
         /// When true, the hook fires on new tags being pushed.
         /// </summary>
         [Output("tagPushEvents")]
         public Output<bool> TagPushEvents { get; private set; } = null!;
 
         /// <summary>
-        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `TokenWo`. This attribute persists the value in state.
         /// </summary>
         [Output("token")]
         public Output<string> Token { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Token`. Change `TokenWoVersion` to update the remote value.
+        /// </summary>
+        [Output("tokenWo")]
+        public Output<string?> TokenWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Non-empty change marker for `TokenWo`, stored in state. Change this string to publish a new token. Every update sends `TokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Output("tokenWoVersion")]
+        public Output<string?> TokenWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The hook URL.
@@ -153,7 +181,9 @@ namespace Pulumi.GitLab
                 AdditionalSecretOutputs =
                 {
                     "signingToken",
+                    "signingTokenWo",
                     "token",
+                    "tokenWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -218,7 +248,7 @@ namespace Pulumi.GitLab
         private Input<string>? _signingToken;
 
         /// <summary>
-        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `SigningTokenWo`. This attribute persists the value in state.
         /// </summary>
         public Input<string>? SigningToken
         {
@@ -230,6 +260,29 @@ namespace Pulumi.GitLab
             }
         }
 
+        [Input("signingTokenWo")]
+        private Input<string>? _signingTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `SigningToken`. Change `SigningTokenWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? SigningTokenWo
+        {
+            get => _signingTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _signingTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `SigningTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `SigningTokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("signingTokenWoVersion")]
+        public Input<string>? SigningTokenWoVersion { get; set; }
+
         /// <summary>
         /// When true, the hook fires on new tags being pushed.
         /// </summary>
@@ -240,7 +293,7 @@ namespace Pulumi.GitLab
         private Input<string>? _token;
 
         /// <summary>
-        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `TokenWo`. This attribute persists the value in state.
         /// </summary>
         public Input<string>? Token
         {
@@ -251,6 +304,29 @@ namespace Pulumi.GitLab
                 _token = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("tokenWo")]
+        private Input<string>? _tokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Token`. Change `TokenWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? TokenWo
+        {
+            get => _tokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _tokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `TokenWo`, stored in state. Change this string to publish a new token. Every update sends `TokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("tokenWoVersion")]
+        public Input<string>? TokenWoVersion { get; set; }
 
         /// <summary>
         /// The hook URL.
@@ -312,7 +388,7 @@ namespace Pulumi.GitLab
         private Input<string>? _signingToken;
 
         /// <summary>
-        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+        /// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `WebhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `SigningTokenWo`. This attribute persists the value in state.
         /// </summary>
         public Input<string>? SigningToken
         {
@@ -330,6 +406,29 @@ namespace Pulumi.GitLab
         [Input("signingTokenPresent")]
         public Input<bool>? SigningTokenPresent { get; set; }
 
+        [Input("signingTokenWo")]
+        private Input<string>? _signingTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `SigningToken`. Change `SigningTokenWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? SigningTokenWo
+        {
+            get => _signingTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _signingTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `SigningTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `SigningTokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("signingTokenWoVersion")]
+        public Input<string>? SigningTokenWoVersion { get; set; }
+
         /// <summary>
         /// When true, the hook fires on new tags being pushed.
         /// </summary>
@@ -340,7 +439,7 @@ namespace Pulumi.GitLab
         private Input<string>? _token;
 
         /// <summary>
-        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+        /// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `TokenWo`. This attribute persists the value in state.
         /// </summary>
         public Input<string>? Token
         {
@@ -351,6 +450,29 @@ namespace Pulumi.GitLab
                 _token = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("tokenWo")]
+        private Input<string>? _tokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Token`. Change `TokenWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? TokenWo
+        {
+            get => _tokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _tokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `TokenWo`, stored in state. Change this string to publish a new token. Every update sends `TokenWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("tokenWoVersion")]
+        public Input<string>? TokenWoVersion { get; set; }
 
         /// <summary>
         /// The hook URL.

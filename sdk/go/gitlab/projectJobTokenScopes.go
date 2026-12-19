@@ -20,6 +20,8 @@ import (
 //
 // > If the `enabled` property is false, any project or group will be allowed regardless of the given allowlist attributes.
 //
+// > Conflicts with the use of `ProjectFineGrainedTokenScope` when used on the same project, because this resource removes any entry not in its sets and does not manage fine-grained permissions.
+//
 // **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
 //
 // ## Example Usage

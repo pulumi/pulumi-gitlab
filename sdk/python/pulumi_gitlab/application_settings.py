@@ -42,6 +42,7 @@ class ApplicationSettingsArgs:
                  asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -169,6 +170,7 @@ class ApplicationSettingsArgs:
                  grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
                  gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -261,6 +263,7 @@ class ApplicationSettingsArgs:
                  polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
                  prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
                  prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+                 project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -297,6 +300,7 @@ class ApplicationSettingsArgs:
                  scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -420,6 +424,7 @@ class ApplicationSettingsArgs:
                  users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -449,6 +454,7 @@ class ApplicationSettingsArgs:
         :param pulumi.Input[_builtins.bool] asset_proxy_enabled: (If enabled, requires: asset*proxy*url) Enable proxying of assets. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_secret_key: Shared secret with the asset proxy server. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_url: URL of the asset proxy server. GitLab restart is required to apply changes.
+        :param pulumi.Input[_builtins.int] audit_events_api_limit: Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
         :param pulumi.Input[_builtins.bool] authorized_keys_enabled: By default, we write to the authorized_keys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
         :param pulumi.Input[_builtins.bool] auto_ban_user_on_excessive_projects_download: When enabled, users will get automatically banned from the application when they download more than the maximum number of unique projects in the time period specified by max*number*of*repository*downloads and max*number*of*repository*downloads*within*time_period respectively. Self-managed, Ultimate only.
         :param pulumi.Input[_builtins.str] auto_devops_domain: Specify a domain to use by default for every project’s Auto Review Apps and Auto Deploy stages.
@@ -576,6 +582,7 @@ class ApplicationSettingsArgs:
         :param pulumi.Input[_builtins.bool] grafana_enabled: Enable Grafana.
         :param pulumi.Input[_builtins.str] grafana_url: Grafana URL.
         :param pulumi.Input[_builtins.bool] gravatar_enabled: Enable Gravatar.
+        :param pulumi.Input[_builtins.int] group_audit_events_api_limit: Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] group_download_export_limit: Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_export_limit: Maximum number of group exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_import_limit: Maximum number of group imports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -668,6 +675,7 @@ class ApplicationSettingsArgs:
         :param pulumi.Input[_builtins.float] polling_interval_multiplier: Interval multiplier used by endpoints that perform polling. Set to 0 to disable polling.
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_author_approval: Prevent approval by merge request creator (author).
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_committers_approval: Prevent approval by committers to merge requests.
+        :param pulumi.Input[_builtins.int] project_audit_events_api_limit: Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] project_download_export_limit: Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.bool] project_export_enabled: Enable project export.
         :param pulumi.Input[_builtins.int] project_export_limit: Maximum number of project exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -704,6 +712,7 @@ class ApplicationSettingsArgs:
         :param pulumi.Input[_builtins.int] scan_execution_policies_action_limit: Maximum number of actions per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] scan_execution_policies_schedule_limit: Maximum number of type: schedule rules per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] search_rate_limit: Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
+        :param pulumi.Input[_builtins.str] search_rate_limit_allowlist_raw: Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[_builtins.int] search_rate_limit_unauthenticated: Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
         :param pulumi.Input[_builtins.bool] secret_push_protection_available: Allow projects to enable secret push protection. This does not enable secret push protection. Ultimate only.
         :param pulumi.Input[_builtins.int] security_approval_policies_limit: Maximum number of active merge request approval policies per security policy project. Maximum: 20
@@ -824,9 +833,10 @@ class ApplicationSettingsArgs:
         :param pulumi.Input[_builtins.int] users_api_limit_ssh_keys: Maximum number of requests per minute, per user or IP address. Default: 120. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_api_limit_status: Maximum number of requests per minute, per user or IP address. Default: 240. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_get_by_id_limit: Maximum number of requests per minute per user to the GET /users/:id API endpoint. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
-        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_runner_registrars: List of types which are allowed to register a GitLab Runner. Can be [], ['group'], ['project'] or ['group', 'project'].
         :param pulumi.Input[_builtins.bool] version_check_enabled: Let GitLab inform you when an update is available.
+        :param pulumi.Input[_builtins.int] virtual_registries_endpoints_api_limit: Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
         :param pulumi.Input[_builtins.int] web_hook_event_resend_limit: Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.int] web_hook_test_limit: Maximum number of webhook test requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.bool] web_ide_clientside_preview_enabled: Live Preview (allow live previews of JavaScript projects in the Web IDE using CodeSandbox Live Preview).
@@ -875,6 +885,8 @@ class ApplicationSettingsArgs:
             pulumi.set(__self__, "asset_proxy_secret_key", asset_proxy_secret_key)
         if asset_proxy_url is not None:
             pulumi.set(__self__, "asset_proxy_url", asset_proxy_url)
+        if audit_events_api_limit is not None:
+            pulumi.set(__self__, "audit_events_api_limit", audit_events_api_limit)
         if authorized_keys_enabled is not None:
             pulumi.set(__self__, "authorized_keys_enabled", authorized_keys_enabled)
         if auto_ban_user_on_excessive_projects_download is not None:
@@ -1129,6 +1141,8 @@ class ApplicationSettingsArgs:
             pulumi.set(__self__, "grafana_url", grafana_url)
         if gravatar_enabled is not None:
             pulumi.set(__self__, "gravatar_enabled", gravatar_enabled)
+        if group_audit_events_api_limit is not None:
+            pulumi.set(__self__, "group_audit_events_api_limit", group_audit_events_api_limit)
         if group_download_export_limit is not None:
             pulumi.set(__self__, "group_download_export_limit", group_download_export_limit)
         if group_export_limit is not None:
@@ -1313,6 +1327,8 @@ class ApplicationSettingsArgs:
             pulumi.set(__self__, "prevent_merge_requests_author_approval", prevent_merge_requests_author_approval)
         if prevent_merge_requests_committers_approval is not None:
             pulumi.set(__self__, "prevent_merge_requests_committers_approval", prevent_merge_requests_committers_approval)
+        if project_audit_events_api_limit is not None:
+            pulumi.set(__self__, "project_audit_events_api_limit", project_audit_events_api_limit)
         if project_download_export_limit is not None:
             pulumi.set(__self__, "project_download_export_limit", project_download_export_limit)
         if project_export_enabled is not None:
@@ -1385,6 +1401,8 @@ class ApplicationSettingsArgs:
             pulumi.set(__self__, "scan_execution_policies_schedule_limit", scan_execution_policies_schedule_limit)
         if search_rate_limit is not None:
             pulumi.set(__self__, "search_rate_limit", search_rate_limit)
+        if search_rate_limit_allowlist_raw is not None:
+            pulumi.set(__self__, "search_rate_limit_allowlist_raw", search_rate_limit_allowlist_raw)
         if search_rate_limit_unauthenticated is not None:
             pulumi.set(__self__, "search_rate_limit_unauthenticated", search_rate_limit_unauthenticated)
         if secret_push_protection_available is not None:
@@ -1640,6 +1658,8 @@ class ApplicationSettingsArgs:
             pulumi.set(__self__, "valid_runner_registrars", valid_runner_registrars)
         if version_check_enabled is not None:
             pulumi.set(__self__, "version_check_enabled", version_check_enabled)
+        if virtual_registries_endpoints_api_limit is not None:
+            pulumi.set(__self__, "virtual_registries_endpoints_api_limit", virtual_registries_endpoints_api_limit)
         if web_hook_event_resend_limit is not None:
             pulumi.set(__self__, "web_hook_event_resend_limit", web_hook_event_resend_limit)
         if web_hook_test_limit is not None:
@@ -1902,6 +1922,18 @@ class ApplicationSettingsArgs:
     @asset_proxy_url.setter
     def asset_proxy_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "asset_proxy_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="auditEventsApiLimit")
+    def audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+        """
+        return pulumi.get(self, "audit_events_api_limit")
+
+    @audit_events_api_limit.setter
+    def audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "audit_events_api_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="authorizedKeysEnabled")
@@ -3428,6 +3460,18 @@ class ApplicationSettingsArgs:
         pulumi.set(self, "gravatar_enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="groupAuditEventsApiLimit")
+    def group_audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "group_audit_events_api_limit")
+
+    @group_audit_events_api_limit.setter
+    def group_audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_audit_events_api_limit", value)
+
+    @_builtins.property
     @pulumi.getter(name="groupDownloadExportLimit")
     def group_download_export_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -4532,6 +4576,18 @@ class ApplicationSettingsArgs:
         pulumi.set(self, "prevent_merge_requests_committers_approval", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectAuditEventsApiLimit")
+    def project_audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "project_audit_events_api_limit")
+
+    @project_audit_events_api_limit.setter
+    def project_audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "project_audit_events_api_limit", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectDownloadExportLimit")
     def project_download_export_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -4962,6 +5018,18 @@ class ApplicationSettingsArgs:
     @search_rate_limit.setter
     def search_rate_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "search_rate_limit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchRateLimitAllowlistRaw")
+    def search_rate_limit_allowlist_raw(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+        """
+        return pulumi.get(self, "search_rate_limit_allowlist_raw")
+
+    @search_rate_limit_allowlist_raw.setter
+    def search_rate_limit_allowlist_raw(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "search_rate_limit_allowlist_raw", value)
 
     @_builtins.property
     @pulumi.getter(name="searchRateLimitUnauthenticated")
@@ -6410,7 +6478,7 @@ class ApplicationSettingsArgs:
     @pulumi.getter(name="usersGetByIdLimitAllowlistRaw")
     def users_get_by_id_limit_allowlist_raw(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         """
         return pulumi.get(self, "users_get_by_id_limit_allowlist_raw")
 
@@ -6441,6 +6509,18 @@ class ApplicationSettingsArgs:
     @version_check_enabled.setter
     def version_check_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "version_check_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="virtualRegistriesEndpointsApiLimit")
+    def virtual_registries_endpoints_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+        """
+        return pulumi.get(self, "virtual_registries_endpoints_api_limit")
+
+    @virtual_registries_endpoints_api_limit.setter
+    def virtual_registries_endpoints_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "virtual_registries_endpoints_api_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="webHookEventResendLimit")
@@ -6527,6 +6607,7 @@ class _ApplicationSettingsState:
                  asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -6656,6 +6737,7 @@ class _ApplicationSettingsState:
                  grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
                  gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -6748,6 +6830,7 @@ class _ApplicationSettingsState:
                  polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
                  prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
                  prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+                 project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -6784,6 +6867,7 @@ class _ApplicationSettingsState:
                  scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -6907,6 +6991,7 @@ class _ApplicationSettingsState:
                  users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -6936,6 +7021,7 @@ class _ApplicationSettingsState:
         :param pulumi.Input[_builtins.bool] asset_proxy_enabled: (If enabled, requires: asset*proxy*url) Enable proxying of assets. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_secret_key: Shared secret with the asset proxy server. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_url: URL of the asset proxy server. GitLab restart is required to apply changes.
+        :param pulumi.Input[_builtins.int] audit_events_api_limit: Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
         :param pulumi.Input[_builtins.bool] authorized_keys_enabled: By default, we write to the authorized_keys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
         :param pulumi.Input[_builtins.bool] auto_ban_user_on_excessive_projects_download: When enabled, users will get automatically banned from the application when they download more than the maximum number of unique projects in the time period specified by max*number*of*repository*downloads and max*number*of*repository*downloads*within*time_period respectively. Self-managed, Ultimate only.
         :param pulumi.Input[_builtins.str] auto_devops_domain: Specify a domain to use by default for every project’s Auto Review Apps and Auto Deploy stages.
@@ -7065,6 +7151,7 @@ class _ApplicationSettingsState:
         :param pulumi.Input[_builtins.bool] grafana_enabled: Enable Grafana.
         :param pulumi.Input[_builtins.str] grafana_url: Grafana URL.
         :param pulumi.Input[_builtins.bool] gravatar_enabled: Enable Gravatar.
+        :param pulumi.Input[_builtins.int] group_audit_events_api_limit: Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] group_download_export_limit: Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_export_limit: Maximum number of group exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_import_limit: Maximum number of group imports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -7157,6 +7244,7 @@ class _ApplicationSettingsState:
         :param pulumi.Input[_builtins.float] polling_interval_multiplier: Interval multiplier used by endpoints that perform polling. Set to 0 to disable polling.
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_author_approval: Prevent approval by merge request creator (author).
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_committers_approval: Prevent approval by committers to merge requests.
+        :param pulumi.Input[_builtins.int] project_audit_events_api_limit: Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] project_download_export_limit: Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.bool] project_export_enabled: Enable project export.
         :param pulumi.Input[_builtins.int] project_export_limit: Maximum number of project exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -7193,6 +7281,7 @@ class _ApplicationSettingsState:
         :param pulumi.Input[_builtins.int] scan_execution_policies_action_limit: Maximum number of actions per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] scan_execution_policies_schedule_limit: Maximum number of type: schedule rules per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] search_rate_limit: Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
+        :param pulumi.Input[_builtins.str] search_rate_limit_allowlist_raw: Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[_builtins.int] search_rate_limit_unauthenticated: Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
         :param pulumi.Input[_builtins.bool] secret_push_protection_available: Allow projects to enable secret push protection. This does not enable secret push protection. Ultimate only.
         :param pulumi.Input[_builtins.int] security_approval_policies_limit: Maximum number of active merge request approval policies per security policy project. Maximum: 20
@@ -7313,9 +7402,10 @@ class _ApplicationSettingsState:
         :param pulumi.Input[_builtins.int] users_api_limit_ssh_keys: Maximum number of requests per minute, per user or IP address. Default: 120. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_api_limit_status: Maximum number of requests per minute, per user or IP address. Default: 240. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_get_by_id_limit: Maximum number of requests per minute per user to the GET /users/:id API endpoint. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
-        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_runner_registrars: List of types which are allowed to register a GitLab Runner. Can be [], ['group'], ['project'] or ['group', 'project'].
         :param pulumi.Input[_builtins.bool] version_check_enabled: Let GitLab inform you when an update is available.
+        :param pulumi.Input[_builtins.int] virtual_registries_endpoints_api_limit: Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
         :param pulumi.Input[_builtins.int] web_hook_event_resend_limit: Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.int] web_hook_test_limit: Maximum number of webhook test requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.bool] web_ide_clientside_preview_enabled: Live Preview (allow live previews of JavaScript projects in the Web IDE using CodeSandbox Live Preview).
@@ -7364,6 +7454,8 @@ class _ApplicationSettingsState:
             pulumi.set(__self__, "asset_proxy_secret_key", asset_proxy_secret_key)
         if asset_proxy_url is not None:
             pulumi.set(__self__, "asset_proxy_url", asset_proxy_url)
+        if audit_events_api_limit is not None:
+            pulumi.set(__self__, "audit_events_api_limit", audit_events_api_limit)
         if authorized_keys_enabled is not None:
             pulumi.set(__self__, "authorized_keys_enabled", authorized_keys_enabled)
         if auto_ban_user_on_excessive_projects_download is not None:
@@ -7622,6 +7714,8 @@ class _ApplicationSettingsState:
             pulumi.set(__self__, "grafana_url", grafana_url)
         if gravatar_enabled is not None:
             pulumi.set(__self__, "gravatar_enabled", gravatar_enabled)
+        if group_audit_events_api_limit is not None:
+            pulumi.set(__self__, "group_audit_events_api_limit", group_audit_events_api_limit)
         if group_download_export_limit is not None:
             pulumi.set(__self__, "group_download_export_limit", group_download_export_limit)
         if group_export_limit is not None:
@@ -7806,6 +7900,8 @@ class _ApplicationSettingsState:
             pulumi.set(__self__, "prevent_merge_requests_author_approval", prevent_merge_requests_author_approval)
         if prevent_merge_requests_committers_approval is not None:
             pulumi.set(__self__, "prevent_merge_requests_committers_approval", prevent_merge_requests_committers_approval)
+        if project_audit_events_api_limit is not None:
+            pulumi.set(__self__, "project_audit_events_api_limit", project_audit_events_api_limit)
         if project_download_export_limit is not None:
             pulumi.set(__self__, "project_download_export_limit", project_download_export_limit)
         if project_export_enabled is not None:
@@ -7878,6 +7974,8 @@ class _ApplicationSettingsState:
             pulumi.set(__self__, "scan_execution_policies_schedule_limit", scan_execution_policies_schedule_limit)
         if search_rate_limit is not None:
             pulumi.set(__self__, "search_rate_limit", search_rate_limit)
+        if search_rate_limit_allowlist_raw is not None:
+            pulumi.set(__self__, "search_rate_limit_allowlist_raw", search_rate_limit_allowlist_raw)
         if search_rate_limit_unauthenticated is not None:
             pulumi.set(__self__, "search_rate_limit_unauthenticated", search_rate_limit_unauthenticated)
         if secret_push_protection_available is not None:
@@ -8133,6 +8231,8 @@ class _ApplicationSettingsState:
             pulumi.set(__self__, "valid_runner_registrars", valid_runner_registrars)
         if version_check_enabled is not None:
             pulumi.set(__self__, "version_check_enabled", version_check_enabled)
+        if virtual_registries_endpoints_api_limit is not None:
+            pulumi.set(__self__, "virtual_registries_endpoints_api_limit", virtual_registries_endpoints_api_limit)
         if web_hook_event_resend_limit is not None:
             pulumi.set(__self__, "web_hook_event_resend_limit", web_hook_event_resend_limit)
         if web_hook_test_limit is not None:
@@ -8395,6 +8495,18 @@ class _ApplicationSettingsState:
     @asset_proxy_url.setter
     def asset_proxy_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "asset_proxy_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="auditEventsApiLimit")
+    def audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+        """
+        return pulumi.get(self, "audit_events_api_limit")
+
+    @audit_events_api_limit.setter
+    def audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "audit_events_api_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="authorizedKeysEnabled")
@@ -9945,6 +10057,18 @@ class _ApplicationSettingsState:
         pulumi.set(self, "gravatar_enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="groupAuditEventsApiLimit")
+    def group_audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "group_audit_events_api_limit")
+
+    @group_audit_events_api_limit.setter
+    def group_audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_audit_events_api_limit", value)
+
+    @_builtins.property
     @pulumi.getter(name="groupDownloadExportLimit")
     def group_download_export_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -11049,6 +11173,18 @@ class _ApplicationSettingsState:
         pulumi.set(self, "prevent_merge_requests_committers_approval", value)
 
     @_builtins.property
+    @pulumi.getter(name="projectAuditEventsApiLimit")
+    def project_audit_events_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "project_audit_events_api_limit")
+
+    @project_audit_events_api_limit.setter
+    def project_audit_events_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "project_audit_events_api_limit", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectDownloadExportLimit")
     def project_download_export_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -11479,6 +11615,18 @@ class _ApplicationSettingsState:
     @search_rate_limit.setter
     def search_rate_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "search_rate_limit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchRateLimitAllowlistRaw")
+    def search_rate_limit_allowlist_raw(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+        """
+        return pulumi.get(self, "search_rate_limit_allowlist_raw")
+
+    @search_rate_limit_allowlist_raw.setter
+    def search_rate_limit_allowlist_raw(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "search_rate_limit_allowlist_raw", value)
 
     @_builtins.property
     @pulumi.getter(name="searchRateLimitUnauthenticated")
@@ -12927,7 +13075,7 @@ class _ApplicationSettingsState:
     @pulumi.getter(name="usersGetByIdLimitAllowlistRaw")
     def users_get_by_id_limit_allowlist_raw(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         """
         return pulumi.get(self, "users_get_by_id_limit_allowlist_raw")
 
@@ -12958,6 +13106,18 @@ class _ApplicationSettingsState:
     @version_check_enabled.setter
     def version_check_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "version_check_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="virtualRegistriesEndpointsApiLimit")
+    def virtual_registries_endpoints_api_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+        """
+        return pulumi.get(self, "virtual_registries_endpoints_api_limit")
+
+    @virtual_registries_endpoints_api_limit.setter
+    def virtual_registries_endpoints_api_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "virtual_registries_endpoints_api_limit", value)
 
     @_builtins.property
     @pulumi.getter(name="webHookEventResendLimit")
@@ -13047,6 +13207,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -13174,6 +13335,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
                  gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -13266,6 +13428,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
                  prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
                  prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+                 project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -13302,6 +13465,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -13425,6 +13589,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -13471,6 +13636,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] asset_proxy_enabled: (If enabled, requires: asset*proxy*url) Enable proxying of assets. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_secret_key: Shared secret with the asset proxy server. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_url: URL of the asset proxy server. GitLab restart is required to apply changes.
+        :param pulumi.Input[_builtins.int] audit_events_api_limit: Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
         :param pulumi.Input[_builtins.bool] authorized_keys_enabled: By default, we write to the authorized_keys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
         :param pulumi.Input[_builtins.bool] auto_ban_user_on_excessive_projects_download: When enabled, users will get automatically banned from the application when they download more than the maximum number of unique projects in the time period specified by max*number*of*repository*downloads and max*number*of*repository*downloads*within*time_period respectively. Self-managed, Ultimate only.
         :param pulumi.Input[_builtins.str] auto_devops_domain: Specify a domain to use by default for every project’s Auto Review Apps and Auto Deploy stages.
@@ -13598,6 +13764,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] grafana_enabled: Enable Grafana.
         :param pulumi.Input[_builtins.str] grafana_url: Grafana URL.
         :param pulumi.Input[_builtins.bool] gravatar_enabled: Enable Gravatar.
+        :param pulumi.Input[_builtins.int] group_audit_events_api_limit: Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] group_download_export_limit: Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_export_limit: Maximum number of group exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_import_limit: Maximum number of group imports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -13690,6 +13857,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] polling_interval_multiplier: Interval multiplier used by endpoints that perform polling. Set to 0 to disable polling.
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_author_approval: Prevent approval by merge request creator (author).
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_committers_approval: Prevent approval by committers to merge requests.
+        :param pulumi.Input[_builtins.int] project_audit_events_api_limit: Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] project_download_export_limit: Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.bool] project_export_enabled: Enable project export.
         :param pulumi.Input[_builtins.int] project_export_limit: Maximum number of project exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -13726,6 +13894,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] scan_execution_policies_action_limit: Maximum number of actions per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] scan_execution_policies_schedule_limit: Maximum number of type: schedule rules per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] search_rate_limit: Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
+        :param pulumi.Input[_builtins.str] search_rate_limit_allowlist_raw: Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[_builtins.int] search_rate_limit_unauthenticated: Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
         :param pulumi.Input[_builtins.bool] secret_push_protection_available: Allow projects to enable secret push protection. This does not enable secret push protection. Ultimate only.
         :param pulumi.Input[_builtins.int] security_approval_policies_limit: Maximum number of active merge request approval policies per security policy project. Maximum: 20
@@ -13846,9 +14015,10 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] users_api_limit_ssh_keys: Maximum number of requests per minute, per user or IP address. Default: 120. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_api_limit_status: Maximum number of requests per minute, per user or IP address. Default: 240. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_get_by_id_limit: Maximum number of requests per minute per user to the GET /users/:id API endpoint. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
-        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_runner_registrars: List of types which are allowed to register a GitLab Runner. Can be [], ['group'], ['project'] or ['group', 'project'].
         :param pulumi.Input[_builtins.bool] version_check_enabled: Let GitLab inform you when an update is available.
+        :param pulumi.Input[_builtins.int] virtual_registries_endpoints_api_limit: Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
         :param pulumi.Input[_builtins.int] web_hook_event_resend_limit: Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.int] web_hook_test_limit: Maximum number of webhook test requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.bool] web_ide_clientside_preview_enabled: Live Preview (allow live previews of JavaScript projects in the Web IDE using CodeSandbox Live Preview).
@@ -13914,6 +14084,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -14041,6 +14212,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
                  gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -14133,6 +14305,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
                  prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
                  prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+                 project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -14169,6 +14342,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -14292,6 +14466,7 @@ class ApplicationSettings(pulumi.CustomResource):
                  users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
                  valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -14327,6 +14502,7 @@ class ApplicationSettings(pulumi.CustomResource):
             __props__.__dict__["asset_proxy_enabled"] = asset_proxy_enabled
             __props__.__dict__["asset_proxy_secret_key"] = None if asset_proxy_secret_key is None else pulumi.Output.secret(asset_proxy_secret_key)
             __props__.__dict__["asset_proxy_url"] = asset_proxy_url
+            __props__.__dict__["audit_events_api_limit"] = audit_events_api_limit
             __props__.__dict__["authorized_keys_enabled"] = authorized_keys_enabled
             __props__.__dict__["auto_ban_user_on_excessive_projects_download"] = auto_ban_user_on_excessive_projects_download
             __props__.__dict__["auto_devops_domain"] = auto_devops_domain
@@ -14454,6 +14630,7 @@ class ApplicationSettings(pulumi.CustomResource):
             __props__.__dict__["grafana_enabled"] = grafana_enabled
             __props__.__dict__["grafana_url"] = grafana_url
             __props__.__dict__["gravatar_enabled"] = gravatar_enabled
+            __props__.__dict__["group_audit_events_api_limit"] = group_audit_events_api_limit
             __props__.__dict__["group_download_export_limit"] = group_download_export_limit
             __props__.__dict__["group_export_limit"] = group_export_limit
             __props__.__dict__["group_import_limit"] = group_import_limit
@@ -14546,6 +14723,7 @@ class ApplicationSettings(pulumi.CustomResource):
             __props__.__dict__["polling_interval_multiplier"] = polling_interval_multiplier
             __props__.__dict__["prevent_merge_requests_author_approval"] = prevent_merge_requests_author_approval
             __props__.__dict__["prevent_merge_requests_committers_approval"] = prevent_merge_requests_committers_approval
+            __props__.__dict__["project_audit_events_api_limit"] = project_audit_events_api_limit
             __props__.__dict__["project_download_export_limit"] = project_download_export_limit
             __props__.__dict__["project_export_enabled"] = project_export_enabled
             __props__.__dict__["project_export_limit"] = project_export_limit
@@ -14582,6 +14760,7 @@ class ApplicationSettings(pulumi.CustomResource):
             __props__.__dict__["scan_execution_policies_action_limit"] = scan_execution_policies_action_limit
             __props__.__dict__["scan_execution_policies_schedule_limit"] = scan_execution_policies_schedule_limit
             __props__.__dict__["search_rate_limit"] = search_rate_limit
+            __props__.__dict__["search_rate_limit_allowlist_raw"] = search_rate_limit_allowlist_raw
             __props__.__dict__["search_rate_limit_unauthenticated"] = search_rate_limit_unauthenticated
             __props__.__dict__["secret_push_protection_available"] = secret_push_protection_available
             __props__.__dict__["security_approval_policies_limit"] = security_approval_policies_limit
@@ -14705,6 +14884,7 @@ class ApplicationSettings(pulumi.CustomResource):
             __props__.__dict__["users_get_by_id_limit_allowlist_raw"] = users_get_by_id_limit_allowlist_raw
             __props__.__dict__["valid_runner_registrars"] = valid_runner_registrars
             __props__.__dict__["version_check_enabled"] = version_check_enabled
+            __props__.__dict__["virtual_registries_endpoints_api_limit"] = virtual_registries_endpoints_api_limit
             __props__.__dict__["web_hook_event_resend_limit"] = web_hook_event_resend_limit
             __props__.__dict__["web_hook_test_limit"] = web_hook_test_limit
             __props__.__dict__["web_ide_clientside_preview_enabled"] = web_ide_clientside_preview_enabled
@@ -14745,6 +14925,7 @@ class ApplicationSettings(pulumi.CustomResource):
             asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
             asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+            audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -14874,6 +15055,7 @@ class ApplicationSettings(pulumi.CustomResource):
             grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
             gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -14966,6 +15148,7 @@ class ApplicationSettings(pulumi.CustomResource):
             polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
             prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
             prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+            project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -15002,6 +15185,7 @@ class ApplicationSettings(pulumi.CustomResource):
             scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
             scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
             search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+            search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
             search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
             secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
             security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -15125,6 +15309,7 @@ class ApplicationSettings(pulumi.CustomResource):
             users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
             valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -15158,6 +15343,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] asset_proxy_enabled: (If enabled, requires: asset*proxy*url) Enable proxying of assets. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_secret_key: Shared secret with the asset proxy server. GitLab restart is required to apply changes.
         :param pulumi.Input[_builtins.str] asset_proxy_url: URL of the asset proxy server. GitLab restart is required to apply changes.
+        :param pulumi.Input[_builtins.int] audit_events_api_limit: Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
         :param pulumi.Input[_builtins.bool] authorized_keys_enabled: By default, we write to the authorized_keys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
         :param pulumi.Input[_builtins.bool] auto_ban_user_on_excessive_projects_download: When enabled, users will get automatically banned from the application when they download more than the maximum number of unique projects in the time period specified by max*number*of*repository*downloads and max*number*of*repository*downloads*within*time_period respectively. Self-managed, Ultimate only.
         :param pulumi.Input[_builtins.str] auto_devops_domain: Specify a domain to use by default for every project’s Auto Review Apps and Auto Deploy stages.
@@ -15287,6 +15473,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] grafana_enabled: Enable Grafana.
         :param pulumi.Input[_builtins.str] grafana_url: Grafana URL.
         :param pulumi.Input[_builtins.bool] gravatar_enabled: Enable Gravatar.
+        :param pulumi.Input[_builtins.int] group_audit_events_api_limit: Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] group_download_export_limit: Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_export_limit: Maximum number of group exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.int] group_import_limit: Maximum number of group imports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -15379,6 +15566,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] polling_interval_multiplier: Interval multiplier used by endpoints that perform polling. Set to 0 to disable polling.
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_author_approval: Prevent approval by merge request creator (author).
         :param pulumi.Input[_builtins.bool] prevent_merge_requests_committers_approval: Prevent approval by committers to merge requests.
+        :param pulumi.Input[_builtins.int] project_audit_events_api_limit: Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
         :param pulumi.Input[_builtins.int] project_download_export_limit: Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
         :param pulumi.Input[_builtins.bool] project_export_enabled: Enable project export.
         :param pulumi.Input[_builtins.int] project_export_limit: Maximum number of project exports per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
@@ -15415,6 +15603,7 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] scan_execution_policies_action_limit: Maximum number of actions per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] scan_execution_policies_schedule_limit: Maximum number of type: schedule rules per scan execution policy. Default: 0. Maximum: 20.
         :param pulumi.Input[_builtins.int] search_rate_limit: Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
+        :param pulumi.Input[_builtins.str] search_rate_limit_allowlist_raw: Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[_builtins.int] search_rate_limit_unauthenticated: Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
         :param pulumi.Input[_builtins.bool] secret_push_protection_available: Allow projects to enable secret push protection. This does not enable secret push protection. Ultimate only.
         :param pulumi.Input[_builtins.int] security_approval_policies_limit: Maximum number of active merge request approval policies per security policy project. Maximum: 20
@@ -15535,9 +15724,10 @@ class ApplicationSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] users_api_limit_ssh_keys: Maximum number of requests per minute, per user or IP address. Default: 120. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_api_limit_status: Maximum number of requests per minute, per user or IP address. Default: 240. Set to 0 to disable limits. Introduced in GitLab 17.10.
         :param pulumi.Input[_builtins.int] users_get_by_id_limit: Maximum number of requests per minute per user to the GET /users/:id API endpoint. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
-        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        :param pulumi.Input[_builtins.str] users_get_by_id_limit_allowlist_raw: Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_runner_registrars: List of types which are allowed to register a GitLab Runner. Can be [], ['group'], ['project'] or ['group', 'project'].
         :param pulumi.Input[_builtins.bool] version_check_enabled: Let GitLab inform you when an update is available.
+        :param pulumi.Input[_builtins.int] virtual_registries_endpoints_api_limit: Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
         :param pulumi.Input[_builtins.int] web_hook_event_resend_limit: Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.int] web_hook_test_limit: Maximum number of webhook test requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
         :param pulumi.Input[_builtins.bool] web_ide_clientside_preview_enabled: Live Preview (allow live previews of JavaScript projects in the Web IDE using CodeSandbox Live Preview).
@@ -15569,6 +15759,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__.__dict__["asset_proxy_enabled"] = asset_proxy_enabled
         __props__.__dict__["asset_proxy_secret_key"] = asset_proxy_secret_key
         __props__.__dict__["asset_proxy_url"] = asset_proxy_url
+        __props__.__dict__["audit_events_api_limit"] = audit_events_api_limit
         __props__.__dict__["authorized_keys_enabled"] = authorized_keys_enabled
         __props__.__dict__["auto_ban_user_on_excessive_projects_download"] = auto_ban_user_on_excessive_projects_download
         __props__.__dict__["auto_devops_domain"] = auto_devops_domain
@@ -15698,6 +15889,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__.__dict__["grafana_enabled"] = grafana_enabled
         __props__.__dict__["grafana_url"] = grafana_url
         __props__.__dict__["gravatar_enabled"] = gravatar_enabled
+        __props__.__dict__["group_audit_events_api_limit"] = group_audit_events_api_limit
         __props__.__dict__["group_download_export_limit"] = group_download_export_limit
         __props__.__dict__["group_export_limit"] = group_export_limit
         __props__.__dict__["group_import_limit"] = group_import_limit
@@ -15790,6 +15982,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__.__dict__["polling_interval_multiplier"] = polling_interval_multiplier
         __props__.__dict__["prevent_merge_requests_author_approval"] = prevent_merge_requests_author_approval
         __props__.__dict__["prevent_merge_requests_committers_approval"] = prevent_merge_requests_committers_approval
+        __props__.__dict__["project_audit_events_api_limit"] = project_audit_events_api_limit
         __props__.__dict__["project_download_export_limit"] = project_download_export_limit
         __props__.__dict__["project_export_enabled"] = project_export_enabled
         __props__.__dict__["project_export_limit"] = project_export_limit
@@ -15826,6 +16019,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__.__dict__["scan_execution_policies_action_limit"] = scan_execution_policies_action_limit
         __props__.__dict__["scan_execution_policies_schedule_limit"] = scan_execution_policies_schedule_limit
         __props__.__dict__["search_rate_limit"] = search_rate_limit
+        __props__.__dict__["search_rate_limit_allowlist_raw"] = search_rate_limit_allowlist_raw
         __props__.__dict__["search_rate_limit_unauthenticated"] = search_rate_limit_unauthenticated
         __props__.__dict__["secret_push_protection_available"] = secret_push_protection_available
         __props__.__dict__["security_approval_policies_limit"] = security_approval_policies_limit
@@ -15949,6 +16143,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__.__dict__["users_get_by_id_limit_allowlist_raw"] = users_get_by_id_limit_allowlist_raw
         __props__.__dict__["valid_runner_registrars"] = valid_runner_registrars
         __props__.__dict__["version_check_enabled"] = version_check_enabled
+        __props__.__dict__["virtual_registries_endpoints_api_limit"] = virtual_registries_endpoints_api_limit
         __props__.__dict__["web_hook_event_resend_limit"] = web_hook_event_resend_limit
         __props__.__dict__["web_hook_test_limit"] = web_hook_test_limit
         __props__.__dict__["web_ide_clientside_preview_enabled"] = web_ide_clientside_preview_enabled
@@ -15980,6 +16175,7 @@ class ApplicationSettings(pulumi.CustomResource):
             asset_proxy_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             asset_proxy_secret_key: pulumi.Input[Optional[_builtins.str]] = None,
             asset_proxy_url: pulumi.Input[Optional[_builtins.str]] = None,
+            audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             authorized_keys_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_ban_user_on_excessive_projects_download: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_devops_domain: pulumi.Input[Optional[_builtins.str]] = None,
@@ -16109,6 +16305,7 @@ class ApplicationSettings(pulumi.CustomResource):
             grafana_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             grafana_url: pulumi.Input[Optional[_builtins.str]] = None,
             gravatar_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            group_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             group_import_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -16201,6 +16398,7 @@ class ApplicationSettings(pulumi.CustomResource):
             polling_interval_multiplier: pulumi.Input[Optional[_builtins.float]] = None,
             prevent_merge_requests_author_approval: pulumi.Input[Optional[_builtins.bool]] = None,
             prevent_merge_requests_committers_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+            project_audit_events_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             project_download_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
             project_export_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             project_export_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -16237,6 +16435,7 @@ class ApplicationSettings(pulumi.CustomResource):
             scan_execution_policies_action_limit: pulumi.Input[Optional[_builtins.int]] = None,
             scan_execution_policies_schedule_limit: pulumi.Input[Optional[_builtins.int]] = None,
             search_rate_limit: pulumi.Input[Optional[_builtins.int]] = None,
+            search_rate_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
             search_rate_limit_unauthenticated: pulumi.Input[Optional[_builtins.int]] = None,
             secret_push_protection_available: pulumi.Input[Optional[_builtins.bool]] = None,
             security_approval_policies_limit: pulumi.Input[Optional[_builtins.int]] = None,
@@ -16360,6 +16559,7 @@ class ApplicationSettings(pulumi.CustomResource):
             users_get_by_id_limit_allowlist_raw: pulumi.Input[Optional[_builtins.str]] = None,
             valid_runner_registrars: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             version_check_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            virtual_registries_endpoints_api_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_hook_event_resend_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_hook_test_limit: pulumi.Input[Optional[_builtins.int]] = None,
             web_ide_clientside_preview_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -16387,6 +16587,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__["assetProxyEnabled"] = asset_proxy_enabled
         __props__["assetProxySecretKey"] = asset_proxy_secret_key
         __props__["assetProxyUrl"] = asset_proxy_url
+        __props__["auditEventsApiLimit"] = audit_events_api_limit
         __props__["authorizedKeysEnabled"] = authorized_keys_enabled
         __props__["autoBanUserOnExcessiveProjectsDownload"] = auto_ban_user_on_excessive_projects_download
         __props__["autoDevopsDomain"] = auto_devops_domain
@@ -16516,6 +16717,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__["grafanaEnabled"] = grafana_enabled
         __props__["grafanaUrl"] = grafana_url
         __props__["gravatarEnabled"] = gravatar_enabled
+        __props__["groupAuditEventsApiLimit"] = group_audit_events_api_limit
         __props__["groupDownloadExportLimit"] = group_download_export_limit
         __props__["groupExportLimit"] = group_export_limit
         __props__["groupImportLimit"] = group_import_limit
@@ -16608,6 +16810,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__["pollingIntervalMultiplier"] = polling_interval_multiplier
         __props__["preventMergeRequestsAuthorApproval"] = prevent_merge_requests_author_approval
         __props__["preventMergeRequestsCommittersApproval"] = prevent_merge_requests_committers_approval
+        __props__["projectAuditEventsApiLimit"] = project_audit_events_api_limit
         __props__["projectDownloadExportLimit"] = project_download_export_limit
         __props__["projectExportEnabled"] = project_export_enabled
         __props__["projectExportLimit"] = project_export_limit
@@ -16644,6 +16847,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__["scanExecutionPoliciesActionLimit"] = scan_execution_policies_action_limit
         __props__["scanExecutionPoliciesScheduleLimit"] = scan_execution_policies_schedule_limit
         __props__["searchRateLimit"] = search_rate_limit
+        __props__["searchRateLimitAllowlistRaw"] = search_rate_limit_allowlist_raw
         __props__["searchRateLimitUnauthenticated"] = search_rate_limit_unauthenticated
         __props__["secretPushProtectionAvailable"] = secret_push_protection_available
         __props__["securityApprovalPoliciesLimit"] = security_approval_policies_limit
@@ -16767,6 +16971,7 @@ class ApplicationSettings(pulumi.CustomResource):
         __props__["usersGetByIdLimitAllowlistRaw"] = users_get_by_id_limit_allowlist_raw
         __props__["validRunnerRegistrars"] = valid_runner_registrars
         __props__["versionCheckEnabled"] = version_check_enabled
+        __props__["virtualRegistriesEndpointsApiLimit"] = virtual_registries_endpoints_api_limit
         __props__["webHookEventResendLimit"] = web_hook_event_resend_limit
         __props__["webHookTestLimit"] = web_hook_test_limit
         __props__["webIdeClientsidePreviewEnabled"] = web_ide_clientside_preview_enabled
@@ -16941,6 +17146,14 @@ class ApplicationSettings(pulumi.CustomResource):
         URL of the asset proxy server. GitLab restart is required to apply changes.
         """
         return pulumi.get(self, "asset_proxy_url")
+
+    @_builtins.property
+    @pulumi.getter(name="auditEventsApiLimit")
+    def audit_events_api_limit(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+        """
+        return pulumi.get(self, "audit_events_api_limit")
 
     @_builtins.property
     @pulumi.getter(name="authorizedKeysEnabled")
@@ -17975,6 +18188,14 @@ class ApplicationSettings(pulumi.CustomResource):
         return pulumi.get(self, "gravatar_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="groupAuditEventsApiLimit")
+    def group_audit_events_api_limit(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "group_audit_events_api_limit")
+
+    @_builtins.property
     @pulumi.getter(name="groupDownloadExportLimit")
     def group_download_export_limit(self) -> pulumi.Output[_builtins.int]:
         """
@@ -18711,6 +18932,14 @@ class ApplicationSettings(pulumi.CustomResource):
         return pulumi.get(self, "prevent_merge_requests_committers_approval")
 
     @_builtins.property
+    @pulumi.getter(name="projectAuditEventsApiLimit")
+    def project_audit_events_api_limit(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+        """
+        return pulumi.get(self, "project_audit_events_api_limit")
+
+    @_builtins.property
     @pulumi.getter(name="projectDownloadExportLimit")
     def project_download_export_limit(self) -> pulumi.Output[_builtins.int]:
         """
@@ -18997,6 +19226,14 @@ class ApplicationSettings(pulumi.CustomResource):
         Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
         """
         return pulumi.get(self, "search_rate_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="searchRateLimitAllowlistRaw")
+    def search_rate_limit_allowlist_raw(self) -> pulumi.Output[_builtins.str]:
+        """
+        Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+        """
+        return pulumi.get(self, "search_rate_limit_allowlist_raw")
 
     @_builtins.property
     @pulumi.getter(name="searchRateLimitUnauthenticated")
@@ -19965,7 +20202,7 @@ class ApplicationSettings(pulumi.CustomResource):
     @pulumi.getter(name="usersGetByIdLimitAllowlistRaw")
     def users_get_by_id_limit_allowlist_raw(self) -> pulumi.Output[_builtins.str]:
         """
-        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+        Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
         """
         return pulumi.get(self, "users_get_by_id_limit_allowlist_raw")
 
@@ -19984,6 +20221,14 @@ class ApplicationSettings(pulumi.CustomResource):
         Let GitLab inform you when an update is available.
         """
         return pulumi.get(self, "version_check_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualRegistriesEndpointsApiLimit")
+    def virtual_registries_endpoints_api_limit(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+        """
+        return pulumi.get(self, "virtual_registries_endpoints_api_limit")
 
     @_builtins.property
     @pulumi.getter(name="webHookEventResendLimit")

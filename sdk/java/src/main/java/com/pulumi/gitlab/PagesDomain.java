@@ -19,6 +19,8 @@ import javax.annotation.Nullable;
 /**
  * The `gitlab.PagesDomain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
  * 
+ * Use `keyWo` with an ephemeral input, together with `keyWoVersion`, to keep the certificate key out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+ * 
  * **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
  * 
  * ## Import
@@ -93,18 +95,48 @@ public class PagesDomain extends com.pulumi.resources.CustomResource {
         return this.expired;
     }
     /**
-     * The certificate key in PEM format.
+     * The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
      * 
      */
     @Export(name="key", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> key;
 
     /**
-     * @return The certificate key in PEM format.
+     * @return The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
      * 
      */
     public Output<Optional<String>> key() {
         return Codegen.optional(this.key);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+     * 
+     */
+    @Export(name="keyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> keyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+     * 
+     */
+    public Output<Optional<String>> keyWo() {
+        return Codegen.optional(this.keyWo);
+    }
+    /**
+     * Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+     * 
+     */
+    @Export(name="keyWoVersion", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> keyWoVersion;
+
+    /**
+     * @return Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+     * 
+     */
+    public Output<Optional<String>> keyWoVersion() {
+        return Codegen.optional(this.keyWoVersion);
     }
     /**
      * The ID or Namespace path of the project owned by the authenticated user.
@@ -203,6 +235,8 @@ public class PagesDomain extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
+                "key",
+                "keyWo",
                 "verificationCode"
             ))
             .build();

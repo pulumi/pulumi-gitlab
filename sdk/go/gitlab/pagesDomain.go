@@ -14,6 +14,8 @@ import (
 
 // The `PagesDomain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
 //
+// Use `keyWo` with an ephemeral input, together with `keyWoVersion`, to keep the certificate key out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+//
 // **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
 //
 // ## Import
@@ -38,8 +40,13 @@ type PagesDomain struct {
 	Domain pulumi.StringOutput `pulumi:"domain"`
 	// Whether the certificate is expired.
 	Expired pulumi.BoolOutput `pulumi:"expired"`
-	// The certificate key in PEM format.
+	// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 	Key pulumi.StringPtrOutput `pulumi:"key"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+	KeyWo pulumi.StringPtrOutput `pulumi:"keyWo"`
+	// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+	KeyWoVersion pulumi.StringPtrOutput `pulumi:"keyWoVersion"`
 	// The ID or Namespace path of the project owned by the authenticated user.
 	Project pulumi.StringOutput `pulumi:"project"`
 	// The URL for the given domain.
@@ -63,7 +70,15 @@ func NewPagesDomain(ctx *pulumi.Context,
 	if args.Project == nil {
 		return nil, errors.New("invalid value for required argument 'Project'")
 	}
+	if args.Key != nil {
+		args.Key = pulumi.ToSecret(args.Key).(pulumi.StringPtrInput)
+	}
+	if args.KeyWo != nil {
+		args.KeyWo = pulumi.ToSecret(args.KeyWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"key",
+		"keyWo",
 		"verificationCode",
 	})
 	opts = append(opts, secrets)
@@ -98,8 +113,13 @@ type pagesDomainState struct {
 	Domain *string `pulumi:"domain"`
 	// Whether the certificate is expired.
 	Expired *bool `pulumi:"expired"`
-	// The certificate key in PEM format.
+	// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 	Key *string `pulumi:"key"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+	KeyWo *string `pulumi:"keyWo"`
+	// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+	KeyWoVersion *string `pulumi:"keyWoVersion"`
 	// The ID or Namespace path of the project owned by the authenticated user.
 	Project *string `pulumi:"project"`
 	// The URL for the given domain.
@@ -119,8 +139,13 @@ type PagesDomainState struct {
 	Domain pulumi.StringPtrInput
 	// Whether the certificate is expired.
 	Expired pulumi.BoolPtrInput
-	// The certificate key in PEM format.
+	// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 	Key pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+	KeyWo pulumi.StringPtrInput
+	// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+	KeyWoVersion pulumi.StringPtrInput
 	// The ID or Namespace path of the project owned by the authenticated user.
 	Project pulumi.StringPtrInput
 	// The URL for the given domain.
@@ -150,8 +175,13 @@ type pagesDomainArgs struct {
 	Domain string `pulumi:"domain"`
 	// Whether the certificate is expired.
 	Expired *bool `pulumi:"expired"`
-	// The certificate key in PEM format.
+	// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 	Key *string `pulumi:"key"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+	KeyWo *string `pulumi:"keyWo"`
+	// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+	KeyWoVersion *string `pulumi:"keyWoVersion"`
 	// The ID or Namespace path of the project owned by the authenticated user.
 	Project string `pulumi:"project"`
 }
@@ -166,8 +196,13 @@ type PagesDomainArgs struct {
 	Domain pulumi.StringInput
 	// Whether the certificate is expired.
 	Expired pulumi.BoolPtrInput
-	// The certificate key in PEM format.
+	// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 	Key pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+	KeyWo pulumi.StringPtrInput
+	// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+	KeyWoVersion pulumi.StringPtrInput
 	// The ID or Namespace path of the project owned by the authenticated user.
 	Project pulumi.StringInput
 }
@@ -279,9 +314,20 @@ func (o PagesDomainOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v *PagesDomain) pulumi.BoolOutput { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// The certificate key in PEM format.
+// The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
 func (o PagesDomainOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PagesDomain) pulumi.StringPtrOutput { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+func (o PagesDomainOutput) KeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PagesDomain) pulumi.StringPtrOutput { return v.KeyWo }).(pulumi.StringPtrOutput)
+}
+
+// Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+func (o PagesDomainOutput) KeyWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PagesDomain) pulumi.StringPtrOutput { return v.KeyWoVersion }).(pulumi.StringPtrOutput)
 }
 
 // The ID or Namespace path of the project owned by the authenticated user.

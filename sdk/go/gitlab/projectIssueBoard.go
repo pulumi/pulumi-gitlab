@@ -76,6 +76,9 @@ import (
 //					&gitlab.ProjectIssueBoardListArgs{
 //						MilestoneId: exampleProjectMilestone.MilestoneId,
 //					},
+//					&gitlab.ProjectIssueBoardListArgs{
+//						StatusId: pulumi.Int(1),
+//					},
 //				},
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleProjectMembership,

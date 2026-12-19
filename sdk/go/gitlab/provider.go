@@ -78,7 +78,7 @@ type providerArgs struct {
 	Headers map[string]string `pulumi:"headers"`
 	// When set to true this disables SSL verification of the connection to the GitLab instance.
 	Insecure *bool `pulumi:"insecure"`
-	// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+	// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
 	Retries *int `pulumi:"retries"`
 	// The OAuth2 Token, Project, Group, Personal Access Token or CI Job Token used to connect to GitLab. The OAuth method is used in this provider for authentication (using Bearer authorization token). See https://docs.gitlab.com/api/#authentication for details. It may be sourced from the `GITLAB_TOKEN` environment variable.
 	Token *string `pulumi:"token"`
@@ -106,7 +106,7 @@ type ProviderArgs struct {
 	Headers pulumi.StringMapInput
 	// When set to true this disables SSL verification of the connection to the GitLab instance.
 	Insecure pulumi.BoolPtrInput
-	// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+	// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
 	Retries pulumi.IntPtrInput
 	// The OAuth2 Token, Project, Group, Personal Access Token or CI Job Token used to connect to GitLab. The OAuth method is used in this provider for authentication (using Bearer authorization token). See https://docs.gitlab.com/api/#authentication for details. It may be sourced from the `GITLAB_TOKEN` environment variable.
 	Token pulumi.StringPtrInput

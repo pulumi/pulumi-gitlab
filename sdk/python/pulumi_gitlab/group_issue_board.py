@@ -214,6 +214,39 @@ class GroupIssueBoard(pulumi.CustomResource):
 
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_gitlab as gitlab
+
+        example = gitlab.Group("example",
+            name="test_group",
+            path="test_group",
+            description="An example group")
+        # Basic example
+        basic = gitlab.GroupIssueBoard("basic",
+            group=example.id,
+            name="issue board 6")
+        label = gitlab.GroupLabel("label",
+            group=example.id,
+            name="label-1",
+            color="#FF0000")
+        # Example with all optional EE attributes
+        all_attributes = gitlab.GroupIssueBoard("all_attributes",
+            group=example.id,
+            name="issue board 6",
+            milestone_id=4,
+            labels=[label.label_id.apply(lambda x: str(x))])
+        # Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+        status_lists = gitlab.GroupIssueBoard("status_lists",
+            group=example.id,
+            name="issue board 7",
+            lists=[{
+                "status_id": 1,
+            }])
+        ```
+
         ## Import
 
         Starting in Terraform v1.5.0, you can use an import block to import `GroupIssueBoard`. For example:
@@ -247,6 +280,39 @@ class GroupIssueBoard(pulumi.CustomResource):
         > Multiple issue boards on one group requires a GitLab Premium or above License.
 
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_gitlab as gitlab
+
+        example = gitlab.Group("example",
+            name="test_group",
+            path="test_group",
+            description="An example group")
+        # Basic example
+        basic = gitlab.GroupIssueBoard("basic",
+            group=example.id,
+            name="issue board 6")
+        label = gitlab.GroupLabel("label",
+            group=example.id,
+            name="label-1",
+            color="#FF0000")
+        # Example with all optional EE attributes
+        all_attributes = gitlab.GroupIssueBoard("all_attributes",
+            group=example.id,
+            name="issue board 6",
+            milestone_id=4,
+            labels=[label.label_id.apply(lambda x: str(x))])
+        # Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+        status_lists = gitlab.GroupIssueBoard("status_lists",
+            group=example.id,
+            name="issue board 7",
+            lists=[{
+                "status_id": 1,
+            }])
+        ```
 
         ## Import
 

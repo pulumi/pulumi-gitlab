@@ -7,6 +7,8 @@ import * as utilities from "./utilities";
 /**
  * The `gitlab.SystemHook` resource manages the lifecycle of a system hook.
  *
+ * Use `tokenWo` and `signingTokenWo` with an ephemeral input, together with `tokenWoVersion` and `signingTokenWoVersion`, to keep the hook secrets out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+ *
  * **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/system_hooks/)
  *
  * ## Example Usage
@@ -108,7 +110,7 @@ export class SystemHook extends pulumi.CustomResource {
      */
     declare public readonly repositoryUpdateEvents: pulumi.Output<boolean>;
     /**
-     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
      */
     declare public readonly signingToken: pulumi.Output<string | undefined>;
     /**
@@ -116,13 +118,31 @@ export class SystemHook extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly signingTokenPresent: pulumi.Output<boolean>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+     */
+    declare public readonly signingTokenWo: pulumi.Output<string | undefined>;
+    /**
+     * Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+     */
+    declare public readonly signingTokenWoVersion: pulumi.Output<string | undefined>;
+    /**
      * When true, the hook fires on new tags being pushed.
      */
     declare public readonly tagPushEvents: pulumi.Output<boolean>;
     /**
-     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
      */
     declare public readonly token: pulumi.Output<string>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+     */
+    declare public readonly tokenWo: pulumi.Output<string | undefined>;
+    /**
+     * Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+     */
+    declare public readonly tokenWoVersion: pulumi.Output<string | undefined>;
     /**
      * The hook URL.
      */
@@ -150,8 +170,12 @@ export class SystemHook extends pulumi.CustomResource {
             resourceInputs["repositoryUpdateEvents"] = state?.repositoryUpdateEvents;
             resourceInputs["signingToken"] = state?.signingToken;
             resourceInputs["signingTokenPresent"] = state?.signingTokenPresent;
+            resourceInputs["signingTokenWo"] = state?.signingTokenWo;
+            resourceInputs["signingTokenWoVersion"] = state?.signingTokenWoVersion;
             resourceInputs["tagPushEvents"] = state?.tagPushEvents;
             resourceInputs["token"] = state?.token;
+            resourceInputs["tokenWo"] = state?.tokenWo;
+            resourceInputs["tokenWoVersion"] = state?.tokenWoVersion;
             resourceInputs["url"] = state?.url;
         } else {
             const args = argsOrState as SystemHookArgs | undefined;
@@ -165,14 +189,18 @@ export class SystemHook extends pulumi.CustomResource {
             resourceInputs["pushEvents"] = args?.pushEvents;
             resourceInputs["repositoryUpdateEvents"] = args?.repositoryUpdateEvents;
             resourceInputs["signingToken"] = args?.signingToken ? pulumi.secret(args.signingToken) : undefined;
+            resourceInputs["signingTokenWo"] = args?.signingTokenWo ? pulumi.secret(args.signingTokenWo) : undefined;
+            resourceInputs["signingTokenWoVersion"] = args?.signingTokenWoVersion;
             resourceInputs["tagPushEvents"] = args?.tagPushEvents;
             resourceInputs["token"] = args?.token ? pulumi.secret(args.token) : undefined;
+            resourceInputs["tokenWo"] = args?.tokenWo ? pulumi.secret(args.tokenWo) : undefined;
+            resourceInputs["tokenWoVersion"] = args?.tokenWoVersion;
             resourceInputs["url"] = args?.url;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["signingTokenPresent"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["signingToken", "token"] };
+        const secretOpts = { additionalSecretOutputs: ["signingToken", "signingTokenWo", "token", "tokenWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(SystemHook.__pulumiType, name, resourceInputs, opts);
     }
@@ -211,7 +239,7 @@ export interface SystemHookState {
      */
     repositoryUpdateEvents?: pulumi.Input<boolean | undefined>;
     /**
-     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
      */
     signingToken?: pulumi.Input<string | undefined>;
     /**
@@ -219,13 +247,31 @@ export interface SystemHookState {
      */
     signingTokenPresent?: pulumi.Input<boolean | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+     */
+    signingTokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+     */
+    signingTokenWoVersion?: pulumi.Input<string | undefined>;
+    /**
      * When true, the hook fires on new tags being pushed.
      */
     tagPushEvents?: pulumi.Input<boolean | undefined>;
     /**
-     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
      */
     token?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+     */
+    tokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+     */
+    tokenWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The hook URL.
      */
@@ -261,17 +307,35 @@ export interface SystemHookArgs {
      */
     repositoryUpdateEvents?: pulumi.Input<boolean | undefined>;
     /**
-     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+     * Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
      */
     signingToken?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+     */
+    signingTokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+     */
+    signingTokenWoVersion?: pulumi.Input<string | undefined>;
     /**
      * When true, the hook fires on new tags being pushed.
      */
     tagPushEvents?: pulumi.Input<boolean | undefined>;
     /**
-     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+     * Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
      */
     token?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+     */
+    tokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+     */
+    tokenWoVersion?: pulumi.Input<string | undefined>;
     /**
      * The hook URL.
      */

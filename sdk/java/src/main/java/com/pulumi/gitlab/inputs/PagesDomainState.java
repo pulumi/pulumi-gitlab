@@ -77,18 +77,50 @@ public final class PagesDomainState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The certificate key in PEM format.
+     * The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return The certificate key in PEM format.
+     * @return The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
      * 
      */
     public Optional<Output<String>> key() {
         return Optional.ofNullable(this.key);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+     * 
+     */
+    @Import(name="keyWo")
+    private @Nullable Output<String> keyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+     * 
+     */
+    public Optional<Output<String>> keyWo() {
+        return Optional.ofNullable(this.keyWo);
+    }
+
+    /**
+     * Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+     * 
+     */
+    @Import(name="keyWoVersion")
+    private @Nullable Output<String> keyWoVersion;
+
+    /**
+     * @return Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+     * 
+     */
+    public Optional<Output<String>> keyWoVersion() {
+        return Optional.ofNullable(this.keyWoVersion);
     }
 
     /**
@@ -159,6 +191,8 @@ public final class PagesDomainState extends com.pulumi.resources.ResourceArgs {
         this.domain = $.domain;
         this.expired = $.expired;
         this.key = $.key;
+        this.keyWo = $.keyWo;
+        this.keyWoVersion = $.keyWoVersion;
         this.project = $.project;
         this.url = $.url;
         this.verificationCode = $.verificationCode;
@@ -268,7 +302,7 @@ public final class PagesDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key The certificate key in PEM format.
+         * @param key The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
          * 
          * @return builder
          * 
@@ -279,13 +313,57 @@ public final class PagesDomainState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key The certificate key in PEM format.
+         * @param key The certificate key in PEM format. Conflicts with `keyWo`. This attribute persists the value in state.
          * 
          * @return builder
          * 
          */
         public Builder key(String key) {
             return key(Output.of(key));
+        }
+
+        /**
+         * @param keyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyWo(@Nullable Output<String> keyWo) {
+            $.keyWo = keyWo;
+            return this;
+        }
+
+        /**
+         * @param keyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `keyWoVersion` to update the remote value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyWo(String keyWo) {
+            return keyWo(Output.of(keyWo));
+        }
+
+        /**
+         * @param keyWoVersion Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyWoVersion(@Nullable Output<String> keyWoVersion) {
+            $.keyWoVersion = keyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param keyWoVersion Non-empty change marker for `keyWo`, stored in state. Change this string to publish a new key. Every update sends `keyWo`, even when this marker is unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyWoVersion(String keyWoVersion) {
+            return keyWoVersion(Output.of(keyWoVersion));
         }
 
         /**

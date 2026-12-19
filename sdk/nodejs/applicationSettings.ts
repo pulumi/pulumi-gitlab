@@ -146,6 +146,10 @@ export class ApplicationSettings extends pulumi.CustomResource {
      */
     declare public readonly assetProxyUrl: pulumi.Output<string>;
     /**
+     * Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+     */
+    declare public readonly auditEventsApiLimit: pulumi.Output<number>;
+    /**
      * By default, we write to the authorizedKeys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
      */
     declare public readonly authorizedKeysEnabled: pulumi.Output<boolean>;
@@ -662,6 +666,10 @@ export class ApplicationSettings extends pulumi.CustomResource {
      */
     declare public readonly gravatarEnabled: pulumi.Output<boolean>;
     /**
+     * Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    declare public readonly groupAuditEventsApiLimit: pulumi.Output<number>;
+    /**
      * Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     declare public readonly groupDownloadExportLimit: pulumi.Output<number>;
@@ -1030,6 +1038,10 @@ export class ApplicationSettings extends pulumi.CustomResource {
      */
     declare public readonly preventMergeRequestsCommittersApproval: pulumi.Output<boolean>;
     /**
+     * Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    declare public readonly projectAuditEventsApiLimit: pulumi.Output<number>;
+    /**
      * Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     declare public readonly projectDownloadExportLimit: pulumi.Output<number>;
@@ -1173,6 +1185,10 @@ export class ApplicationSettings extends pulumi.CustomResource {
      * Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
      */
     declare public readonly searchRateLimit: pulumi.Output<number>;
+    /**
+     * Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+     */
+    declare public readonly searchRateLimitAllowlistRaw: pulumi.Output<string>;
     /**
      * Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
      */
@@ -1660,7 +1676,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
      */
     declare public readonly usersGetByIdLimit: pulumi.Output<number>;
     /**
-     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
      */
     declare public readonly usersGetByIdLimitAllowlistRaw: pulumi.Output<string>;
     /**
@@ -1671,6 +1687,10 @@ export class ApplicationSettings extends pulumi.CustomResource {
      * Let GitLab inform you when an update is available.
      */
     declare public readonly versionCheckEnabled: pulumi.Output<boolean>;
+    /**
+     * Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+     */
+    declare public readonly virtualRegistriesEndpointsApiLimit: pulumi.Output<number>;
     /**
      * Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
      */
@@ -1726,6 +1746,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["assetProxyEnabled"] = state?.assetProxyEnabled;
             resourceInputs["assetProxySecretKey"] = state?.assetProxySecretKey;
             resourceInputs["assetProxyUrl"] = state?.assetProxyUrl;
+            resourceInputs["auditEventsApiLimit"] = state?.auditEventsApiLimit;
             resourceInputs["authorizedKeysEnabled"] = state?.authorizedKeysEnabled;
             resourceInputs["autoBanUserOnExcessiveProjectsDownload"] = state?.autoBanUserOnExcessiveProjectsDownload;
             resourceInputs["autoDevopsDomain"] = state?.autoDevopsDomain;
@@ -1855,6 +1876,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["grafanaEnabled"] = state?.grafanaEnabled;
             resourceInputs["grafanaUrl"] = state?.grafanaUrl;
             resourceInputs["gravatarEnabled"] = state?.gravatarEnabled;
+            resourceInputs["groupAuditEventsApiLimit"] = state?.groupAuditEventsApiLimit;
             resourceInputs["groupDownloadExportLimit"] = state?.groupDownloadExportLimit;
             resourceInputs["groupExportLimit"] = state?.groupExportLimit;
             resourceInputs["groupImportLimit"] = state?.groupImportLimit;
@@ -1947,6 +1969,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["pollingIntervalMultiplier"] = state?.pollingIntervalMultiplier;
             resourceInputs["preventMergeRequestsAuthorApproval"] = state?.preventMergeRequestsAuthorApproval;
             resourceInputs["preventMergeRequestsCommittersApproval"] = state?.preventMergeRequestsCommittersApproval;
+            resourceInputs["projectAuditEventsApiLimit"] = state?.projectAuditEventsApiLimit;
             resourceInputs["projectDownloadExportLimit"] = state?.projectDownloadExportLimit;
             resourceInputs["projectExportEnabled"] = state?.projectExportEnabled;
             resourceInputs["projectExportLimit"] = state?.projectExportLimit;
@@ -1983,6 +2006,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["scanExecutionPoliciesActionLimit"] = state?.scanExecutionPoliciesActionLimit;
             resourceInputs["scanExecutionPoliciesScheduleLimit"] = state?.scanExecutionPoliciesScheduleLimit;
             resourceInputs["searchRateLimit"] = state?.searchRateLimit;
+            resourceInputs["searchRateLimitAllowlistRaw"] = state?.searchRateLimitAllowlistRaw;
             resourceInputs["searchRateLimitUnauthenticated"] = state?.searchRateLimitUnauthenticated;
             resourceInputs["secretPushProtectionAvailable"] = state?.secretPushProtectionAvailable;
             resourceInputs["securityApprovalPoliciesLimit"] = state?.securityApprovalPoliciesLimit;
@@ -2106,6 +2130,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["usersGetByIdLimitAllowlistRaw"] = state?.usersGetByIdLimitAllowlistRaw;
             resourceInputs["validRunnerRegistrars"] = state?.validRunnerRegistrars;
             resourceInputs["versionCheckEnabled"] = state?.versionCheckEnabled;
+            resourceInputs["virtualRegistriesEndpointsApiLimit"] = state?.virtualRegistriesEndpointsApiLimit;
             resourceInputs["webHookEventResendLimit"] = state?.webHookEventResendLimit;
             resourceInputs["webHookTestLimit"] = state?.webHookTestLimit;
             resourceInputs["webIdeClientsidePreviewEnabled"] = state?.webIdeClientsidePreviewEnabled;
@@ -2134,6 +2159,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["assetProxyEnabled"] = args?.assetProxyEnabled;
             resourceInputs["assetProxySecretKey"] = args?.assetProxySecretKey ? pulumi.secret(args.assetProxySecretKey) : undefined;
             resourceInputs["assetProxyUrl"] = args?.assetProxyUrl;
+            resourceInputs["auditEventsApiLimit"] = args?.auditEventsApiLimit;
             resourceInputs["authorizedKeysEnabled"] = args?.authorizedKeysEnabled;
             resourceInputs["autoBanUserOnExcessiveProjectsDownload"] = args?.autoBanUserOnExcessiveProjectsDownload;
             resourceInputs["autoDevopsDomain"] = args?.autoDevopsDomain;
@@ -2261,6 +2287,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["grafanaEnabled"] = args?.grafanaEnabled;
             resourceInputs["grafanaUrl"] = args?.grafanaUrl;
             resourceInputs["gravatarEnabled"] = args?.gravatarEnabled;
+            resourceInputs["groupAuditEventsApiLimit"] = args?.groupAuditEventsApiLimit;
             resourceInputs["groupDownloadExportLimit"] = args?.groupDownloadExportLimit;
             resourceInputs["groupExportLimit"] = args?.groupExportLimit;
             resourceInputs["groupImportLimit"] = args?.groupImportLimit;
@@ -2353,6 +2380,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["pollingIntervalMultiplier"] = args?.pollingIntervalMultiplier;
             resourceInputs["preventMergeRequestsAuthorApproval"] = args?.preventMergeRequestsAuthorApproval;
             resourceInputs["preventMergeRequestsCommittersApproval"] = args?.preventMergeRequestsCommittersApproval;
+            resourceInputs["projectAuditEventsApiLimit"] = args?.projectAuditEventsApiLimit;
             resourceInputs["projectDownloadExportLimit"] = args?.projectDownloadExportLimit;
             resourceInputs["projectExportEnabled"] = args?.projectExportEnabled;
             resourceInputs["projectExportLimit"] = args?.projectExportLimit;
@@ -2389,6 +2417,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["scanExecutionPoliciesActionLimit"] = args?.scanExecutionPoliciesActionLimit;
             resourceInputs["scanExecutionPoliciesScheduleLimit"] = args?.scanExecutionPoliciesScheduleLimit;
             resourceInputs["searchRateLimit"] = args?.searchRateLimit;
+            resourceInputs["searchRateLimitAllowlistRaw"] = args?.searchRateLimitAllowlistRaw;
             resourceInputs["searchRateLimitUnauthenticated"] = args?.searchRateLimitUnauthenticated;
             resourceInputs["secretPushProtectionAvailable"] = args?.secretPushProtectionAvailable;
             resourceInputs["securityApprovalPoliciesLimit"] = args?.securityApprovalPoliciesLimit;
@@ -2512,6 +2541,7 @@ export class ApplicationSettings extends pulumi.CustomResource {
             resourceInputs["usersGetByIdLimitAllowlistRaw"] = args?.usersGetByIdLimitAllowlistRaw;
             resourceInputs["validRunnerRegistrars"] = args?.validRunnerRegistrars;
             resourceInputs["versionCheckEnabled"] = args?.versionCheckEnabled;
+            resourceInputs["virtualRegistriesEndpointsApiLimit"] = args?.virtualRegistriesEndpointsApiLimit;
             resourceInputs["webHookEventResendLimit"] = args?.webHookEventResendLimit;
             resourceInputs["webHookTestLimit"] = args?.webHookTestLimit;
             resourceInputs["webIdeClientsidePreviewEnabled"] = args?.webIdeClientsidePreviewEnabled;
@@ -2615,6 +2645,10 @@ export interface ApplicationSettingsState {
      * URL of the asset proxy server. GitLab restart is required to apply changes.
      */
     assetProxyUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+     */
+    auditEventsApiLimit?: pulumi.Input<number | undefined>;
     /**
      * By default, we write to the authorizedKeys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
      */
@@ -3132,6 +3166,10 @@ export interface ApplicationSettingsState {
      */
     gravatarEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    groupAuditEventsApiLimit?: pulumi.Input<number | undefined>;
+    /**
      * Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     groupDownloadExportLimit?: pulumi.Input<number | undefined>;
@@ -3500,6 +3538,10 @@ export interface ApplicationSettingsState {
      */
     preventMergeRequestsCommittersApproval?: pulumi.Input<boolean | undefined>;
     /**
+     * Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    projectAuditEventsApiLimit?: pulumi.Input<number | undefined>;
+    /**
      * Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     projectDownloadExportLimit?: pulumi.Input<number | undefined>;
@@ -3643,6 +3685,10 @@ export interface ApplicationSettingsState {
      * Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
      */
     searchRateLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+     */
+    searchRateLimitAllowlistRaw?: pulumi.Input<string | undefined>;
     /**
      * Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
      */
@@ -4130,7 +4176,7 @@ export interface ApplicationSettingsState {
      */
     usersGetByIdLimit?: pulumi.Input<number | undefined>;
     /**
-     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
      */
     usersGetByIdLimitAllowlistRaw?: pulumi.Input<string | undefined>;
     /**
@@ -4141,6 +4187,10 @@ export interface ApplicationSettingsState {
      * Let GitLab inform you when an update is available.
      */
     versionCheckEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+     */
+    virtualRegistriesEndpointsApiLimit?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
      */
@@ -4251,6 +4301,10 @@ export interface ApplicationSettingsArgs {
      * URL of the asset proxy server. GitLab restart is required to apply changes.
      */
     assetProxyUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+     */
+    auditEventsApiLimit?: pulumi.Input<number | undefined>;
     /**
      * By default, we write to the authorizedKeys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
      */
@@ -4760,6 +4814,10 @@ export interface ApplicationSettingsArgs {
      */
     gravatarEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    groupAuditEventsApiLimit?: pulumi.Input<number | undefined>;
+    /**
      * Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     groupDownloadExportLimit?: pulumi.Input<number | undefined>;
@@ -5128,6 +5186,10 @@ export interface ApplicationSettingsArgs {
      */
     preventMergeRequestsCommittersApproval?: pulumi.Input<boolean | undefined>;
     /**
+     * Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     */
+    projectAuditEventsApiLimit?: pulumi.Input<number | undefined>;
+    /**
      * Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      */
     projectDownloadExportLimit?: pulumi.Input<number | undefined>;
@@ -5271,6 +5333,10 @@ export interface ApplicationSettingsArgs {
      * Max number of requests per minute for performing a search while authenticated. To disable throttling set to 0.
      */
     searchRateLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+     */
+    searchRateLimitAllowlistRaw?: pulumi.Input<string | undefined>;
     /**
      * Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
      */
@@ -5758,7 +5824,7 @@ export interface ApplicationSettingsArgs {
      */
     usersGetByIdLimit?: pulumi.Input<number | undefined>;
     /**
-     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
      */
     usersGetByIdLimitAllowlistRaw?: pulumi.Input<string | undefined>;
     /**
@@ -5769,6 +5835,10 @@ export interface ApplicationSettingsArgs {
      * Let GitLab inform you when an update is available.
      */
     versionCheckEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+     */
+    virtualRegistriesEndpointsApiLimit?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.
      */

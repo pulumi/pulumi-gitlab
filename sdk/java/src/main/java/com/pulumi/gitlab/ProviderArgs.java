@@ -169,14 +169,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+     * The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
      * 
      */
     @Import(name="retries", json=true)
     private @Nullable Output<Integer> retries;
 
     /**
-     * @return The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+     * @return The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
      * 
      */
     public Optional<Output<Integer>> retries() {
@@ -444,7 +444,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retries The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+         * @param retries The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retries The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+         * @param retries The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
          * 
          * @return builder
          * 

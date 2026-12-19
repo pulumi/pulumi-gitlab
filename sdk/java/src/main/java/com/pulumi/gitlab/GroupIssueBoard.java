@@ -24,6 +24,75 @@ import javax.annotation.Nullable;
  * 
  * **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
  * 
+ * ## Example Usage
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.gitlab.Group;
+ * import com.pulumi.gitlab.GroupArgs;
+ * import com.pulumi.gitlab.GroupIssueBoard;
+ * import com.pulumi.gitlab.GroupIssueBoardArgs;
+ * import com.pulumi.gitlab.GroupLabel;
+ * import com.pulumi.gitlab.GroupLabelArgs;
+ * import com.pulumi.gitlab.inputs.GroupIssueBoardListArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new Group("example", GroupArgs.builder()
+ *             .name("test_group")
+ *             .path("test_group")
+ *             .description("An example group")
+ *             .build());
+ * 
+ *         // Basic example
+ *         var basic = new GroupIssueBoard("basic", GroupIssueBoardArgs.builder()
+ *             .group(example.id())
+ *             .name("issue board 6")
+ *             .build());
+ * 
+ *         var label = new GroupLabel("label", GroupLabelArgs.builder()
+ *             .group(example.id())
+ *             .name("label-1")
+ *             .color("#FF0000")
+ *             .build());
+ * 
+ *         // Example with all optional EE attributes
+ *         var allAttributes = new GroupIssueBoard("allAttributes", GroupIssueBoardArgs.builder()
+ *             .group(example.id())
+ *             .name("issue board 6")
+ *             .milestoneId(4)
+ *             .labels(label.labelId())
+ *             .build());
+ * 
+ *         // Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+ *         var statusLists = new GroupIssueBoard("statusLists", GroupIssueBoardArgs.builder()
+ *             .group(example.id())
+ *             .name("issue board 7")
+ *             .lists(GroupIssueBoardListArgs.builder()
+ *                 .statusId(1)
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Starting in Terraform v1.5.0, you can use an import block to import `gitlab.GroupIssueBoard`. For example:

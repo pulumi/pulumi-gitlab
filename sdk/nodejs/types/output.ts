@@ -4340,6 +4340,33 @@ export interface GetSecurityPolicyDocumentScanExecutionPolicySkipCi {
     allowed: boolean;
 }
 
+export interface GetSubscriptionBudgetCapsUserOverride {
+    /**
+     * Number of GitLab Credits the user can consume per billing period, including their included credits.
+     */
+    cap: number;
+    /**
+     * When the override was created.
+     */
+    createdAt: string;
+    /**
+     * Whether the override is enforced.
+     */
+    enabled: boolean;
+    /**
+     * When the override was last updated.
+     */
+    updatedAt: string;
+    /**
+     * The ID of the user the override applies to. Null when the user no longer exists.
+     */
+    userId: number;
+    /**
+     * The username of the user the override applies to. Null when the user no longer exists.
+     */
+    username: string;
+}
+
 export interface GetSystemHooksHook {
     /**
      * The date and time the hook was created in ISO8601 format.
@@ -4674,6 +4701,10 @@ export interface GroupIssueBoardList {
      * The explicit position of the list within the board, zero based.
      */
     position: number;
+    /**
+     * The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     */
+    statusId?: number;
 }
 
 export interface GroupProtectedEnvironmentApprovalRule {
@@ -4991,6 +5022,17 @@ export interface ProjectFeatureFlagStrategyScope {
     environmentScope: string;
 }
 
+export interface ProjectFineGrainedTokenScopeTimeouts {
+    /**
+     * How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+     */
+    create?: string;
+    /**
+     * How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+     */
+    update?: string;
+}
+
 export interface ProjectHookCustomHeader {
     /**
      * Key of the custom header.
@@ -5038,6 +5080,10 @@ export interface ProjectIssueBoardList {
      * The position of the list within the board. The position for the list is based on the its position in the `lists` array.
      */
     position: number;
+    /**
+     * The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     */
+    statusId?: number;
 }
 
 export interface ProjectIssueTaskCompletionStatus {

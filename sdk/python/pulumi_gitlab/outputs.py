@@ -49,6 +49,7 @@ __all__ = [
     'ProjectFeatureFlagStrategy',
     'ProjectFeatureFlagStrategyParameters',
     'ProjectFeatureFlagStrategyScope',
+    'ProjectFineGrainedTokenScopeTimeouts',
     'ProjectHookCustomHeader',
     'ProjectHookUrlVariable',
     'ProjectIssueBoardList',
@@ -182,6 +183,7 @@ __all__ = [
     'GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsResult',
     'GetSecurityPolicyDocumentScanExecutionPolicyRuleResult',
     'GetSecurityPolicyDocumentScanExecutionPolicySkipCiResult',
+    'GetSubscriptionBudgetCapsUserOverrideResult',
     'GetSystemHooksHookResult',
     'GetUserSshkeysKeyResult',
     'GetUsersUserResult',
@@ -1390,6 +1392,8 @@ class GroupIssueBoardList(dict):
         suggest = None
         if key == "labelId":
             suggest = "label_id"
+        elif key == "statusId":
+            suggest = "status_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in GroupIssueBoardList. Access the value via the '{suggest}' property getter instead.")
@@ -1405,11 +1409,13 @@ class GroupIssueBoardList(dict):
     def __init__(__self__, *,
                  id: Optional[_builtins.int] = None,
                  label_id: Optional[_builtins.int] = None,
-                 position: Optional[_builtins.int] = None):
+                 position: Optional[_builtins.int] = None,
+                 status_id: Optional[_builtins.int] = None):
         """
         :param _builtins.int id: The ID of the list.
         :param _builtins.int label_id: The ID of the label the list should be scoped to.
         :param _builtins.int position: The explicit position of the list within the board, zero based.
+        :param _builtins.int status_id: The ID of the status the list should be scoped to. Requires a GitLab EE license.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -1417,6 +1423,8 @@ class GroupIssueBoardList(dict):
             pulumi.set(__self__, "label_id", label_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if status_id is not None:
+            pulumi.set(__self__, "status_id", status_id)
 
     @_builtins.property
     @pulumi.getter
@@ -1441,6 +1449,14 @@ class GroupIssueBoardList(dict):
         The explicit position of the list within the board, zero based.
         """
         return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter(name="statusId")
+    def status_id(self) -> Optional[_builtins.int]:
+        """
+        The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        """
+        return pulumi.get(self, "status_id")
 
 
 @pulumi.output_type
@@ -2600,6 +2616,37 @@ class ProjectFeatureFlagStrategyScope(dict):
 
 
 @pulumi.output_type
+class ProjectFineGrainedTokenScopeTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+        :param _builtins.str update: How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class ProjectHookCustomHeader(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
@@ -2670,6 +2717,8 @@ class ProjectIssueBoardList(dict):
             suggest = "label_id"
         elif key == "milestoneId":
             suggest = "milestone_id"
+        elif key == "statusId":
+            suggest = "status_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ProjectIssueBoardList. Access the value via the '{suggest}' property getter instead.")
@@ -2688,7 +2737,8 @@ class ProjectIssueBoardList(dict):
                  iteration_id: Optional[_builtins.int] = None,
                  label_id: Optional[_builtins.int] = None,
                  milestone_id: Optional[_builtins.int] = None,
-                 position: Optional[_builtins.int] = None):
+                 position: Optional[_builtins.int] = None,
+                 status_id: Optional[_builtins.int] = None):
         """
         :param _builtins.int assignee_id: The ID of the assignee the list should be scoped to. Requires a GitLab EE license.
         :param _builtins.int id: The ID of the list
@@ -2696,6 +2746,7 @@ class ProjectIssueBoardList(dict):
         :param _builtins.int label_id: The ID of the label the list should be scoped to. Requires a GitLab EE license.
         :param _builtins.int milestone_id: The ID of the milestone the list should be scoped to. Requires a GitLab EE license.
         :param _builtins.int position: The position of the list within the board. The position for the list is based on the its position in the `lists` array.
+        :param _builtins.int status_id: The ID of the status the list should be scoped to. Requires a GitLab EE license.
         """
         if assignee_id is not None:
             pulumi.set(__self__, "assignee_id", assignee_id)
@@ -2709,6 +2760,8 @@ class ProjectIssueBoardList(dict):
             pulumi.set(__self__, "milestone_id", milestone_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if status_id is not None:
+            pulumi.set(__self__, "status_id", status_id)
 
     @_builtins.property
     @pulumi.getter(name="assigneeId")
@@ -2757,6 +2810,14 @@ class ProjectIssueBoardList(dict):
         The position of the list within the board. The position for the list is based on the its position in the `lists` array.
         """
         return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter(name="statusId")
+    def status_id(self) -> Optional[_builtins.int]:
+        """
+        The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        """
+        return pulumi.get(self, "status_id")
 
 
 @pulumi.output_type
@@ -15718,6 +15779,79 @@ class GetSecurityPolicyDocumentScanExecutionPolicySkipCiResult(dict):
         Allow (true) or prevent (false) the use of skip-ci directive.
         """
         return pulumi.get(self, "allowed")
+
+
+@pulumi.output_type
+class GetSubscriptionBudgetCapsUserOverrideResult(dict):
+    def __init__(__self__, *,
+                 cap: _builtins.float,
+                 created_at: _builtins.str,
+                 enabled: _builtins.bool,
+                 updated_at: _builtins.str,
+                 user_id: _builtins.int,
+                 username: _builtins.str):
+        """
+        :param _builtins.float cap: Number of GitLab Credits the user can consume per billing period, including their included credits.
+        :param _builtins.str created_at: When the override was created.
+        :param _builtins.bool enabled: Whether the override is enforced.
+        :param _builtins.str updated_at: When the override was last updated.
+        :param _builtins.int user_id: The ID of the user the override applies to. Null when the user no longer exists.
+        :param _builtins.str username: The username of the user the override applies to. Null when the user no longer exists.
+        """
+        pulumi.set(__self__, "cap", cap)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "user_id", user_id)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def cap(self) -> _builtins.float:
+        """
+        Number of GitLab Credits the user can consume per billing period, including their included credits.
+        """
+        return pulumi.get(self, "cap")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        When the override was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the override is enforced.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        When the override was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> _builtins.int:
+        """
+        The ID of the user the override applies to. Null when the user no longer exists.
+        """
+        return pulumi.get(self, "user_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        The username of the user the override applies to. Null when the user no longer exists.
+        """
+        return pulumi.get(self, "username")
 
 
 @pulumi.output_type

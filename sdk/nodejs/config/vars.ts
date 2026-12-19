@@ -118,7 +118,7 @@ Object.defineProperty(exports, "insecure", {
 });
 
 /**
- * The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+ * The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
  */
 export declare const retries: number | undefined;
 Object.defineProperty(exports, "retries", {

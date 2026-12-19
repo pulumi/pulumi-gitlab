@@ -44,7 +44,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.bool] enable_auto_ci_support: If automatic CI support should be enabled or not. This only works when not providing a token.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: A map of headers to append to all API request to the GitLab instance.
         :param pulumi.Input[_builtins.bool] insecure: When set to true this disables SSL verification of the connection to the GitLab instance.
-        :param pulumi.Input[_builtins.int] retries: The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+        :param pulumi.Input[_builtins.int] retries: The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
         :param pulumi.Input[_builtins.str] token: The OAuth2 Token, Project, Group, Personal Access Token or CI Job Token used to connect to GitLab. The OAuth method is used in this provider for authentication (using Bearer authorization token). See https://docs.gitlab.com/api/#authentication for details. It may be sourced from the `GITLAB_TOKEN` environment variable.
         """
         if base_url is not None:
@@ -196,7 +196,7 @@ class ProviderArgs:
     @pulumi.getter
     def retries(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+        The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
         """
         return pulumi.get(self, "retries")
 
@@ -255,7 +255,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.bool] enable_auto_ci_support: If automatic CI support should be enabled or not. This only works when not providing a token.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: A map of headers to append to all API request to the GitLab instance.
         :param pulumi.Input[_builtins.bool] insecure: When set to true this disables SSL verification of the connection to the GitLab instance.
-        :param pulumi.Input[_builtins.int] retries: The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+        :param pulumi.Input[_builtins.int] retries: The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
         :param pulumi.Input[_builtins.str] token: The OAuth2 Token, Project, Group, Personal Access Token or CI Job Token used to connect to GitLab. The OAuth method is used in this provider for authentication (using Bearer authorization token). See https://docs.gitlab.com/api/#authentication for details. It may be sourced from the `GITLAB_TOKEN` environment variable.
         """
         ...

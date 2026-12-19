@@ -48,6 +48,12 @@ namespace Pulumi.GitLab.Inputs
         [Input("position")]
         public Input<int>? Position { get; set; }
 
+        /// <summary>
+        /// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        /// </summary>
+        [Input("statusId")]
+        public Input<int>? StatusId { get; set; }
+
         public ProjectIssueBoardListGetArgs()
         {
         }

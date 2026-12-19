@@ -34,6 +34,36 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     * 
+     */
+    @Import(name="authPassword")
+    private @Nullable Output<String> authPassword;
+
+    /**
+     * @return Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     * 
+     */
+    public Optional<Output<String>> authPassword() {
+        return Optional.ofNullable(this.authPassword);
+    }
+
+    /**
+     * Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     * 
+     */
+    @Import(name="authUser")
+    private @Nullable Output<String> authUser;
+
+    /**
+     * @return Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     * 
+     */
+    public Optional<Output<String>> authUser() {
+        return Optional.ofNullable(this.authUser);
+    }
+
+    /**
      * Determines if the mirror is enabled.
      * 
      */
@@ -124,14 +154,14 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      * 
      */
     @Import(name="url", required=true)
     private Output<String> url;
 
     /**
-     * @return The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * @return The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      * 
      */
     public Output<String> url() {
@@ -142,6 +172,8 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
 
     private ProjectPushMirrorArgs(ProjectPushMirrorArgs $) {
         this.authMethod = $.authMethod;
+        this.authPassword = $.authPassword;
+        this.authUser = $.authUser;
         this.enabled = $.enabled;
         this.hostKeys = $.hostKeys;
         this.keepDivergentRefs = $.keepDivergentRefs;
@@ -188,6 +220,48 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder authMethod(String authMethod) {
             return authMethod(Output.of(authMethod));
+        }
+
+        /**
+         * @param authPassword Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authPassword(@Nullable Output<String> authPassword) {
+            $.authPassword = authPassword;
+            return this;
+        }
+
+        /**
+         * @param authPassword Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authPassword(String authPassword) {
+            return authPassword(Output.of(authPassword));
+        }
+
+        /**
+         * @param authUser Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authUser(@Nullable Output<String> authUser) {
+            $.authUser = authUser;
+            return this;
+        }
+
+        /**
+         * @param authUser Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authUser(String authUser) {
+            return authUser(Output.of(authUser));
         }
 
         /**
@@ -327,7 +401,7 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param url The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+         * @param url The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
          * 
          * @return builder
          * 
@@ -338,7 +412,7 @@ public final class ProjectPushMirrorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param url The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+         * @param url The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
          * 
          * @return builder
          * 

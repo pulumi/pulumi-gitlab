@@ -25,6 +25,10 @@ namespace Pulumi.GitLab.Outputs
         /// The explicit position of the list within the board, zero based.
         /// </summary>
         public readonly int? Position;
+        /// <summary>
+        /// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        /// </summary>
+        public readonly int? StatusId;
 
         [OutputConstructor]
         private GroupIssueBoardList(
@@ -32,11 +36,14 @@ namespace Pulumi.GitLab.Outputs
 
             int? labelId,
 
-            int? position)
+            int? position,
+
+            int? statusId)
         {
             Id = id;
             LabelId = labelId;
             Position = position;
+            StatusId = statusId;
         }
     }
 }
