@@ -91,6 +91,9 @@ import javax.annotation.Nullable;
  *                     .build(),
  *                 ProjectIssueBoardListArgs.builder()
  *                     .milestoneId(exampleProjectMilestone.milestoneId())
+ *                     .build(),
+ *                 ProjectIssueBoardListArgs.builder()
+ *                     .statusId(1)
  *                     .build())
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(exampleProjectMembership)

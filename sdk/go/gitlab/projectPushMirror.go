@@ -44,6 +44,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// Credentials can also be set separately from the URL
+//			_, err = gitlab.NewProjectPushMirror(ctx, "bar", &gitlab.ProjectPushMirrorArgs{
+//				Project:      pulumi.String("1"),
+//				Url:          pulumi.String("https://github.com/org/repository.git"),
+//				AuthMethod:   pulumi.String("password"),
+//				AuthUser:     pulumi.String("username"),
+//				AuthPassword: pulumi.Any(mirrorPassword),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -66,6 +77,10 @@ type ProjectPushMirror struct {
 
 	// Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
 	AuthMethod pulumi.StringOutput `pulumi:"authMethod"`
+	// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+	AuthPassword pulumi.StringPtrOutput `pulumi:"authPassword"`
+	// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+	AuthUser pulumi.StringPtrOutput `pulumi:"authUser"`
 	// Determines if the mirror is enabled.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full knownHosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `sshKnownHosts` representation and does not return them.
@@ -80,7 +95,7 @@ type ProjectPushMirror struct {
 	OnlyProtectedBranches pulumi.BoolOutput `pulumi:"onlyProtectedBranches"`
 	// The id of the project.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+	// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 	Url pulumi.StringOutput `pulumi:"url"`
 }
 
@@ -97,10 +112,14 @@ func NewProjectPushMirror(ctx *pulumi.Context,
 	if args.Url == nil {
 		return nil, errors.New("invalid value for required argument 'Url'")
 	}
+	if args.AuthPassword != nil {
+		args.AuthPassword = pulumi.ToSecret(args.AuthPassword).(pulumi.StringPtrInput)
+	}
 	if args.Url != nil {
 		args.Url = pulumi.ToSecret(args.Url).(pulumi.StringInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"authPassword",
 		"url",
 	})
 	opts = append(opts, secrets)
@@ -129,6 +148,10 @@ func GetProjectPushMirror(ctx *pulumi.Context,
 type projectPushMirrorState struct {
 	// Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
 	AuthMethod *string `pulumi:"authMethod"`
+	// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+	AuthPassword *string `pulumi:"authPassword"`
+	// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+	AuthUser *string `pulumi:"authUser"`
 	// Determines if the mirror is enabled.
 	Enabled *bool `pulumi:"enabled"`
 	// SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full knownHosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `sshKnownHosts` representation and does not return them.
@@ -143,13 +166,17 @@ type projectPushMirrorState struct {
 	OnlyProtectedBranches *bool `pulumi:"onlyProtectedBranches"`
 	// The id of the project.
 	Project *string `pulumi:"project"`
-	// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+	// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 	Url *string `pulumi:"url"`
 }
 
 type ProjectPushMirrorState struct {
 	// Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
 	AuthMethod pulumi.StringPtrInput
+	// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+	AuthPassword pulumi.StringPtrInput
+	// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+	AuthUser pulumi.StringPtrInput
 	// Determines if the mirror is enabled.
 	Enabled pulumi.BoolPtrInput
 	// SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full knownHosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `sshKnownHosts` representation and does not return them.
@@ -164,7 +191,7 @@ type ProjectPushMirrorState struct {
 	OnlyProtectedBranches pulumi.BoolPtrInput
 	// The id of the project.
 	Project pulumi.StringPtrInput
-	// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+	// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 	Url pulumi.StringPtrInput
 }
 
@@ -181,6 +208,10 @@ func ProjectPushMirrorExists(ctx *pulumi.Context,
 type projectPushMirrorArgs struct {
 	// Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
 	AuthMethod *string `pulumi:"authMethod"`
+	// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+	AuthPassword *string `pulumi:"authPassword"`
+	// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+	AuthUser *string `pulumi:"authUser"`
 	// Determines if the mirror is enabled.
 	Enabled *bool `pulumi:"enabled"`
 	// SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full knownHosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `sshKnownHosts` representation and does not return them.
@@ -193,7 +224,7 @@ type projectPushMirrorArgs struct {
 	OnlyProtectedBranches *bool `pulumi:"onlyProtectedBranches"`
 	// The id of the project.
 	Project string `pulumi:"project"`
-	// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+	// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 	Url string `pulumi:"url"`
 }
 
@@ -201,6 +232,10 @@ type projectPushMirrorArgs struct {
 type ProjectPushMirrorArgs struct {
 	// Determines the mirror authentication method. Valid values are: `sshPublicKey`, `password`.
 	AuthMethod pulumi.StringPtrInput
+	// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+	AuthPassword pulumi.StringPtrInput
+	// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+	AuthUser pulumi.StringPtrInput
 	// Determines if the mirror is enabled.
 	Enabled pulumi.BoolPtrInput
 	// SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full knownHosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `sshKnownHosts` representation and does not return them.
@@ -213,7 +248,7 @@ type ProjectPushMirrorArgs struct {
 	OnlyProtectedBranches pulumi.BoolPtrInput
 	// The id of the project.
 	Project pulumi.StringInput
-	// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+	// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 	Url pulumi.StringInput
 }
 
@@ -309,6 +344,16 @@ func (o ProjectPushMirrorOutput) AuthMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectPushMirror) pulumi.StringOutput { return v.AuthMethod }).(pulumi.StringOutput)
 }
 
+// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+func (o ProjectPushMirrorOutput) AuthPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectPushMirror) pulumi.StringPtrOutput { return v.AuthPassword }).(pulumi.StringPtrOutput)
+}
+
+// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+func (o ProjectPushMirrorOutput) AuthUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectPushMirror) pulumi.StringPtrOutput { return v.AuthUser }).(pulumi.StringPtrOutput)
+}
+
 // Determines if the mirror is enabled.
 func (o ProjectPushMirrorOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ProjectPushMirror) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
@@ -344,7 +389,7 @@ func (o ProjectPushMirrorOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectPushMirror) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+// The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
 func (o ProjectPushMirrorOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectPushMirror) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }

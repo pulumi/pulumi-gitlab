@@ -105,6 +105,21 @@ public final class ProjectIssueBoardListArgs extends com.pulumi.resources.Resour
         return Optional.ofNullable(this.position);
     }
 
+    /**
+     * The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    @Import(name="statusId")
+    private @Nullable Output<Integer> statusId;
+
+    /**
+     * @return The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    public Optional<Output<Integer>> statusId() {
+        return Optional.ofNullable(this.statusId);
+    }
+
     private ProjectIssueBoardListArgs() {}
 
     private ProjectIssueBoardListArgs(ProjectIssueBoardListArgs $) {
@@ -114,6 +129,7 @@ public final class ProjectIssueBoardListArgs extends com.pulumi.resources.Resour
         this.labelId = $.labelId;
         this.milestoneId = $.milestoneId;
         this.position = $.position;
+        this.statusId = $.statusId;
     }
 
     public static Builder builder() {
@@ -258,6 +274,27 @@ public final class ProjectIssueBoardListArgs extends com.pulumi.resources.Resour
          */
         public Builder position(Integer position) {
             return position(Output.of(position));
+        }
+
+        /**
+         * @param statusId The ID of the status the list should be scoped to. Requires a GitLab EE license.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder statusId(@Nullable Output<Integer> statusId) {
+            $.statusId = statusId;
+            return this;
+        }
+
+        /**
+         * @param statusId The ID of the status the list should be scoped to. Requires a GitLab EE license.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder statusId(Integer statusId) {
+            return statusId(Output.of(statusId));
         }
 
         public ProjectIssueBoardListArgs build() {

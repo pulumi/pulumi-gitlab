@@ -153,6 +153,8 @@ import com.pulumi.gitlab.inputs.GetRunnersArgs;
 import com.pulumi.gitlab.inputs.GetRunnersPlainArgs;
 import com.pulumi.gitlab.inputs.GetSecurityPolicyDocumentArgs;
 import com.pulumi.gitlab.inputs.GetSecurityPolicyDocumentPlainArgs;
+import com.pulumi.gitlab.inputs.GetSubscriptionBudgetCapsArgs;
+import com.pulumi.gitlab.inputs.GetSubscriptionBudgetCapsPlainArgs;
 import com.pulumi.gitlab.inputs.GetSystemHookArgs;
 import com.pulumi.gitlab.inputs.GetSystemHookPlainArgs;
 import com.pulumi.gitlab.inputs.GetUserArgs;
@@ -237,6 +239,7 @@ import com.pulumi.gitlab.outputs.GetRunnerControllerScopesResult;
 import com.pulumi.gitlab.outputs.GetRunnerControllersResult;
 import com.pulumi.gitlab.outputs.GetRunnersResult;
 import com.pulumi.gitlab.outputs.GetSecurityPolicyDocumentResult;
+import com.pulumi.gitlab.outputs.GetSubscriptionBudgetCapsResult;
 import com.pulumi.gitlab.outputs.GetSystemHookResult;
 import com.pulumi.gitlab.outputs.GetSystemHooksResult;
 import com.pulumi.gitlab.outputs.GetUserResult;
@@ -14838,6 +14841,111 @@ public final class GitlabFunctions {
      */
     public static CompletableFuture<GetSecurityPolicyDocumentResult> getSecurityPolicyDocumentPlain(GetSecurityPolicyDocumentPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("gitlab:index/getSecurityPolicyDocument:getSecurityPolicyDocument", TypeShape.of(GetSecurityPolicyDocumentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCaps() {
+        return getSubscriptionBudgetCaps(GetSubscriptionBudgetCapsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCapsPlain() {
+        return getSubscriptionBudgetCapsPlain(GetSubscriptionBudgetCapsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCaps(GetSubscriptionBudgetCapsArgs args) {
+        return getSubscriptionBudgetCaps(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCapsPlain(GetSubscriptionBudgetCapsPlainArgs args) {
+        return getSubscriptionBudgetCapsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCaps(GetSubscriptionBudgetCapsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("gitlab:index/getSubscriptionBudgetCaps:getSubscriptionBudgetCaps", TypeShape.of(GetSubscriptionBudgetCapsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCaps(GetSubscriptionBudgetCapsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("gitlab:index/getSubscriptionBudgetCaps:getSubscriptionBudgetCaps", TypeShape.of(GetSubscriptionBudgetCapsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The `gitlab.getSubscriptionBudgetCaps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.
+     * 
+     * On GitLab.com, the caps belong to the subscription of a top-level group and require the Owner role for the group. On GitLab Self-Managed and GitLab Dedicated, omit `namespacePath` to read the caps of the instance subscription, which requires administrator access.
+     * 
+     * Use `gitlab.SubscriptionBudgetCap` and `gitlab.SubscriptionBudgetCapUserOverride` to manage the flat user cap and the overrides. The subscription cap is managed in the Customers Portal.
+     * 
+     * **Upstream API**: [GitLab GraphQL API docs](https://docs.gitlab.com/api/graphql/reference/#gitlabsubscriptionbudgetcaps)
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetSubscriptionBudgetCapsResult> getSubscriptionBudgetCapsPlain(GetSubscriptionBudgetCapsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("gitlab:index/getSubscriptionBudgetCaps:getSubscriptionBudgetCaps", TypeShape.of(GetSubscriptionBudgetCapsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * The `gitlab.SystemHook` data source allows to retrieve details about a system hook.

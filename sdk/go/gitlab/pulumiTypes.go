@@ -2207,6 +2207,8 @@ type GroupIssueBoardList struct {
 	LabelId *int `pulumi:"labelId"`
 	// The explicit position of the list within the board, zero based.
 	Position *int `pulumi:"position"`
+	// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+	StatusId *int `pulumi:"statusId"`
 }
 
 // GroupIssueBoardListInput is an input type that accepts GroupIssueBoardListArgs and GroupIssueBoardListOutput values.
@@ -2227,6 +2229,8 @@ type GroupIssueBoardListArgs struct {
 	LabelId pulumi.IntPtrInput `pulumi:"labelId"`
 	// The explicit position of the list within the board, zero based.
 	Position pulumi.IntPtrInput `pulumi:"position"`
+	// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+	StatusId pulumi.IntPtrInput `pulumi:"statusId"`
 }
 
 func (GroupIssueBoardListArgs) ElementType() reflect.Type {
@@ -2293,6 +2297,11 @@ func (o GroupIssueBoardListOutput) LabelId() pulumi.IntPtrOutput {
 // The explicit position of the list within the board, zero based.
 func (o GroupIssueBoardListOutput) Position() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GroupIssueBoardList) *int { return v.Position }).(pulumi.IntPtrOutput)
+}
+
+// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+func (o GroupIssueBoardListOutput) StatusId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GroupIssueBoardList) *int { return v.StatusId }).(pulumi.IntPtrOutput)
 }
 
 type GroupIssueBoardListArrayOutput struct{ *pulumi.OutputState }
@@ -4996,6 +5005,162 @@ func (o ProjectFeatureFlagStrategyScopeArrayOutput) Index(i pulumi.IntInput) Pro
 	}).(ProjectFeatureFlagStrategyScopeOutput)
 }
 
+type ProjectFineGrainedTokenScopeTimeouts struct {
+	// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+	Create *string `pulumi:"create"`
+	// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+	Update *string `pulumi:"update"`
+}
+
+// ProjectFineGrainedTokenScopeTimeoutsInput is an input type that accepts ProjectFineGrainedTokenScopeTimeoutsArgs and ProjectFineGrainedTokenScopeTimeoutsOutput values.
+// You can construct a concrete instance of `ProjectFineGrainedTokenScopeTimeoutsInput` via:
+//
+//	ProjectFineGrainedTokenScopeTimeoutsArgs{...}
+type ProjectFineGrainedTokenScopeTimeoutsInput interface {
+	pulumi.Input
+
+	ToProjectFineGrainedTokenScopeTimeoutsOutput() ProjectFineGrainedTokenScopeTimeoutsOutput
+	ToProjectFineGrainedTokenScopeTimeoutsOutputWithContext(context.Context) ProjectFineGrainedTokenScopeTimeoutsOutput
+}
+
+type ProjectFineGrainedTokenScopeTimeoutsArgs struct {
+	// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ProjectFineGrainedTokenScopeTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectFineGrainedTokenScopeTimeouts)(nil)).Elem()
+}
+
+func (i ProjectFineGrainedTokenScopeTimeoutsArgs) ToProjectFineGrainedTokenScopeTimeoutsOutput() ProjectFineGrainedTokenScopeTimeoutsOutput {
+	return i.ToProjectFineGrainedTokenScopeTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ProjectFineGrainedTokenScopeTimeoutsArgs) ToProjectFineGrainedTokenScopeTimeoutsOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectFineGrainedTokenScopeTimeoutsOutput)
+}
+
+func (i ProjectFineGrainedTokenScopeTimeoutsArgs) ToProjectFineGrainedTokenScopeTimeoutsPtrOutput() ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return i.ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ProjectFineGrainedTokenScopeTimeoutsArgs) ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectFineGrainedTokenScopeTimeoutsOutput).ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ProjectFineGrainedTokenScopeTimeoutsPtrInput is an input type that accepts ProjectFineGrainedTokenScopeTimeoutsArgs, ProjectFineGrainedTokenScopeTimeoutsPtr and ProjectFineGrainedTokenScopeTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ProjectFineGrainedTokenScopeTimeoutsPtrInput` via:
+//
+//	        ProjectFineGrainedTokenScopeTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProjectFineGrainedTokenScopeTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToProjectFineGrainedTokenScopeTimeoutsPtrOutput() ProjectFineGrainedTokenScopeTimeoutsPtrOutput
+	ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(context.Context) ProjectFineGrainedTokenScopeTimeoutsPtrOutput
+}
+
+type projectFineGrainedTokenScopeTimeoutsPtrType ProjectFineGrainedTokenScopeTimeoutsArgs
+
+func ProjectFineGrainedTokenScopeTimeoutsPtr(v *ProjectFineGrainedTokenScopeTimeoutsArgs) ProjectFineGrainedTokenScopeTimeoutsPtrInput {
+	return (*projectFineGrainedTokenScopeTimeoutsPtrType)(v)
+}
+
+func (*projectFineGrainedTokenScopeTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectFineGrainedTokenScopeTimeouts)(nil)).Elem()
+}
+
+func (i *projectFineGrainedTokenScopeTimeoutsPtrType) ToProjectFineGrainedTokenScopeTimeoutsPtrOutput() ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return i.ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *projectFineGrainedTokenScopeTimeoutsPtrType) ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectFineGrainedTokenScopeTimeoutsPtrOutput)
+}
+
+type ProjectFineGrainedTokenScopeTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ProjectFineGrainedTokenScopeTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectFineGrainedTokenScopeTimeouts)(nil)).Elem()
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) ToProjectFineGrainedTokenScopeTimeoutsOutput() ProjectFineGrainedTokenScopeTimeoutsOutput {
+	return o
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) ToProjectFineGrainedTokenScopeTimeoutsOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsOutput {
+	return o
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) ToProjectFineGrainedTokenScopeTimeoutsPtrOutput() ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return o.ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProjectFineGrainedTokenScopeTimeouts) *ProjectFineGrainedTokenScopeTimeouts {
+		return &v
+	}).(ProjectFineGrainedTokenScopeTimeoutsPtrOutput)
+}
+
+// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProjectFineGrainedTokenScopeTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+func (o ProjectFineGrainedTokenScopeTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProjectFineGrainedTokenScopeTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ProjectFineGrainedTokenScopeTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ProjectFineGrainedTokenScopeTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectFineGrainedTokenScopeTimeouts)(nil)).Elem()
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsPtrOutput) ToProjectFineGrainedTokenScopeTimeoutsPtrOutput() ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return o
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsPtrOutput) ToProjectFineGrainedTokenScopeTimeoutsPtrOutputWithContext(ctx context.Context) ProjectFineGrainedTokenScopeTimeoutsPtrOutput {
+	return o
+}
+
+func (o ProjectFineGrainedTokenScopeTimeoutsPtrOutput) Elem() ProjectFineGrainedTokenScopeTimeoutsOutput {
+	return o.ApplyT(func(v *ProjectFineGrainedTokenScopeTimeouts) ProjectFineGrainedTokenScopeTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ProjectFineGrainedTokenScopeTimeouts
+		return ret
+	}).(ProjectFineGrainedTokenScopeTimeoutsOutput)
+}
+
+// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+func (o ProjectFineGrainedTokenScopeTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectFineGrainedTokenScopeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+func (o ProjectFineGrainedTokenScopeTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectFineGrainedTokenScopeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type ProjectHookCustomHeader struct {
 	// Key of the custom header.
 	Key string `pulumi:"key"`
@@ -5221,6 +5386,8 @@ type ProjectIssueBoardList struct {
 	MilestoneId *int `pulumi:"milestoneId"`
 	// The position of the list within the board. The position for the list is based on the its position in the `lists` array.
 	Position *int `pulumi:"position"`
+	// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+	StatusId *int `pulumi:"statusId"`
 }
 
 // ProjectIssueBoardListInput is an input type that accepts ProjectIssueBoardListArgs and ProjectIssueBoardListOutput values.
@@ -5247,6 +5414,8 @@ type ProjectIssueBoardListArgs struct {
 	MilestoneId pulumi.IntPtrInput `pulumi:"milestoneId"`
 	// The position of the list within the board. The position for the list is based on the its position in the `lists` array.
 	Position pulumi.IntPtrInput `pulumi:"position"`
+	// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+	StatusId pulumi.IntPtrInput `pulumi:"statusId"`
 }
 
 func (ProjectIssueBoardListArgs) ElementType() reflect.Type {
@@ -5328,6 +5497,11 @@ func (o ProjectIssueBoardListOutput) MilestoneId() pulumi.IntPtrOutput {
 // The position of the list within the board. The position for the list is based on the its position in the `lists` array.
 func (o ProjectIssueBoardListOutput) Position() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ProjectIssueBoardList) *int { return v.Position }).(pulumi.IntPtrOutput)
+}
+
+// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+func (o ProjectIssueBoardListOutput) StatusId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProjectIssueBoardList) *int { return v.StatusId }).(pulumi.IntPtrOutput)
 }
 
 type ProjectIssueBoardListArrayOutput struct{ *pulumi.OutputState }
@@ -26719,6 +26893,148 @@ func (o GetSecurityPolicyDocumentScanExecutionPolicySkipCiPtrOutput) Allowed() p
 	}).(pulumi.BoolPtrOutput)
 }
 
+type GetSubscriptionBudgetCapsUserOverride struct {
+	// Number of GitLab Credits the user can consume per billing period, including their included credits.
+	Cap float64 `pulumi:"cap"`
+	// When the override was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// Whether the override is enforced.
+	Enabled bool `pulumi:"enabled"`
+	// When the override was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// The ID of the user the override applies to. Null when the user no longer exists.
+	UserId int `pulumi:"userId"`
+	// The username of the user the override applies to. Null when the user no longer exists.
+	Username string `pulumi:"username"`
+}
+
+// GetSubscriptionBudgetCapsUserOverrideInput is an input type that accepts GetSubscriptionBudgetCapsUserOverrideArgs and GetSubscriptionBudgetCapsUserOverrideOutput values.
+// You can construct a concrete instance of `GetSubscriptionBudgetCapsUserOverrideInput` via:
+//
+//	GetSubscriptionBudgetCapsUserOverrideArgs{...}
+type GetSubscriptionBudgetCapsUserOverrideInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionBudgetCapsUserOverrideOutput() GetSubscriptionBudgetCapsUserOverrideOutput
+	ToGetSubscriptionBudgetCapsUserOverrideOutputWithContext(context.Context) GetSubscriptionBudgetCapsUserOverrideOutput
+}
+
+type GetSubscriptionBudgetCapsUserOverrideArgs struct {
+	// Number of GitLab Credits the user can consume per billing period, including their included credits.
+	Cap pulumi.Float64Input `pulumi:"cap"`
+	// When the override was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Whether the override is enforced.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// When the override was last updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// The ID of the user the override applies to. Null when the user no longer exists.
+	UserId pulumi.IntInput `pulumi:"userId"`
+	// The username of the user the override applies to. Null when the user no longer exists.
+	Username pulumi.StringInput `pulumi:"username"`
+}
+
+func (GetSubscriptionBudgetCapsUserOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionBudgetCapsUserOverride)(nil)).Elem()
+}
+
+func (i GetSubscriptionBudgetCapsUserOverrideArgs) ToGetSubscriptionBudgetCapsUserOverrideOutput() GetSubscriptionBudgetCapsUserOverrideOutput {
+	return i.ToGetSubscriptionBudgetCapsUserOverrideOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionBudgetCapsUserOverrideArgs) ToGetSubscriptionBudgetCapsUserOverrideOutputWithContext(ctx context.Context) GetSubscriptionBudgetCapsUserOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionBudgetCapsUserOverrideOutput)
+}
+
+// GetSubscriptionBudgetCapsUserOverrideArrayInput is an input type that accepts GetSubscriptionBudgetCapsUserOverrideArray and GetSubscriptionBudgetCapsUserOverrideArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionBudgetCapsUserOverrideArrayInput` via:
+//
+//	GetSubscriptionBudgetCapsUserOverrideArray{ GetSubscriptionBudgetCapsUserOverrideArgs{...} }
+type GetSubscriptionBudgetCapsUserOverrideArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionBudgetCapsUserOverrideArrayOutput() GetSubscriptionBudgetCapsUserOverrideArrayOutput
+	ToGetSubscriptionBudgetCapsUserOverrideArrayOutputWithContext(context.Context) GetSubscriptionBudgetCapsUserOverrideArrayOutput
+}
+
+type GetSubscriptionBudgetCapsUserOverrideArray []GetSubscriptionBudgetCapsUserOverrideInput
+
+func (GetSubscriptionBudgetCapsUserOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionBudgetCapsUserOverride)(nil)).Elem()
+}
+
+func (i GetSubscriptionBudgetCapsUserOverrideArray) ToGetSubscriptionBudgetCapsUserOverrideArrayOutput() GetSubscriptionBudgetCapsUserOverrideArrayOutput {
+	return i.ToGetSubscriptionBudgetCapsUserOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionBudgetCapsUserOverrideArray) ToGetSubscriptionBudgetCapsUserOverrideArrayOutputWithContext(ctx context.Context) GetSubscriptionBudgetCapsUserOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionBudgetCapsUserOverrideArrayOutput)
+}
+
+type GetSubscriptionBudgetCapsUserOverrideOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionBudgetCapsUserOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionBudgetCapsUserOverride)(nil)).Elem()
+}
+
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) ToGetSubscriptionBudgetCapsUserOverrideOutput() GetSubscriptionBudgetCapsUserOverrideOutput {
+	return o
+}
+
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) ToGetSubscriptionBudgetCapsUserOverrideOutputWithContext(ctx context.Context) GetSubscriptionBudgetCapsUserOverrideOutput {
+	return o
+}
+
+// Number of GitLab Credits the user can consume per billing period, including their included credits.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) Cap() pulumi.Float64Output {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) float64 { return v.Cap }).(pulumi.Float64Output)
+}
+
+// When the override was created.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Whether the override is enforced.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// When the override was last updated.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// The ID of the user the override applies to. Null when the user no longer exists.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) UserId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) int { return v.UserId }).(pulumi.IntOutput)
+}
+
+// The username of the user the override applies to. Null when the user no longer exists.
+func (o GetSubscriptionBudgetCapsUserOverrideOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionBudgetCapsUserOverride) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type GetSubscriptionBudgetCapsUserOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionBudgetCapsUserOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionBudgetCapsUserOverride)(nil)).Elem()
+}
+
+func (o GetSubscriptionBudgetCapsUserOverrideArrayOutput) ToGetSubscriptionBudgetCapsUserOverrideArrayOutput() GetSubscriptionBudgetCapsUserOverrideArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionBudgetCapsUserOverrideArrayOutput) ToGetSubscriptionBudgetCapsUserOverrideArrayOutputWithContext(ctx context.Context) GetSubscriptionBudgetCapsUserOverrideArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionBudgetCapsUserOverrideArrayOutput) Index(i pulumi.IntInput) GetSubscriptionBudgetCapsUserOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionBudgetCapsUserOverride {
+		return vs[0].([]GetSubscriptionBudgetCapsUserOverride)[vs[1].(int)]
+	}).(GetSubscriptionBudgetCapsUserOverrideOutput)
+}
+
 type GetSystemHooksHook struct {
 	// The date and time the hook was created in ISO8601 format.
 	CreatedAt string `pulumi:"createdAt"`
@@ -27454,6 +27770,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectFeatureFlagStrategyParametersPtrInput)(nil)).Elem(), ProjectFeatureFlagStrategyParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectFeatureFlagStrategyScopeInput)(nil)).Elem(), ProjectFeatureFlagStrategyScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectFeatureFlagStrategyScopeArrayInput)(nil)).Elem(), ProjectFeatureFlagStrategyScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectFineGrainedTokenScopeTimeoutsInput)(nil)).Elem(), ProjectFineGrainedTokenScopeTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectFineGrainedTokenScopeTimeoutsPtrInput)(nil)).Elem(), ProjectFineGrainedTokenScopeTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectHookCustomHeaderInput)(nil)).Elem(), ProjectHookCustomHeaderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectHookCustomHeaderArrayInput)(nil)).Elem(), ProjectHookCustomHeaderArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectHookUrlVariableInput)(nil)).Elem(), ProjectHookUrlVariableArgs{})
@@ -27706,6 +28024,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPolicyDocumentScanExecutionPolicyRuleArrayInput)(nil)).Elem(), GetSecurityPolicyDocumentScanExecutionPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPolicyDocumentScanExecutionPolicySkipCiInput)(nil)).Elem(), GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPolicyDocumentScanExecutionPolicySkipCiPtrInput)(nil)).Elem(), GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionBudgetCapsUserOverrideInput)(nil)).Elem(), GetSubscriptionBudgetCapsUserOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionBudgetCapsUserOverrideArrayInput)(nil)).Elem(), GetSubscriptionBudgetCapsUserOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemHooksHookInput)(nil)).Elem(), GetSystemHooksHookArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemHooksHookArrayInput)(nil)).Elem(), GetSystemHooksHookArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserSshkeysKeyInput)(nil)).Elem(), GetUserSshkeysKeyArgs{})
@@ -27777,6 +28097,8 @@ func init() {
 	pulumi.RegisterOutputType(ProjectFeatureFlagStrategyParametersPtrOutput{})
 	pulumi.RegisterOutputType(ProjectFeatureFlagStrategyScopeOutput{})
 	pulumi.RegisterOutputType(ProjectFeatureFlagStrategyScopeArrayOutput{})
+	pulumi.RegisterOutputType(ProjectFineGrainedTokenScopeTimeoutsOutput{})
+	pulumi.RegisterOutputType(ProjectFineGrainedTokenScopeTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ProjectHookCustomHeaderOutput{})
 	pulumi.RegisterOutputType(ProjectHookCustomHeaderArrayOutput{})
 	pulumi.RegisterOutputType(ProjectHookUrlVariableOutput{})
@@ -28029,6 +28351,8 @@ func init() {
 	pulumi.RegisterOutputType(GetSecurityPolicyDocumentScanExecutionPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetSecurityPolicyDocumentScanExecutionPolicySkipCiOutput{})
 	pulumi.RegisterOutputType(GetSecurityPolicyDocumentScanExecutionPolicySkipCiPtrOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionBudgetCapsUserOverrideOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionBudgetCapsUserOverrideArrayOutput{})
 	pulumi.RegisterOutputType(GetSystemHooksHookOutput{})
 	pulumi.RegisterOutputType(GetSystemHooksHookArrayOutput{})
 	pulumi.RegisterOutputType(GetUserSshkeysKeyOutput{})

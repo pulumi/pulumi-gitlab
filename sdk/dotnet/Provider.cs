@@ -165,7 +165,7 @@ namespace Pulumi.GitLab
         public Input<bool>? Insecure { get; set; }
 
         /// <summary>
-        /// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+        /// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `Timeouts` block where available.
         /// </summary>
         [Input("retries", json: true)]
         public Input<int>? Retries { get; set; }

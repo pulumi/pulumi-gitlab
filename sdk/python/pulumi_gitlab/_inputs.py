@@ -81,6 +81,8 @@ __all__ = [
     'ProjectFeatureFlagStrategyParametersArgsDict',
     'ProjectFeatureFlagStrategyScopeArgs',
     'ProjectFeatureFlagStrategyScopeArgsDict',
+    'ProjectFineGrainedTokenScopeTimeoutsArgs',
+    'ProjectFineGrainedTokenScopeTimeoutsArgsDict',
     'ProjectHookCustomHeaderArgs',
     'ProjectHookCustomHeaderArgsDict',
     'ProjectHookUrlVariableArgs',
@@ -1648,17 +1650,23 @@ class GroupIssueBoardListArgsDict(TypedDict):
     """
     The explicit position of the list within the board, zero based.
     """
+    status_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the status the list should be scoped to. Requires a GitLab EE license.
+    """
 
 @pulumi.input_type
 class GroupIssueBoardListArgs:
     def __init__(__self__, *,
                  id: pulumi.Input[Optional[_builtins.int]] = None,
                  label_id: pulumi.Input[Optional[_builtins.int]] = None,
-                 position: pulumi.Input[Optional[_builtins.int]] = None):
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 status_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] id: The ID of the list.
         :param pulumi.Input[_builtins.int] label_id: The ID of the label the list should be scoped to.
         :param pulumi.Input[_builtins.int] position: The explicit position of the list within the board, zero based.
+        :param pulumi.Input[_builtins.int] status_id: The ID of the status the list should be scoped to. Requires a GitLab EE license.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -1666,6 +1674,8 @@ class GroupIssueBoardListArgs:
             pulumi.set(__self__, "label_id", label_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if status_id is not None:
+            pulumi.set(__self__, "status_id", status_id)
 
     @_builtins.property
     @pulumi.getter
@@ -1702,6 +1712,18 @@ class GroupIssueBoardListArgs:
     @position.setter
     def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusId")
+    def status_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        """
+        return pulumi.get(self, "status_id")
+
+    @status_id.setter
+    def status_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "status_id", value)
 
 
 class GroupProtectedEnvironmentApprovalRuleArgsDict(TypedDict):
@@ -3166,6 +3188,55 @@ class ProjectFeatureFlagStrategyScopeArgs:
         pulumi.set(self, "environment_scope", value)
 
 
+class ProjectFineGrainedTokenScopeTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+    """
+
+@pulumi.input_type
+class ProjectFineGrainedTokenScopeTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+        :param pulumi.Input[_builtins.str] update: How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class ProjectHookCustomHeaderArgsDict(TypedDict):
     key: pulumi.Input[_builtins.str]
     """
@@ -3285,6 +3356,10 @@ class ProjectIssueBoardListArgsDict(TypedDict):
     """
     The position of the list within the board. The position for the list is based on the its position in the `lists` array.
     """
+    status_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the status the list should be scoped to. Requires a GitLab EE license.
+    """
 
 @pulumi.input_type
 class ProjectIssueBoardListArgs:
@@ -3294,7 +3369,8 @@ class ProjectIssueBoardListArgs:
                  iteration_id: pulumi.Input[Optional[_builtins.int]] = None,
                  label_id: pulumi.Input[Optional[_builtins.int]] = None,
                  milestone_id: pulumi.Input[Optional[_builtins.int]] = None,
-                 position: pulumi.Input[Optional[_builtins.int]] = None):
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 status_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] assignee_id: The ID of the assignee the list should be scoped to. Requires a GitLab EE license.
         :param pulumi.Input[_builtins.int] id: The ID of the list
@@ -3302,6 +3378,7 @@ class ProjectIssueBoardListArgs:
         :param pulumi.Input[_builtins.int] label_id: The ID of the label the list should be scoped to. Requires a GitLab EE license.
         :param pulumi.Input[_builtins.int] milestone_id: The ID of the milestone the list should be scoped to. Requires a GitLab EE license.
         :param pulumi.Input[_builtins.int] position: The position of the list within the board. The position for the list is based on the its position in the `lists` array.
+        :param pulumi.Input[_builtins.int] status_id: The ID of the status the list should be scoped to. Requires a GitLab EE license.
         """
         if assignee_id is not None:
             pulumi.set(__self__, "assignee_id", assignee_id)
@@ -3315,6 +3392,8 @@ class ProjectIssueBoardListArgs:
             pulumi.set(__self__, "milestone_id", milestone_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if status_id is not None:
+            pulumi.set(__self__, "status_id", status_id)
 
     @_builtins.property
     @pulumi.getter(name="assigneeId")
@@ -3387,6 +3466,18 @@ class ProjectIssueBoardListArgs:
     @position.setter
     def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusId")
+    def status_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        """
+        return pulumi.get(self, "status_id")
+
+    @status_id.setter
+    def status_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "status_id", value)
 
 
 class ProjectIssueTaskCompletionStatusArgsDict(TypedDict):

@@ -24,7 +24,9 @@ class PagesDomainArgs:
                  auto_ssl_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  expired: pulumi.Input[Optional[_builtins.bool]] = None,
-                 key: pulumi.Input[Optional[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PagesDomain resource.
 
@@ -33,7 +35,10 @@ class PagesDomainArgs:
         :param pulumi.Input[_builtins.bool] auto_ssl_enabled: Enables [automatic generation](https://docs.gitlab.com/user/project/pages/custom_domains_ssl_tls_certification/lets_encrypt_integration/) of SSL certificates issued by Let’s Encrypt for custom domains. When this is set to "true", certificate can't be provided.
         :param pulumi.Input[_builtins.str] certificate: The certificate in PEM format with intermediates following in most specific to least specific order.
         :param pulumi.Input[_builtins.bool] expired: Whether the certificate is expired.
-        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format.
+        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        :param pulumi.Input[_builtins.str] key_wo_version: Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
         """
         pulumi.set(__self__, "domain", domain)
         pulumi.set(__self__, "project", project)
@@ -45,6 +50,10 @@ class PagesDomainArgs:
             pulumi.set(__self__, "expired", expired)
         if key is not None:
             pulumi.set(__self__, "key", key)
+        if key_wo is not None:
+            pulumi.set(__self__, "key_wo", key_wo)
+        if key_wo_version is not None:
+            pulumi.set(__self__, "key_wo_version", key_wo_version)
 
     @_builtins.property
     @pulumi.getter
@@ -110,13 +119,38 @@ class PagesDomainArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate key in PEM format.
+        The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
         """
         return pulumi.get(self, "key")
 
     @key.setter
     def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyWo")
+    def key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        """
+        return pulumi.get(self, "key_wo")
+
+    @key_wo.setter
+    def key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyWoVersion")
+    def key_wo_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
+        """
+        return pulumi.get(self, "key_wo_version")
+
+    @key_wo_version.setter
+    def key_wo_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_wo_version", value)
 
 
 @pulumi.input_type
@@ -127,6 +161,8 @@ class _PagesDomainState:
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expired: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  verification_code: pulumi.Input[Optional[_builtins.str]] = None,
@@ -138,7 +174,10 @@ class _PagesDomainState:
         :param pulumi.Input[_builtins.str] certificate: The certificate in PEM format with intermediates following in most specific to least specific order.
         :param pulumi.Input[_builtins.str] domain: The custom domain indicated by the user.
         :param pulumi.Input[_builtins.bool] expired: Whether the certificate is expired.
-        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format.
+        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        :param pulumi.Input[_builtins.str] key_wo_version: Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
         :param pulumi.Input[_builtins.str] project: The ID or Namespace path of the project owned by the authenticated user.
         :param pulumi.Input[_builtins.str] url: The URL for the given domain.
         :param pulumi.Input[_builtins.str] verification_code: The verification code for the domain.
@@ -154,6 +193,10 @@ class _PagesDomainState:
             pulumi.set(__self__, "expired", expired)
         if key is not None:
             pulumi.set(__self__, "key", key)
+        if key_wo is not None:
+            pulumi.set(__self__, "key_wo", key_wo)
+        if key_wo_version is not None:
+            pulumi.set(__self__, "key_wo_version", key_wo_version)
         if project is not None:
             pulumi.set(__self__, "project", project)
         if url is not None:
@@ -215,13 +258,38 @@ class _PagesDomainState:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate key in PEM format.
+        The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
         """
         return pulumi.get(self, "key")
 
     @key.setter
     def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyWo")
+    def key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        """
+        return pulumi.get(self, "key_wo")
+
+    @key_wo.setter
+    def key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyWoVersion")
+    def key_wo_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
+        """
+        return pulumi.get(self, "key_wo_version")
+
+    @key_wo_version.setter
+    def key_wo_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -283,10 +351,14 @@ class PagesDomain(pulumi.CustomResource):
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expired: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         The `PagesDomain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
+
+        Use `key_wo` with an ephemeral input, together with `key_wo_version`, to keep the certificate key out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
 
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
 
@@ -309,7 +381,10 @@ class PagesDomain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate: The certificate in PEM format with intermediates following in most specific to least specific order.
         :param pulumi.Input[_builtins.str] domain: The custom domain indicated by the user.
         :param pulumi.Input[_builtins.bool] expired: Whether the certificate is expired.
-        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format.
+        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        :param pulumi.Input[_builtins.str] key_wo_version: Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
         :param pulumi.Input[_builtins.str] project: The ID or Namespace path of the project owned by the authenticated user.
         """
         ...
@@ -320,6 +395,8 @@ class PagesDomain(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         The `PagesDomain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
+
+        Use `key_wo` with an ephemeral input, together with `key_wo_version`, to keep the certificate key out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
 
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
 
@@ -356,6 +433,8 @@ class PagesDomain(pulumi.CustomResource):
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expired: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -372,14 +451,16 @@ class PagesDomain(pulumi.CustomResource):
                 raise TypeError("Missing required property 'domain'")
             __props__.__dict__["domain"] = domain
             __props__.__dict__["expired"] = expired
-            __props__.__dict__["key"] = key
+            __props__.__dict__["key"] = None if key is None else pulumi.Output.secret(key)
+            __props__.__dict__["key_wo"] = None if key_wo is None else pulumi.Output.secret(key_wo)
+            __props__.__dict__["key_wo_version"] = key_wo_version
             if project is None and not opts.urn:
                 raise TypeError("Missing required property 'project'")
             __props__.__dict__["project"] = project
             __props__.__dict__["url"] = None
             __props__.__dict__["verification_code"] = None
             __props__.__dict__["verified"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["verificationCode"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["key", "keyWo", "verificationCode"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(PagesDomain, __self__).__init__(
             'gitlab:index/pagesDomain:PagesDomain',
@@ -396,6 +477,8 @@ class PagesDomain(pulumi.CustomResource):
             domain: pulumi.Input[Optional[_builtins.str]] = None,
             expired: pulumi.Input[Optional[_builtins.bool]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
+            key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            key_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
             verification_code: pulumi.Input[Optional[_builtins.str]] = None,
@@ -411,7 +494,10 @@ class PagesDomain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate: The certificate in PEM format with intermediates following in most specific to least specific order.
         :param pulumi.Input[_builtins.str] domain: The custom domain indicated by the user.
         :param pulumi.Input[_builtins.bool] expired: Whether the certificate is expired.
-        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format.
+        :param pulumi.Input[_builtins.str] key: The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        :param pulumi.Input[_builtins.str] key_wo_version: Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
         :param pulumi.Input[_builtins.str] project: The ID or Namespace path of the project owned by the authenticated user.
         :param pulumi.Input[_builtins.str] url: The URL for the given domain.
         :param pulumi.Input[_builtins.str] verification_code: The verification code for the domain.
@@ -426,6 +512,8 @@ class PagesDomain(pulumi.CustomResource):
         __props__.__dict__["domain"] = domain
         __props__.__dict__["expired"] = expired
         __props__.__dict__["key"] = key
+        __props__.__dict__["key_wo"] = key_wo
+        __props__.__dict__["key_wo_version"] = key_wo_version
         __props__.__dict__["project"] = project
         __props__.__dict__["url"] = url
         __props__.__dict__["verification_code"] = verification_code
@@ -440,6 +528,8 @@ class PagesDomain(pulumi.CustomResource):
             domain: pulumi.Input[Optional[_builtins.str]] = None,
             expired: pulumi.Input[Optional[_builtins.bool]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
+            key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            key_wo_version: pulumi.Input[Optional[_builtins.str]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
             verification_code: pulumi.Input[Optional[_builtins.str]] = None,
@@ -450,6 +540,8 @@ class PagesDomain(pulumi.CustomResource):
         __props__["domain"] = domain
         __props__["expired"] = expired
         __props__["key"] = key
+        __props__["keyWo"] = key_wo
+        __props__["keyWoVersion"] = key_wo_version
         __props__["project"] = project
         __props__["url"] = url
         __props__["verificationCode"] = verification_code
@@ -492,9 +584,26 @@ class PagesDomain(pulumi.CustomResource):
     @pulumi.getter
     def key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The certificate key in PEM format.
+        The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
         """
         return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter(name="keyWo")
+    def key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+        """
+        return pulumi.get(self, "key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="keyWoVersion")
+    def key_wo_version(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
+        """
+        return pulumi.get(self, "key_wo_version")
 
     @_builtins.property
     @pulumi.getter

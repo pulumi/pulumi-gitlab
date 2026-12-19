@@ -18,6 +18,75 @@ import (
 //
 // **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := gitlab.NewGroup(ctx, "example", &gitlab.GroupArgs{
+//				Name:        pulumi.String("test_group"),
+//				Path:        pulumi.String("test_group"),
+//				Description: pulumi.String("An example group"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Basic example
+//			_, err = gitlab.NewGroupIssueBoard(ctx, "basic", &gitlab.GroupIssueBoardArgs{
+//				Group: example.ID(),
+//				Name:  pulumi.String("issue board 6"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			label, err := gitlab.NewGroupLabel(ctx, "label", &gitlab.GroupLabelArgs{
+//				Group: example.ID(),
+//				Name:  pulumi.String("label-1"),
+//				Color: pulumi.String("#FF0000"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Example with all optional EE attributes
+//			_, err = gitlab.NewGroupIssueBoard(ctx, "all_attributes", &gitlab.GroupIssueBoardArgs{
+//				Group:       example.ID(),
+//				Name:        pulumi.String("issue board 6"),
+//				MilestoneId: pulumi.Int(4),
+//				Labels: pulumi.StringArray{
+//					label.LabelId,
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+//			_, err = gitlab.NewGroupIssueBoard(ctx, "status_lists", &gitlab.GroupIssueBoardArgs{
+//				Group: example.ID(),
+//				Name:  pulumi.String("issue board 7"),
+//				Lists: gitlab.GroupIssueBoardListArray{
+//					&gitlab.GroupIssueBoardListArgs{
+//						StatusId: pulumi.Int(1),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Starting in Terraform v1.5.0, you can use an import block to import `GroupIssueBoard`. For example:

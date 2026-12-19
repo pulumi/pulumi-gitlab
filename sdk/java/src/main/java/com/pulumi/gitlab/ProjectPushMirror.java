@@ -57,6 +57,15 @@ import javax.annotation.Nullable;
  *             .url("https://username:password}{@literal @}{@code github.com/org/repository.git")
  *             .build());
  * 
+ *         // Credentials can also be set separately from the URL
+ *         var bar = new ProjectPushMirror("bar", ProjectPushMirrorArgs.builder()
+ *             .project("1")
+ *             .url("https://github.com/org/repository.git")
+ *             .authMethod("password")
+ *             .authUser("username")
+ *             .authPassword(mirrorPassword)
+ *             .build());
+ * 
  *     }}{@code
  * }}{@code
  * }
@@ -90,6 +99,34 @@ public class ProjectPushMirror extends com.pulumi.resources.CustomResource {
      */
     public Output<String> authMethod() {
         return this.authMethod;
+    }
+    /**
+     * Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     * 
+     */
+    @Export(name="authPassword", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> authPassword;
+
+    /**
+     * @return Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `authUser`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+     * 
+     */
+    public Output<Optional<String>> authPassword() {
+        return Codegen.optional(this.authPassword);
+    }
+    /**
+     * Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     * 
+     */
+    @Export(name="authUser", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> authUser;
+
+    /**
+     * @return Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `authPassword`. Changing it recreates the mirror, because GitLab can&#39;t update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+     * 
+     */
+    public Output<Optional<String>> authUser() {
+        return Codegen.optional(this.authUser);
     }
     /**
      * Determines if the mirror is enabled.
@@ -190,14 +227,14 @@ public class ProjectPushMirror extends com.pulumi.resources.CustomResource {
         return this.project;
     }
     /**
-     * The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      * 
      */
     @Export(name="url", refs={String.class}, tree="[0]")
     private Output<String> url;
 
     /**
-     * @return The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+     * @return The URL of the remote repository to be mirrored. Use `authUser` and `authPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
      * 
      */
     public Output<String> url() {
@@ -244,6 +281,7 @@ public class ProjectPushMirror extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
+                "authPassword",
                 "url"
             ))
             .build();

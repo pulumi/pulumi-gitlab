@@ -68,6 +68,10 @@ namespace Pulumi.GitLab
     ///             {
     ///                 MilestoneId = exampleProjectMilestone.MilestoneId,
     ///             },
+    ///             new GitLab.Inputs.ProjectIssueBoardListArgs
+    ///             {
+    ///                 StatusId = 1,
+    ///             },
     ///         },
     ///     }, new CustomResourceOptions
     ///     {

@@ -36,6 +36,16 @@ namespace Pulumi.GitLab
     ///         Url = "https://username:password@github.com/org/repository.git",
     ///     });
     /// 
+    ///     // Credentials can also be set separately from the URL
+    ///     var bar = new GitLab.ProjectPushMirror("bar", new()
+    ///     {
+    ///         Project = "1",
+    ///         Url = "https://github.com/org/repository.git",
+    ///         AuthMethod = "password",
+    ///         AuthUser = "username",
+    ///         AuthPassword = mirrorPassword,
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -59,6 +69,18 @@ namespace Pulumi.GitLab
         /// </summary>
         [Output("authMethod")]
         public Output<string> AuthMethod { get; private set; } = null!;
+
+        /// <summary>
+        /// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `AuthUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        /// </summary>
+        [Output("authPassword")]
+        public Output<string?> AuthPassword { get; private set; } = null!;
+
+        /// <summary>
+        /// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `Url` must not contain credentials. Requires `AuthPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        /// </summary>
+        [Output("authUser")]
+        public Output<string?> AuthUser { get; private set; } = null!;
 
         /// <summary>
         /// Determines if the mirror is enabled.
@@ -103,7 +125,7 @@ namespace Pulumi.GitLab
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        /// The URL of the remote repository to be mirrored. Use `AuthUser` and `AuthPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         /// </summary>
         [Output("url")]
         public Output<string> Url { get; private set; } = null!;
@@ -133,6 +155,7 @@ namespace Pulumi.GitLab
                 Version = Utilities.Version,
                 AdditionalSecretOutputs =
                 {
+                    "authPassword",
                     "url",
                 },
             };
@@ -163,6 +186,28 @@ namespace Pulumi.GitLab
         /// </summary>
         [Input("authMethod")]
         public Input<string>? AuthMethod { get; set; }
+
+        [Input("authPassword")]
+        private Input<string>? _authPassword;
+
+        /// <summary>
+        /// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `AuthUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        /// </summary>
+        public Input<string>? AuthPassword
+        {
+            get => _authPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _authPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `Url` must not contain credentials. Requires `AuthPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        /// </summary>
+        [Input("authUser")]
+        public Input<string>? AuthUser { get; set; }
 
         /// <summary>
         /// Determines if the mirror is enabled.
@@ -210,7 +255,7 @@ namespace Pulumi.GitLab
         private Input<string>? _url;
 
         /// <summary>
-        /// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        /// The URL of the remote repository to be mirrored. Use `AuthUser` and `AuthPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         /// </summary>
         public Input<string>? Url
         {
@@ -235,6 +280,28 @@ namespace Pulumi.GitLab
         /// </summary>
         [Input("authMethod")]
         public Input<string>? AuthMethod { get; set; }
+
+        [Input("authPassword")]
+        private Input<string>? _authPassword;
+
+        /// <summary>
+        /// Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `AuthUser`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        /// </summary>
+        public Input<string>? AuthPassword
+        {
+            get => _authPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _authPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `Url` must not contain credentials. Requires `AuthPassword`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        /// </summary>
+        [Input("authUser")]
+        public Input<string>? AuthUser { get; set; }
 
         /// <summary>
         /// Determines if the mirror is enabled.
@@ -288,7 +355,7 @@ namespace Pulumi.GitLab
         private Input<string>? _url;
 
         /// <summary>
-        /// The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        /// The URL of the remote repository to be mirrored. Use `AuthUser` and `AuthPassword` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         /// </summary>
         public Input<string>? Url
         {

@@ -14,6 +14,8 @@ import (
 
 // The `SystemHook` resource manages the lifecycle of a system hook.
 //
+// Use `tokenWo` and `signingTokenWo` with an ephemeral input, together with `tokenWoVersion` and `signingTokenWoVersion`, to keep the hook secrets out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+//
 // **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/system_hooks/)
 //
 // ## Example Usage
@@ -78,14 +80,24 @@ type SystemHook struct {
 	PushEvents pulumi.BoolOutput `pulumi:"pushEvents"`
 	// Trigger hook on repository update events.
 	RepositoryUpdateEvents pulumi.BoolOutput `pulumi:"repositoryUpdateEvents"`
-	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 	SigningToken pulumi.StringPtrOutput `pulumi:"signingToken"`
 	// Whether a `signingToken` is configured server-side. Reflects the value returned by the GitLab API.
 	SigningTokenPresent pulumi.BoolOutput `pulumi:"signingTokenPresent"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+	SigningTokenWo pulumi.StringPtrOutput `pulumi:"signingTokenWo"`
+	// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+	SigningTokenWoVersion pulumi.StringPtrOutput `pulumi:"signingTokenWoVersion"`
 	// When true, the hook fires on new tags being pushed.
 	TagPushEvents pulumi.BoolOutput `pulumi:"tagPushEvents"`
-	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 	Token pulumi.StringOutput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+	TokenWo pulumi.StringPtrOutput `pulumi:"tokenWo"`
+	// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+	TokenWoVersion pulumi.StringPtrOutput `pulumi:"tokenWoVersion"`
 	// The hook URL.
 	Url pulumi.StringOutput `pulumi:"url"`
 }
@@ -103,12 +115,20 @@ func NewSystemHook(ctx *pulumi.Context,
 	if args.SigningToken != nil {
 		args.SigningToken = pulumi.ToSecret(args.SigningToken).(pulumi.StringPtrInput)
 	}
+	if args.SigningTokenWo != nil {
+		args.SigningTokenWo = pulumi.ToSecret(args.SigningTokenWo).(pulumi.StringPtrInput)
+	}
 	if args.Token != nil {
 		args.Token = pulumi.ToSecret(args.Token).(pulumi.StringPtrInput)
 	}
+	if args.TokenWo != nil {
+		args.TokenWo = pulumi.ToSecret(args.TokenWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"signingToken",
+		"signingTokenWo",
 		"token",
+		"tokenWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -148,14 +168,24 @@ type systemHookState struct {
 	PushEvents *bool `pulumi:"pushEvents"`
 	// Trigger hook on repository update events.
 	RepositoryUpdateEvents *bool `pulumi:"repositoryUpdateEvents"`
-	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 	SigningToken *string `pulumi:"signingToken"`
 	// Whether a `signingToken` is configured server-side. Reflects the value returned by the GitLab API.
 	SigningTokenPresent *bool `pulumi:"signingTokenPresent"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+	SigningTokenWo *string `pulumi:"signingTokenWo"`
+	// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+	SigningTokenWoVersion *string `pulumi:"signingTokenWoVersion"`
 	// When true, the hook fires on new tags being pushed.
 	TagPushEvents *bool `pulumi:"tagPushEvents"`
-	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
 	// The hook URL.
 	Url *string `pulumi:"url"`
 }
@@ -175,14 +205,24 @@ type SystemHookState struct {
 	PushEvents pulumi.BoolPtrInput
 	// Trigger hook on repository update events.
 	RepositoryUpdateEvents pulumi.BoolPtrInput
-	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 	SigningToken pulumi.StringPtrInput
 	// Whether a `signingToken` is configured server-side. Reflects the value returned by the GitLab API.
 	SigningTokenPresent pulumi.BoolPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+	SigningTokenWo pulumi.StringPtrInput
+	// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+	SigningTokenWoVersion pulumi.StringPtrInput
 	// When true, the hook fires on new tags being pushed.
 	TagPushEvents pulumi.BoolPtrInput
-	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 	Token pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+	TokenWo pulumi.StringPtrInput
+	// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+	TokenWoVersion pulumi.StringPtrInput
 	// The hook URL.
 	Url pulumi.StringPtrInput
 }
@@ -210,12 +250,22 @@ type systemHookArgs struct {
 	PushEvents *bool `pulumi:"pushEvents"`
 	// Trigger hook on repository update events.
 	RepositoryUpdateEvents *bool `pulumi:"repositoryUpdateEvents"`
-	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 	SigningToken *string `pulumi:"signingToken"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+	SigningTokenWo *string `pulumi:"signingTokenWo"`
+	// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+	SigningTokenWoVersion *string `pulumi:"signingTokenWoVersion"`
 	// When true, the hook fires on new tags being pushed.
 	TagPushEvents *bool `pulumi:"tagPushEvents"`
-	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+	TokenWo *string `pulumi:"tokenWo"`
+	// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+	TokenWoVersion *string `pulumi:"tokenWoVersion"`
 	// The hook URL.
 	Url string `pulumi:"url"`
 }
@@ -234,12 +284,22 @@ type SystemHookArgs struct {
 	PushEvents pulumi.BoolPtrInput
 	// Trigger hook on repository update events.
 	RepositoryUpdateEvents pulumi.BoolPtrInput
-	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+	// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 	SigningToken pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+	SigningTokenWo pulumi.StringPtrInput
+	// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+	SigningTokenWoVersion pulumi.StringPtrInput
 	// When true, the hook fires on new tags being pushed.
 	TagPushEvents pulumi.BoolPtrInput
-	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+	// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 	Token pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+	TokenWo pulumi.StringPtrInput
+	// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+	TokenWoVersion pulumi.StringPtrInput
 	// The hook URL.
 	Url pulumi.StringInput
 }
@@ -366,7 +426,7 @@ func (o SystemHookOutput) RepositoryUpdateEvents() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SystemHook) pulumi.BoolOutput { return v.RepositoryUpdateEvents }).(pulumi.BoolOutput)
 }
 
-// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+// Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhookSigningToken`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signingTokenWo`. This attribute persists the value in state.
 func (o SystemHookOutput) SigningToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SystemHook) pulumi.StringPtrOutput { return v.SigningToken }).(pulumi.StringPtrOutput)
 }
@@ -376,14 +436,36 @@ func (o SystemHookOutput) SigningTokenPresent() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SystemHook) pulumi.BoolOutput { return v.SigningTokenPresent }).(pulumi.BoolOutput)
 }
 
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signingToken`. Change `signingTokenWoVersion` to update the remote value.
+func (o SystemHookOutput) SigningTokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SystemHook) pulumi.StringPtrOutput { return v.SigningTokenWo }).(pulumi.StringPtrOutput)
+}
+
+// Non-empty change marker for `signingTokenWo`, stored in state. Change this string to publish a new signing token. Every update sends `signingTokenWo`, even when this marker is unchanged.
+func (o SystemHookOutput) SigningTokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SystemHook) pulumi.StringPtrOutput { return v.SigningTokenWoVersion }).(pulumi.StringPtrOutput)
+}
+
 // When true, the hook fires on new tags being pushed.
 func (o SystemHookOutput) TagPushEvents() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SystemHook) pulumi.BoolOutput { return v.TagPushEvents }).(pulumi.BoolOutput)
 }
 
-// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+// Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `tokenWo`. This attribute persists the value in state.
 func (o SystemHookOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *SystemHook) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `tokenWoVersion` to update the remote value.
+func (o SystemHookOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SystemHook) pulumi.StringPtrOutput { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// Non-empty change marker for `tokenWo`, stored in state. Change this string to publish a new token. Every update sends `tokenWo`, even when this marker is unchanged.
+func (o SystemHookOutput) TokenWoVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SystemHook) pulumi.StringPtrOutput { return v.TokenWoVersion }).(pulumi.StringPtrOutput)
 }
 
 // The hook URL.

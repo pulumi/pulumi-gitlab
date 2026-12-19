@@ -37,6 +37,10 @@ namespace Pulumi.GitLab.Outputs
         /// The position of the list within the board. The position for the list is based on the its position in the `Lists` array.
         /// </summary>
         public readonly int? Position;
+        /// <summary>
+        /// The ID of the status the list should be scoped to. Requires a GitLab EE license.
+        /// </summary>
+        public readonly int? StatusId;
 
         [OutputConstructor]
         private ProjectIssueBoardList(
@@ -50,7 +54,9 @@ namespace Pulumi.GitLab.Outputs
 
             int? milestoneId,
 
-            int? position)
+            int? position,
+
+            int? statusId)
         {
             AssigneeId = assigneeId;
             Id = id;
@@ -58,6 +64,7 @@ namespace Pulumi.GitLab.Outputs
             LabelId = labelId;
             MilestoneId = milestoneId;
             Position = position;
+            StatusId = statusId;
         }
     }
 }

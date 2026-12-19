@@ -16,6 +16,66 @@ namespace Pulumi.GitLab
     /// 
     /// **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/group_boards/)
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using GitLab = Pulumi.GitLab;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new GitLab.Group("example", new()
+    ///     {
+    ///         Name = "test_group",
+    ///         Path = "test_group",
+    ///         Description = "An example group",
+    ///     });
+    /// 
+    ///     // Basic example
+    ///     var basic = new GitLab.GroupIssueBoard("basic", new()
+    ///     {
+    ///         Group = example.Id,
+    ///         Name = "issue board 6",
+    ///     });
+    /// 
+    ///     var label = new GitLab.GroupLabel("label", new()
+    ///     {
+    ///         Group = example.Id,
+    ///         Name = "label-1",
+    ///         Color = "#FF0000",
+    ///     });
+    /// 
+    ///     // Example with all optional EE attributes
+    ///     var allAttributes = new GitLab.GroupIssueBoard("all_attributes", new()
+    ///     {
+    ///         Group = example.Id,
+    ///         Name = "issue board 6",
+    ///         MilestoneId = 4,
+    ///         Labels = new[]
+    ///         {
+    ///             label.LabelId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+    ///         },
+    ///     });
+    /// 
+    ///     // Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+    ///     var statusLists = new GitLab.GroupIssueBoard("status_lists", new()
+    ///     {
+    ///         Group = example.Id,
+    ///         Name = "issue board 7",
+    ///         Lists = new[]
+    ///         {
+    ///             new GitLab.Inputs.GroupIssueBoardListArgs
+    ///             {
+    ///                 StatusId = 1,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Starting in Terraform v1.5.0, you can use an import block to import `gitlab.GroupIssueBoard`. For example:

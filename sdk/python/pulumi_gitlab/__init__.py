@@ -95,6 +95,7 @@ from .get_runner_controller_scopes import *
 from .get_runner_controllers import *
 from .get_runners import *
 from .get_security_policy_document import *
+from .get_subscription_budget_caps import *
 from .get_system_hook import *
 from .get_system_hooks import *
 from .get_user import *
@@ -161,6 +162,7 @@ from .project_error_tracking_settings import *
 from .project_external_status_check import *
 from .project_feature_flag import *
 from .project_feature_flag_user_list import *
+from .project_fine_grained_token_scope import *
 from .project_freeze_period import *
 from .project_hook import *
 from .project_integration_custom_issue_tracker import *
@@ -175,6 +177,7 @@ from .project_integration_jira import *
 from .project_integration_matrix import *
 from .project_integration_mattermost import *
 from .project_integration_microsoft_teams import *
+from .project_integration_packagist import *
 from .project_integration_pipelines_email import *
 from .project_integration_redmine import *
 from .project_integration_telegram import *
@@ -201,6 +204,7 @@ from .project_runner_enablement import *
 from .project_saved_reply import *
 from .project_secret_detection_validity_checks import *
 from .project_secure_file import *
+from .project_security_attribute import *
 from .project_security_policy_attachment import *
 from .project_security_settings import *
 from .project_service_account import *
@@ -210,6 +214,7 @@ from .project_tag import *
 from .project_target_branch_rule import *
 from .project_variable import *
 from .project_wiki_page import *
+from .project_work_item_saved_view import *
 from .provider import *
 from .release import *
 from .release_link import *
@@ -219,6 +224,10 @@ from .runner_controller import *
 from .runner_controller_instance_scope import *
 from .runner_controller_runner_scope import *
 from .runner_controller_token import *
+from .security_attribute import *
+from .security_attribute_category import *
+from .subscription_budget_cap import *
+from .subscription_budget_cap_user_override import *
 from .system_hook import *
 from .tag_protection import *
 from .topic import *
@@ -839,6 +848,14 @@ _utilities.register(
  },
  {
   "pkg": "gitlab",
+  "mod": "index/projectFineGrainedTokenScope",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/projectFineGrainedTokenScope:ProjectFineGrainedTokenScope": "ProjectFineGrainedTokenScope"
+  }
+ },
+ {
+  "pkg": "gitlab",
   "mod": "index/projectFreezePeriod",
   "fqn": "pulumi_gitlab",
   "classes": {
@@ -947,6 +964,14 @@ _utilities.register(
   "fqn": "pulumi_gitlab",
   "classes": {
    "gitlab:index/projectIntegrationMicrosoftTeams:ProjectIntegrationMicrosoftTeams": "ProjectIntegrationMicrosoftTeams"
+  }
+ },
+ {
+  "pkg": "gitlab",
+  "mod": "index/projectIntegrationPackagist",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/projectIntegrationPackagist:ProjectIntegrationPackagist": "ProjectIntegrationPackagist"
   }
  },
  {
@@ -1159,6 +1184,14 @@ _utilities.register(
  },
  {
   "pkg": "gitlab",
+  "mod": "index/projectSecurityAttribute",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/projectSecurityAttribute:ProjectSecurityAttribute": "ProjectSecurityAttribute"
+  }
+ },
+ {
+  "pkg": "gitlab",
   "mod": "index/projectSecurityPolicyAttachment",
   "fqn": "pulumi_gitlab",
   "classes": {
@@ -1231,6 +1264,14 @@ _utilities.register(
  },
  {
   "pkg": "gitlab",
+  "mod": "index/projectWorkItemSavedView",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/projectWorkItemSavedView:ProjectWorkItemSavedView": "ProjectWorkItemSavedView"
+  }
+ },
+ {
+  "pkg": "gitlab",
   "mod": "index/release",
   "fqn": "pulumi_gitlab",
   "classes": {
@@ -1291,6 +1332,38 @@ _utilities.register(
   "fqn": "pulumi_gitlab",
   "classes": {
    "gitlab:index/runnerControllerToken:RunnerControllerToken": "RunnerControllerToken"
+  }
+ },
+ {
+  "pkg": "gitlab",
+  "mod": "index/securityAttribute",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/securityAttribute:SecurityAttribute": "SecurityAttribute"
+  }
+ },
+ {
+  "pkg": "gitlab",
+  "mod": "index/securityAttributeCategory",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/securityAttributeCategory:SecurityAttributeCategory": "SecurityAttributeCategory"
+  }
+ },
+ {
+  "pkg": "gitlab",
+  "mod": "index/subscriptionBudgetCap",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/subscriptionBudgetCap:SubscriptionBudgetCap": "SubscriptionBudgetCap"
+  }
+ },
+ {
+  "pkg": "gitlab",
+  "mod": "index/subscriptionBudgetCapUserOverride",
+  "fqn": "pulumi_gitlab",
+  "classes": {
+   "gitlab:index/subscriptionBudgetCapUserOverride:SubscriptionBudgetCapUserOverride": "SubscriptionBudgetCapUserOverride"
   }
  },
  {

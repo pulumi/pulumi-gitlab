@@ -12,6 +12,8 @@ namespace Pulumi.GitLab
     /// <summary>
     /// The `gitlab.PagesDomain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
     /// 
+    /// Use `KeyWo` with an ephemeral input, together with `KeyWoVersion`, to keep the certificate key out of pulumi preview and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
+    /// 
     /// **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
     /// 
     /// ## Import
@@ -54,10 +56,23 @@ namespace Pulumi.GitLab
         public Output<bool> Expired { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate key in PEM format.
+        /// The certificate key in PEM format. Conflicts with `KeyWo`. This attribute persists the value in state.
         /// </summary>
         [Output("key")]
         public Output<string?> Key { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Key`. Change `KeyWoVersion` to update the remote value.
+        /// </summary>
+        [Output("keyWo")]
+        public Output<string?> KeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Non-empty change marker for `KeyWo`, stored in state. Change this string to publish a new key. Every update sends `KeyWo`, even when this marker is unchanged.
+        /// </summary>
+        [Output("keyWoVersion")]
+        public Output<string?> KeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The ID or Namespace path of the project owned by the authenticated user.
@@ -108,6 +123,8 @@ namespace Pulumi.GitLab
                 Version = Utilities.Version,
                 AdditionalSecretOutputs =
                 {
+                    "key",
+                    "keyWo",
                     "verificationCode",
                 },
             };
@@ -157,11 +174,44 @@ namespace Pulumi.GitLab
         [Input("expired")]
         public Input<bool>? Expired { get; set; }
 
-        /// <summary>
-        /// The certificate key in PEM format.
-        /// </summary>
         [Input("key")]
-        public Input<string>? Key { get; set; }
+        private Input<string>? _key;
+
+        /// <summary>
+        /// The certificate key in PEM format. Conflicts with `KeyWo`. This attribute persists the value in state.
+        /// </summary>
+        public Input<string>? Key
+        {
+            get => _key;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _key = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("keyWo")]
+        private Input<string>? _keyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Key`. Change `KeyWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? KeyWo
+        {
+            get => _keyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _keyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `KeyWo`, stored in state. Change this string to publish a new key. Every update sends `KeyWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("keyWoVersion")]
+        public Input<string>? KeyWoVersion { get; set; }
 
         /// <summary>
         /// The ID or Namespace path of the project owned by the authenticated user.
@@ -201,11 +251,44 @@ namespace Pulumi.GitLab
         [Input("expired")]
         public Input<bool>? Expired { get; set; }
 
-        /// <summary>
-        /// The certificate key in PEM format.
-        /// </summary>
         [Input("key")]
-        public Input<string>? Key { get; set; }
+        private Input<string>? _key;
+
+        /// <summary>
+        /// The certificate key in PEM format. Conflicts with `KeyWo`. This attribute persists the value in state.
+        /// </summary>
+        public Input<string>? Key
+        {
+            get => _key;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _key = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("keyWo")]
+        private Input<string>? _keyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `Key`. Change `KeyWoVersion` to update the remote value.
+        /// </summary>
+        public Input<string>? KeyWo
+        {
+            get => _keyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _keyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Non-empty change marker for `KeyWo`, stored in state. Change this string to publish a new key. Every update sends `KeyWo`, even when this marker is unchanged.
+        /// </summary>
+        [Input("keyWoVersion")]
+        public Input<string>? KeyWoVersion { get; set; }
 
         /// <summary>
         /// The ID or Namespace path of the project owned by the authenticated user.

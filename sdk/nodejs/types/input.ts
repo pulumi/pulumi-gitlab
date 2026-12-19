@@ -948,6 +948,10 @@ export interface GroupIssueBoardList {
      * The explicit position of the list within the board, zero based.
      */
     position?: pulumi.Input<number | undefined>;
+    /**
+     * The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     */
+    statusId?: pulumi.Input<number | undefined>;
 }
 
 export interface GroupProtectedEnvironmentApprovalRule {
@@ -1265,6 +1269,17 @@ export interface ProjectFeatureFlagStrategyScope {
     environmentScope: pulumi.Input<string>;
 }
 
+export interface ProjectFineGrainedTokenScopeTimeouts {
+    /**
+     * How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after adding it. Defaults to 5 minutes.
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * How long to wait for GitLab to list a target project in the CI/CD Job Token inbound allowlist after updating its permissions. Defaults to 5 minutes.
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface ProjectHookCustomHeader {
     /**
      * Key of the custom header.
@@ -1312,6 +1327,10 @@ export interface ProjectIssueBoardList {
      * The position of the list within the board. The position for the list is based on the its position in the `lists` array.
      */
     position?: pulumi.Input<number | undefined>;
+    /**
+     * The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     */
+    statusId?: pulumi.Input<number | undefined>;
 }
 
 export interface ProjectIssueTaskCompletionStatus {

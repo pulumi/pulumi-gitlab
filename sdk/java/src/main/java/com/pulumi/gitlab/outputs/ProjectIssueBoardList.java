@@ -41,6 +41,11 @@ public final class ProjectIssueBoardList {
      * 
      */
     private @Nullable Integer position;
+    /**
+     * @return The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    private @Nullable Integer statusId;
 
     private ProjectIssueBoardList() {}
     /**
@@ -85,6 +90,13 @@ public final class ProjectIssueBoardList {
     public Optional<Integer> position() {
         return Optional.ofNullable(this.position);
     }
+    /**
+     * @return The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    public Optional<Integer> statusId() {
+        return Optional.ofNullable(this.statusId);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -101,6 +113,7 @@ public final class ProjectIssueBoardList {
         private @Nullable Integer labelId;
         private @Nullable Integer milestoneId;
         private @Nullable Integer position;
+        private @Nullable Integer statusId;
         public Builder() {}
         public Builder(ProjectIssueBoardList defaults) {
     	      Objects.requireNonNull(defaults);
@@ -110,6 +123,7 @@ public final class ProjectIssueBoardList {
     	      this.labelId = defaults.labelId;
     	      this.milestoneId = defaults.milestoneId;
     	      this.position = defaults.position;
+    	      this.statusId = defaults.statusId;
         }
 
         @CustomType.Setter
@@ -148,6 +162,12 @@ public final class ProjectIssueBoardList {
             this.position = position;
             return this;
         }
+        @CustomType.Setter
+        public Builder statusId(@Nullable Integer statusId) {
+
+            this.statusId = statusId;
+            return this;
+        }
         public ProjectIssueBoardList build() {
             final var _resultValue = new ProjectIssueBoardList();
             _resultValue.assigneeId = assigneeId;
@@ -156,6 +176,7 @@ public final class ProjectIssueBoardList {
             _resultValue.labelId = labelId;
             _resultValue.milestoneId = milestoneId;
             _resultValue.position = position;
+            _resultValue.statusId = statusId;
             return _resultValue;
         }
     }

@@ -334,6 +334,20 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
         return this.assetProxyUrl;
     }
     /**
+     * Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+     * 
+     */
+    @Export(name="auditEventsApiLimit", refs={Integer.class}, tree="[0]")
+    private Output<Integer> auditEventsApiLimit;
+
+    /**
+     * @return Maximum number of requests to the instance audit events API every minute for each user. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.4.
+     * 
+     */
+    public Output<Integer> auditEventsApiLimit() {
+        return this.auditEventsApiLimit;
+    }
+    /**
      * By default, we write to the authorizedKeys file to support Git over SSH without additional configuration. GitLab can be optimized to authenticate SSH keys via the database file. Only disable this if you have configured your OpenSSH server to use the AuthorizedKeysCommand.
      * 
      */
@@ -2140,6 +2154,20 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
         return this.gravatarEnabled;
     }
     /**
+     * Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     * 
+     */
+    @Export(name="groupAuditEventsApiLimit", refs={Integer.class}, tree="[0]")
+    private Output<Integer> groupAuditEventsApiLimit;
+
+    /**
+     * @return Maximum number of requests to the group audit events API every minute for each user and group. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     * 
+     */
+    public Output<Integer> groupAuditEventsApiLimit() {
+        return this.groupAuditEventsApiLimit;
+    }
+    /**
      * Maximum number of group export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      * 
      */
@@ -3428,6 +3456,20 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
         return this.preventMergeRequestsCommittersApproval;
     }
     /**
+     * Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     * 
+     */
+    @Export(name="projectAuditEventsApiLimit", refs={Integer.class}, tree="[0]")
+    private Output<Integer> projectAuditEventsApiLimit;
+
+    /**
+     * @return Maximum number of requests to the project audit events API every minute for each user and project. Default: 200. Set to 0 to disable the rate limit. Self-managed, Premium and Ultimate only. Introduced in GitLab 19.5.
+     * 
+     */
+    public Output<Integer> projectAuditEventsApiLimit() {
+        return this.projectAuditEventsApiLimit;
+    }
+    /**
      * Maximum number of project export downloads per minute per user. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
      * 
      */
@@ -3930,6 +3972,20 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
      */
     public Output<Integer> searchRateLimit() {
         return this.searchRateLimit;
+    }
+    /**
+     * Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+     * 
+     */
+    @Export(name="searchRateLimitAllowlistRaw", refs={String.class}, tree="[0]")
+    private Output<String> searchRateLimitAllowlistRaw;
+
+    /**
+     * @return Usernames excluded from the search*rate*limit rate limit, separated by newlines, commas or whitespace. Maximum: 100 usernames. GitLab stores the names lowercased, one per line.
+     * 
+     */
+    public Output<String> searchRateLimitAllowlistRaw() {
+        return this.searchRateLimitAllowlistRaw;
     }
     /**
      * Max number of requests per minute for performing a search while unauthenticated. To disable throttling set to 0.
@@ -5621,14 +5677,14 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
         return this.usersGetByIdLimit;
     }
     /**
-     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+     * Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
      * 
      */
     @Export(name="usersGetByIdLimitAllowlistRaw", refs={String.class}, tree="[0]")
     private Output<String> usersGetByIdLimitAllowlistRaw;
 
     /**
-     * @return Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. Not documented in the GitLab API reference, but accepted by PUT /application/settings.
+     * @return Usernames excluded from the users*get*by*id*limit rate limit, separated by newlines, commas or whitespace. GitLab stores the names lowercased, one per line.
      * 
      */
     public Output<String> usersGetByIdLimitAllowlistRaw() {
@@ -5661,6 +5717,20 @@ public class ApplicationSettings extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> versionCheckEnabled() {
         return this.versionCheckEnabled;
+    }
+    /**
+     * Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+     * 
+     */
+    @Export(name="virtualRegistriesEndpointsApiLimit", refs={Integer.class}, tree="[0]")
+    private Output<Integer> virtualRegistriesEndpointsApiLimit;
+
+    /**
+     * @return Maximum number of requests on virtual registries endpoints, for each IP address, every 15 seconds. Default: 4000. Set to 0 to disable the rate limit. Premium and Ultimate only. Introduced in GitLab 17.11.
+     * 
+     */
+    public Output<Integer> virtualRegistriesEndpointsApiLimit() {
+        return this.virtualRegistriesEndpointsApiLimit;
     }
     /**
      * Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: 5. Set to 0 to disable limits. Introduced in GitLab 19.3.

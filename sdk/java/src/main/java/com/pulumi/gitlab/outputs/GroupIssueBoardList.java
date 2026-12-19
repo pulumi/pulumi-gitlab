@@ -26,6 +26,11 @@ public final class GroupIssueBoardList {
      * 
      */
     private @Nullable Integer position;
+    /**
+     * @return The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    private @Nullable Integer statusId;
 
     private GroupIssueBoardList() {}
     /**
@@ -49,6 +54,13 @@ public final class GroupIssueBoardList {
     public Optional<Integer> position() {
         return Optional.ofNullable(this.position);
     }
+    /**
+     * @return The ID of the status the list should be scoped to. Requires a GitLab EE license.
+     * 
+     */
+    public Optional<Integer> statusId() {
+        return Optional.ofNullable(this.statusId);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -62,12 +74,14 @@ public final class GroupIssueBoardList {
         private @Nullable Integer id;
         private @Nullable Integer labelId;
         private @Nullable Integer position;
+        private @Nullable Integer statusId;
         public Builder() {}
         public Builder(GroupIssueBoardList defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
     	      this.labelId = defaults.labelId;
     	      this.position = defaults.position;
+    	      this.statusId = defaults.statusId;
         }
 
         @CustomType.Setter
@@ -88,11 +102,18 @@ public final class GroupIssueBoardList {
             this.position = position;
             return this;
         }
+        @CustomType.Setter
+        public Builder statusId(@Nullable Integer statusId) {
+
+            this.statusId = statusId;
+            return this;
+        }
         public GroupIssueBoardList build() {
             final var _resultValue = new GroupIssueBoardList();
             _resultValue.id = id;
             _resultValue.labelId = labelId;
             _resultValue.position = position;
+            _resultValue.statusId = statusId;
             return _resultValue;
         }
     }

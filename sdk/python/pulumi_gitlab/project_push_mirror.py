@@ -22,6 +22,8 @@ class ProjectPushMirrorArgs:
                  project: pulumi.Input[_builtins.str],
                  url: pulumi.Input[_builtins.str],
                  auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_user: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -31,8 +33,10 @@ class ProjectPushMirrorArgs:
         The set of arguments for constructing a ProjectPushMirror resource.
 
         :param pulumi.Input[_builtins.str] project: The id of the project.
-        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         :param pulumi.Input[_builtins.str] auth_method: Determines the mirror authentication method. Valid values are: `ssh_public_key`, `password`.
+        :param pulumi.Input[_builtins.str] auth_password: Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] auth_user: Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
         :param pulumi.Input[_builtins.bool] enabled: Determines if the mirror is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] host_keys: SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full known_hosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `ssh_known_hosts` representation and does not return them.
         :param pulumi.Input[_builtins.bool] keep_divergent_refs: Determines if divergent refs are skipped.
@@ -43,6 +47,10 @@ class ProjectPushMirrorArgs:
         pulumi.set(__self__, "url", url)
         if auth_method is not None:
             pulumi.set(__self__, "auth_method", auth_method)
+        if auth_password is not None:
+            pulumi.set(__self__, "auth_password", auth_password)
+        if auth_user is not None:
+            pulumi.set(__self__, "auth_user", auth_user)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if host_keys is not None:
@@ -70,7 +78,7 @@ class ProjectPushMirrorArgs:
     @pulumi.getter
     def url(self) -> pulumi.Input[_builtins.str]:
         """
-        The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         return pulumi.get(self, "url")
 
@@ -89,6 +97,30 @@ class ProjectPushMirrorArgs:
     @auth_method.setter
     def auth_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authPassword")
+    def auth_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        """
+        return pulumi.get(self, "auth_password")
+
+    @auth_password.setter
+    def auth_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authUser")
+    def auth_user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        """
+        return pulumi.get(self, "auth_user")
+
+    @auth_user.setter
+    def auth_user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_user", value)
 
     @_builtins.property
     @pulumi.getter
@@ -155,6 +187,8 @@ class ProjectPushMirrorArgs:
 class _ProjectPushMirrorState:
     def __init__(__self__, *,
                  auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_user: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -167,6 +201,8 @@ class _ProjectPushMirrorState:
         Input properties used for looking up and filtering ProjectPushMirror resources.
 
         :param pulumi.Input[_builtins.str] auth_method: Determines the mirror authentication method. Valid values are: `ssh_public_key`, `password`.
+        :param pulumi.Input[_builtins.str] auth_password: Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] auth_user: Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
         :param pulumi.Input[_builtins.bool] enabled: Determines if the mirror is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] host_keys: SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full known_hosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `ssh_known_hosts` representation and does not return them.
         :param pulumi.Input[_builtins.bool] keep_divergent_refs: Determines if divergent refs are skipped.
@@ -174,10 +210,14 @@ class _ProjectPushMirrorState:
         :param pulumi.Input[_builtins.int] mirror_id: Mirror ID.
         :param pulumi.Input[_builtins.bool] only_protected_branches: Determines if only protected branches are mirrored.
         :param pulumi.Input[_builtins.str] project: The id of the project.
-        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         if auth_method is not None:
             pulumi.set(__self__, "auth_method", auth_method)
+        if auth_password is not None:
+            pulumi.set(__self__, "auth_password", auth_password)
+        if auth_user is not None:
+            pulumi.set(__self__, "auth_user", auth_user)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if host_keys is not None:
@@ -206,6 +246,30 @@ class _ProjectPushMirrorState:
     @auth_method.setter
     def auth_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authPassword")
+    def auth_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        """
+        return pulumi.get(self, "auth_password")
+
+    @auth_password.setter
+    def auth_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authUser")
+    def auth_user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        """
+        return pulumi.get(self, "auth_user")
+
+    @auth_user.setter
+    def auth_user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_user", value)
 
     @_builtins.property
     @pulumi.getter
@@ -295,7 +359,7 @@ class _ProjectPushMirrorState:
     @pulumi.getter
     def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         return pulumi.get(self, "url")
 
@@ -311,6 +375,8 @@ class ProjectPushMirror(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_user: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -339,6 +405,13 @@ class ProjectPushMirror(pulumi.CustomResource):
         foo = gitlab.ProjectPushMirror("foo",
             project="1",
             url="https://username:password@github.com/org/repository.git")
+        # Credentials can also be set separately from the URL
+        bar = gitlab.ProjectPushMirror("bar",
+            project="1",
+            url="https://github.com/org/repository.git",
+            auth_method="password",
+            auth_user="username",
+            auth_password=mirror_password)
         ```
 
         ## Import
@@ -357,13 +430,15 @@ class ProjectPushMirror(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_method: Determines the mirror authentication method. Valid values are: `ssh_public_key`, `password`.
+        :param pulumi.Input[_builtins.str] auth_password: Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] auth_user: Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
         :param pulumi.Input[_builtins.bool] enabled: Determines if the mirror is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] host_keys: SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full known_hosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `ssh_known_hosts` representation and does not return them.
         :param pulumi.Input[_builtins.bool] keep_divergent_refs: Determines if divergent refs are skipped.
         :param pulumi.Input[_builtins.str] mirror_branch_regex: Contains a regular expression. Only branches with names matching the regex are mirrored. Requires only*protected*branches to be disabled. Premium and Ultimate only.
         :param pulumi.Input[_builtins.bool] only_protected_branches: Determines if only protected branches are mirrored.
         :param pulumi.Input[_builtins.str] project: The id of the project.
-        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         ...
     @overload
@@ -391,6 +466,13 @@ class ProjectPushMirror(pulumi.CustomResource):
         foo = gitlab.ProjectPushMirror("foo",
             project="1",
             url="https://username:password@github.com/org/repository.git")
+        # Credentials can also be set separately from the URL
+        bar = gitlab.ProjectPushMirror("bar",
+            project="1",
+            url="https://github.com/org/repository.git",
+            auth_method="password",
+            auth_user="username",
+            auth_password=mirror_password)
         ```
 
         ## Import
@@ -422,6 +504,8 @@ class ProjectPushMirror(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_user: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -439,6 +523,8 @@ class ProjectPushMirror(pulumi.CustomResource):
             __props__ = ProjectPushMirrorArgs.__new__(ProjectPushMirrorArgs)
 
             __props__.__dict__["auth_method"] = auth_method
+            __props__.__dict__["auth_password"] = None if auth_password is None else pulumi.Output.secret(auth_password)
+            __props__.__dict__["auth_user"] = auth_user
             __props__.__dict__["enabled"] = enabled
             __props__.__dict__["host_keys"] = host_keys
             __props__.__dict__["keep_divergent_refs"] = keep_divergent_refs
@@ -451,7 +537,7 @@ class ProjectPushMirror(pulumi.CustomResource):
                 raise TypeError("Missing required property 'url'")
             __props__.__dict__["url"] = None if url is None else pulumi.Output.secret(url)
             __props__.__dict__["mirror_id"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["url"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authPassword", "url"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(ProjectPushMirror, __self__).__init__(
             'gitlab:index/projectPushMirror:ProjectPushMirror',
@@ -464,6 +550,8 @@ class ProjectPushMirror(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+            auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+            auth_user: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -480,6 +568,8 @@ class ProjectPushMirror(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_method: Determines the mirror authentication method. Valid values are: `ssh_public_key`, `password`.
+        :param pulumi.Input[_builtins.str] auth_password: Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        :param pulumi.Input[_builtins.str] auth_user: Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
         :param pulumi.Input[_builtins.bool] enabled: Determines if the mirror is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] host_keys: SSH host keys in bare format (`ssh-ed25519 AAAA...`) or full known_hosts format (`hostname ssh-ed25519 AAAA...`). Bare keys use the hostname from the mirror URL. This is a write-only attribute; the API converts host keys to the internal `ssh_known_hosts` representation and does not return them.
         :param pulumi.Input[_builtins.bool] keep_divergent_refs: Determines if divergent refs are skipped.
@@ -487,13 +577,15 @@ class ProjectPushMirror(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] mirror_id: Mirror ID.
         :param pulumi.Input[_builtins.bool] only_protected_branches: Determines if only protected branches are mirrored.
         :param pulumi.Input[_builtins.str] project: The id of the project.
-        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        :param pulumi.Input[_builtins.str] url: The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _ProjectPushMirrorState.__new__(_ProjectPushMirrorState)
 
         __props__.__dict__["auth_method"] = auth_method
+        __props__.__dict__["auth_password"] = auth_password
+        __props__.__dict__["auth_user"] = auth_user
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["host_keys"] = host_keys
         __props__.__dict__["keep_divergent_refs"] = keep_divergent_refs
@@ -508,6 +600,8 @@ class ProjectPushMirror(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+            auth_password: pulumi.Input[Optional[_builtins.str]] = None,
+            auth_user: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             host_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             keep_divergent_refs: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -518,6 +612,8 @@ class ProjectPushMirror(pulumi.CustomResource):
             url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["authMethod"] = auth_method
+        __props__["authPassword"] = auth_password
+        __props__["authUser"] = auth_user
         __props__["enabled"] = enabled
         __props__["hostKeys"] = host_keys
         __props__["keepDivergentRefs"] = keep_divergent_refs
@@ -535,6 +631,22 @@ class ProjectPushMirror(pulumi.CustomResource):
         Determines the mirror authentication method. Valid values are: `ssh_public_key`, `password`.
         """
         return pulumi.get(self, "auth_method")
+
+    @_builtins.property
+    @pulumi.getter(name="authPassword")
+    def auth_password(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Authentication password or token for the remote repository. The provider adds it to the URL sent to GitLab. Requires `auth_user`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror. This attribute persists the value in state.
+        """
+        return pulumi.get(self, "auth_password")
+
+    @_builtins.property
+    @pulumi.getter(name="authUser")
+    def auth_user(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Authentication username for the remote repository. The provider adds it to the URL sent to GitLab, so the `url` must not contain credentials. Requires `auth_password`. Changing it recreates the mirror, because GitLab can't update the URL of an existing mirror. Not available for imported resources, so the first apply after an import recreates the mirror.
+        """
+        return pulumi.get(self, "auth_user")
 
     @_builtins.property
     @pulumi.getter
@@ -596,7 +708,7 @@ class ProjectPushMirror(pulumi.CustomResource):
     @pulumi.getter
     def url(self) -> pulumi.Output[_builtins.str]:
         """
-        The URL of the remote repository to be mirrored. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
+        The URL of the remote repository to be mirrored. Use `auth_user` and `auth_password` for credentials. Including credentials in the URL is deprecated. Note that URLs with credentials will not import properly, and will require a replace on the first apply.
         """
         return pulumi.get(self, "url")
 

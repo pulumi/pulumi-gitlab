@@ -450,6 +450,11 @@ export const getSecurityPolicyDocument: typeof import("./getSecurityPolicyDocume
 export const getSecurityPolicyDocumentOutput: typeof import("./getSecurityPolicyDocument").getSecurityPolicyDocumentOutput = null as any;
 utilities.lazyLoad(exports, ["getSecurityPolicyDocument","getSecurityPolicyDocumentOutput"], () => require("./getSecurityPolicyDocument"));
 
+export { GetSubscriptionBudgetCapsArgs, GetSubscriptionBudgetCapsResult, GetSubscriptionBudgetCapsOutputArgs } from "./getSubscriptionBudgetCaps";
+export const getSubscriptionBudgetCaps: typeof import("./getSubscriptionBudgetCaps").getSubscriptionBudgetCaps = null as any;
+export const getSubscriptionBudgetCapsOutput: typeof import("./getSubscriptionBudgetCaps").getSubscriptionBudgetCapsOutput = null as any;
+utilities.lazyLoad(exports, ["getSubscriptionBudgetCaps","getSubscriptionBudgetCapsOutput"], () => require("./getSubscriptionBudgetCaps"));
+
 export { GetSystemHookArgs, GetSystemHookResult, GetSystemHookOutputArgs } from "./getSystemHook";
 export const getSystemHook: typeof import("./getSystemHook").getSystemHook = null as any;
 export const getSystemHookOutput: typeof import("./getSystemHook").getSystemHookOutput = null as any;
@@ -780,6 +785,11 @@ export type ProjectFeatureFlagUserList = import("./projectFeatureFlagUserList").
 export const ProjectFeatureFlagUserList: typeof import("./projectFeatureFlagUserList").ProjectFeatureFlagUserList = null as any;
 utilities.lazyLoad(exports, ["ProjectFeatureFlagUserList"], () => require("./projectFeatureFlagUserList"));
 
+export { ProjectFineGrainedTokenScopeArgs, ProjectFineGrainedTokenScopeState } from "./projectFineGrainedTokenScope";
+export type ProjectFineGrainedTokenScope = import("./projectFineGrainedTokenScope").ProjectFineGrainedTokenScope;
+export const ProjectFineGrainedTokenScope: typeof import("./projectFineGrainedTokenScope").ProjectFineGrainedTokenScope = null as any;
+utilities.lazyLoad(exports, ["ProjectFineGrainedTokenScope"], () => require("./projectFineGrainedTokenScope"));
+
 export { ProjectFreezePeriodArgs, ProjectFreezePeriodState } from "./projectFreezePeriod";
 export type ProjectFreezePeriod = import("./projectFreezePeriod").ProjectFreezePeriod;
 export const ProjectFreezePeriod: typeof import("./projectFreezePeriod").ProjectFreezePeriod = null as any;
@@ -849,6 +859,11 @@ export { ProjectIntegrationMicrosoftTeamsArgs, ProjectIntegrationMicrosoftTeamsS
 export type ProjectIntegrationMicrosoftTeams = import("./projectIntegrationMicrosoftTeams").ProjectIntegrationMicrosoftTeams;
 export const ProjectIntegrationMicrosoftTeams: typeof import("./projectIntegrationMicrosoftTeams").ProjectIntegrationMicrosoftTeams = null as any;
 utilities.lazyLoad(exports, ["ProjectIntegrationMicrosoftTeams"], () => require("./projectIntegrationMicrosoftTeams"));
+
+export { ProjectIntegrationPackagistArgs, ProjectIntegrationPackagistState } from "./projectIntegrationPackagist";
+export type ProjectIntegrationPackagist = import("./projectIntegrationPackagist").ProjectIntegrationPackagist;
+export const ProjectIntegrationPackagist: typeof import("./projectIntegrationPackagist").ProjectIntegrationPackagist = null as any;
+utilities.lazyLoad(exports, ["ProjectIntegrationPackagist"], () => require("./projectIntegrationPackagist"));
 
 export { ProjectIntegrationPipelinesEmailArgs, ProjectIntegrationPipelinesEmailState } from "./projectIntegrationPipelinesEmail";
 export type ProjectIntegrationPipelinesEmail = import("./projectIntegrationPipelinesEmail").ProjectIntegrationPipelinesEmail;
@@ -980,6 +995,11 @@ export type ProjectSecureFile = import("./projectSecureFile").ProjectSecureFile;
 export const ProjectSecureFile: typeof import("./projectSecureFile").ProjectSecureFile = null as any;
 utilities.lazyLoad(exports, ["ProjectSecureFile"], () => require("./projectSecureFile"));
 
+export { ProjectSecurityAttributeArgs, ProjectSecurityAttributeState } from "./projectSecurityAttribute";
+export type ProjectSecurityAttribute = import("./projectSecurityAttribute").ProjectSecurityAttribute;
+export const ProjectSecurityAttribute: typeof import("./projectSecurityAttribute").ProjectSecurityAttribute = null as any;
+utilities.lazyLoad(exports, ["ProjectSecurityAttribute"], () => require("./projectSecurityAttribute"));
+
 export { ProjectSecurityPolicyAttachmentArgs, ProjectSecurityPolicyAttachmentState } from "./projectSecurityPolicyAttachment";
 export type ProjectSecurityPolicyAttachment = import("./projectSecurityPolicyAttachment").ProjectSecurityPolicyAttachment;
 export const ProjectSecurityPolicyAttachment: typeof import("./projectSecurityPolicyAttachment").ProjectSecurityPolicyAttachment = null as any;
@@ -1025,6 +1045,11 @@ export type ProjectWikiPage = import("./projectWikiPage").ProjectWikiPage;
 export const ProjectWikiPage: typeof import("./projectWikiPage").ProjectWikiPage = null as any;
 utilities.lazyLoad(exports, ["ProjectWikiPage"], () => require("./projectWikiPage"));
 
+export { ProjectWorkItemSavedViewArgs, ProjectWorkItemSavedViewState } from "./projectWorkItemSavedView";
+export type ProjectWorkItemSavedView = import("./projectWorkItemSavedView").ProjectWorkItemSavedView;
+export const ProjectWorkItemSavedView: typeof import("./projectWorkItemSavedView").ProjectWorkItemSavedView = null as any;
+utilities.lazyLoad(exports, ["ProjectWorkItemSavedView"], () => require("./projectWorkItemSavedView"));
+
 export * from "./provider";
 import { Provider } from "./provider";
 
@@ -1067,6 +1092,26 @@ export { RunnerControllerTokenArgs, RunnerControllerTokenState } from "./runnerC
 export type RunnerControllerToken = import("./runnerControllerToken").RunnerControllerToken;
 export const RunnerControllerToken: typeof import("./runnerControllerToken").RunnerControllerToken = null as any;
 utilities.lazyLoad(exports, ["RunnerControllerToken"], () => require("./runnerControllerToken"));
+
+export { SecurityAttributeArgs, SecurityAttributeState } from "./securityAttribute";
+export type SecurityAttribute = import("./securityAttribute").SecurityAttribute;
+export const SecurityAttribute: typeof import("./securityAttribute").SecurityAttribute = null as any;
+utilities.lazyLoad(exports, ["SecurityAttribute"], () => require("./securityAttribute"));
+
+export { SecurityAttributeCategoryArgs, SecurityAttributeCategoryState } from "./securityAttributeCategory";
+export type SecurityAttributeCategory = import("./securityAttributeCategory").SecurityAttributeCategory;
+export const SecurityAttributeCategory: typeof import("./securityAttributeCategory").SecurityAttributeCategory = null as any;
+utilities.lazyLoad(exports, ["SecurityAttributeCategory"], () => require("./securityAttributeCategory"));
+
+export { SubscriptionBudgetCapArgs, SubscriptionBudgetCapState } from "./subscriptionBudgetCap";
+export type SubscriptionBudgetCap = import("./subscriptionBudgetCap").SubscriptionBudgetCap;
+export const SubscriptionBudgetCap: typeof import("./subscriptionBudgetCap").SubscriptionBudgetCap = null as any;
+utilities.lazyLoad(exports, ["SubscriptionBudgetCap"], () => require("./subscriptionBudgetCap"));
+
+export { SubscriptionBudgetCapUserOverrideArgs, SubscriptionBudgetCapUserOverrideState } from "./subscriptionBudgetCapUserOverride";
+export type SubscriptionBudgetCapUserOverride = import("./subscriptionBudgetCapUserOverride").SubscriptionBudgetCapUserOverride;
+export const SubscriptionBudgetCapUserOverride: typeof import("./subscriptionBudgetCapUserOverride").SubscriptionBudgetCapUserOverride = null as any;
+utilities.lazyLoad(exports, ["SubscriptionBudgetCapUserOverride"], () => require("./subscriptionBudgetCapUserOverride"));
 
 export { SystemHookArgs, SystemHookState } from "./systemHook";
 export type SystemHook = import("./systemHook").SystemHook;
@@ -1295,6 +1340,8 @@ const _module = {
                 return new ProjectFeatureFlag(name, <any>undefined, { urn })
             case "gitlab:index/projectFeatureFlagUserList:ProjectFeatureFlagUserList":
                 return new ProjectFeatureFlagUserList(name, <any>undefined, { urn })
+            case "gitlab:index/projectFineGrainedTokenScope:ProjectFineGrainedTokenScope":
+                return new ProjectFineGrainedTokenScope(name, <any>undefined, { urn })
             case "gitlab:index/projectFreezePeriod:ProjectFreezePeriod":
                 return new ProjectFreezePeriod(name, <any>undefined, { urn })
             case "gitlab:index/projectHook:ProjectHook":
@@ -1323,6 +1370,8 @@ const _module = {
                 return new ProjectIntegrationMattermost(name, <any>undefined, { urn })
             case "gitlab:index/projectIntegrationMicrosoftTeams:ProjectIntegrationMicrosoftTeams":
                 return new ProjectIntegrationMicrosoftTeams(name, <any>undefined, { urn })
+            case "gitlab:index/projectIntegrationPackagist:ProjectIntegrationPackagist":
+                return new ProjectIntegrationPackagist(name, <any>undefined, { urn })
             case "gitlab:index/projectIntegrationPipelinesEmail:ProjectIntegrationPipelinesEmail":
                 return new ProjectIntegrationPipelinesEmail(name, <any>undefined, { urn })
             case "gitlab:index/projectIntegrationRedmine:ProjectIntegrationRedmine":
@@ -1375,6 +1424,8 @@ const _module = {
                 return new ProjectSecretDetectionValidityChecks(name, <any>undefined, { urn })
             case "gitlab:index/projectSecureFile:ProjectSecureFile":
                 return new ProjectSecureFile(name, <any>undefined, { urn })
+            case "gitlab:index/projectSecurityAttribute:ProjectSecurityAttribute":
+                return new ProjectSecurityAttribute(name, <any>undefined, { urn })
             case "gitlab:index/projectSecurityPolicyAttachment:ProjectSecurityPolicyAttachment":
                 return new ProjectSecurityPolicyAttachment(name, <any>undefined, { urn })
             case "gitlab:index/projectSecuritySettings:ProjectSecuritySettings":
@@ -1393,6 +1444,8 @@ const _module = {
                 return new ProjectVariable(name, <any>undefined, { urn })
             case "gitlab:index/projectWikiPage:ProjectWikiPage":
                 return new ProjectWikiPage(name, <any>undefined, { urn })
+            case "gitlab:index/projectWorkItemSavedView:ProjectWorkItemSavedView":
+                return new ProjectWorkItemSavedView(name, <any>undefined, { urn })
             case "gitlab:index/release:Release":
                 return new Release(name, <any>undefined, { urn })
             case "gitlab:index/releaseLink:ReleaseLink":
@@ -1409,6 +1462,14 @@ const _module = {
                 return new RunnerControllerRunnerScope(name, <any>undefined, { urn })
             case "gitlab:index/runnerControllerToken:RunnerControllerToken":
                 return new RunnerControllerToken(name, <any>undefined, { urn })
+            case "gitlab:index/securityAttribute:SecurityAttribute":
+                return new SecurityAttribute(name, <any>undefined, { urn })
+            case "gitlab:index/securityAttributeCategory:SecurityAttributeCategory":
+                return new SecurityAttributeCategory(name, <any>undefined, { urn })
+            case "gitlab:index/subscriptionBudgetCap:SubscriptionBudgetCap":
+                return new SubscriptionBudgetCap(name, <any>undefined, { urn })
+            case "gitlab:index/subscriptionBudgetCapUserOverride:SubscriptionBudgetCapUserOverride":
+                return new SubscriptionBudgetCapUserOverride(name, <any>undefined, { urn })
             case "gitlab:index/systemHook:SystemHook":
                 return new SystemHook(name, <any>undefined, { urn })
             case "gitlab:index/tagProtection:TagProtection":
@@ -1514,6 +1575,7 @@ pulumi.runtime.registerResourceModule("gitlab", "index/projectErrorTrackingSetti
 pulumi.runtime.registerResourceModule("gitlab", "index/projectExternalStatusCheck", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectFeatureFlag", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectFeatureFlagUserList", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/projectFineGrainedTokenScope", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectFreezePeriod", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectHook", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationCustomIssueTracker", _module)
@@ -1528,6 +1590,7 @@ pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationJira", 
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationMatrix", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationMattermost", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationMicrosoftTeams", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationPackagist", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationPipelinesEmail", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationRedmine", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectIntegrationTelegram", _module)
@@ -1554,6 +1617,7 @@ pulumi.runtime.registerResourceModule("gitlab", "index/projectRunnerEnablement",
 pulumi.runtime.registerResourceModule("gitlab", "index/projectSavedReply", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectSecretDetectionValidityChecks", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectSecureFile", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/projectSecurityAttribute", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectSecurityPolicyAttachment", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectSecuritySettings", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectServiceAccount", _module)
@@ -1563,6 +1627,7 @@ pulumi.runtime.registerResourceModule("gitlab", "index/projectTag", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectTargetBranchRule", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectVariable", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/projectWikiPage", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/projectWorkItemSavedView", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/release", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/releaseLink", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/repositoryFile", _module)
@@ -1571,6 +1636,10 @@ pulumi.runtime.registerResourceModule("gitlab", "index/runnerController", _modul
 pulumi.runtime.registerResourceModule("gitlab", "index/runnerControllerInstanceScope", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/runnerControllerRunnerScope", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/runnerControllerToken", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/securityAttribute", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/securityAttributeCategory", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/subscriptionBudgetCap", _module)
+pulumi.runtime.registerResourceModule("gitlab", "index/subscriptionBudgetCapUserOverride", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/systemHook", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/tagProtection", _module)
 pulumi.runtime.registerResourceModule("gitlab", "index/topic", _module)

@@ -145,6 +145,8 @@ class ProjectJobTokenScope(pulumi.CustomResource):
 
         > Conflicts with the use of `ProjectJobTokenScopes` when used on the same project. Use one or the other to ensure the desired state.
 
+        > Do not manage the same allowlist entry with `ProjectFineGrainedTokenScope`. To migrate an entry to fine-grained permissions, use a `moved` block to `ProjectFineGrainedTokenScope` (Terraform 1.8 or later).
+
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
 
         ## Example Usage
@@ -219,6 +221,8 @@ class ProjectJobTokenScope(pulumi.CustomResource):
         Any projects added to the CI/CD Job Token scope outside of TF will be untouched by the resource.
 
         > Conflicts with the use of `ProjectJobTokenScopes` when used on the same project. Use one or the other to ensure the desired state.
+
+        > Do not manage the same allowlist entry with `ProjectFineGrainedTokenScope`. To migrate an entry to fine-grained permissions, use a `moved` block to `ProjectFineGrainedTokenScope` (Terraform 1.8 or later).
 
         **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
 

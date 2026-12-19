@@ -15,6 +15,8 @@ namespace Pulumi.GitLab
     /// 
     /// &gt; Conflicts with the use of `gitlab.ProjectJobTokenScopes` when used on the same project. Use one or the other to ensure the desired state.
     /// 
+    /// &gt; Do not manage the same allowlist entry with `gitlab.ProjectFineGrainedTokenScope`. To migrate an entry to fine-grained permissions, use a `Moved` block to `gitlab.ProjectFineGrainedTokenScope` (Terraform 1.8 or later).
+    /// 
     /// **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
     /// 
     /// ## Example Usage

@@ -61,7 +61,7 @@ func GetInsecure(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "gitlab:insecure")
 }
 
-// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+// The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
 func GetRetries(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "gitlab:retries")
 }

@@ -49,6 +49,9 @@ import * as utilities from "./utilities";
  *         {
  *             milestoneId: exampleProjectMilestone.milestoneId,
  *         },
+ *         {
+ *             statusId: 1,
+ *         },
  *     ],
  * }, {
  *     dependsOn: [exampleProjectMembership],

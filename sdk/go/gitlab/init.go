@@ -169,6 +169,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectFeatureFlag{}
 	case "gitlab:index/projectFeatureFlagUserList:ProjectFeatureFlagUserList":
 		r = &ProjectFeatureFlagUserList{}
+	case "gitlab:index/projectFineGrainedTokenScope:ProjectFineGrainedTokenScope":
+		r = &ProjectFineGrainedTokenScope{}
 	case "gitlab:index/projectFreezePeriod:ProjectFreezePeriod":
 		r = &ProjectFreezePeriod{}
 	case "gitlab:index/projectHook:ProjectHook":
@@ -197,6 +199,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectIntegrationMattermost{}
 	case "gitlab:index/projectIntegrationMicrosoftTeams:ProjectIntegrationMicrosoftTeams":
 		r = &ProjectIntegrationMicrosoftTeams{}
+	case "gitlab:index/projectIntegrationPackagist:ProjectIntegrationPackagist":
+		r = &ProjectIntegrationPackagist{}
 	case "gitlab:index/projectIntegrationPipelinesEmail:ProjectIntegrationPipelinesEmail":
 		r = &ProjectIntegrationPipelinesEmail{}
 	case "gitlab:index/projectIntegrationRedmine:ProjectIntegrationRedmine":
@@ -249,6 +253,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectSecretDetectionValidityChecks{}
 	case "gitlab:index/projectSecureFile:ProjectSecureFile":
 		r = &ProjectSecureFile{}
+	case "gitlab:index/projectSecurityAttribute:ProjectSecurityAttribute":
+		r = &ProjectSecurityAttribute{}
 	case "gitlab:index/projectSecurityPolicyAttachment:ProjectSecurityPolicyAttachment":
 		r = &ProjectSecurityPolicyAttachment{}
 	case "gitlab:index/projectSecuritySettings:ProjectSecuritySettings":
@@ -267,6 +273,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectVariable{}
 	case "gitlab:index/projectWikiPage:ProjectWikiPage":
 		r = &ProjectWikiPage{}
+	case "gitlab:index/projectWorkItemSavedView:ProjectWorkItemSavedView":
+		r = &ProjectWorkItemSavedView{}
 	case "gitlab:index/release:Release":
 		r = &Release{}
 	case "gitlab:index/releaseLink:ReleaseLink":
@@ -283,6 +291,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &RunnerControllerRunnerScope{}
 	case "gitlab:index/runnerControllerToken:RunnerControllerToken":
 		r = &RunnerControllerToken{}
+	case "gitlab:index/securityAttribute:SecurityAttribute":
+		r = &SecurityAttribute{}
+	case "gitlab:index/securityAttributeCategory:SecurityAttributeCategory":
+		r = &SecurityAttributeCategory{}
+	case "gitlab:index/subscriptionBudgetCap:SubscriptionBudgetCap":
+		r = &SubscriptionBudgetCap{}
+	case "gitlab:index/subscriptionBudgetCapUserOverride:SubscriptionBudgetCapUserOverride":
+		r = &SubscriptionBudgetCapUserOverride{}
 	case "gitlab:index/systemHook:SystemHook":
 		r = &SystemHook{}
 	case "gitlab:index/tagProtection:TagProtection":
@@ -712,6 +728,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"gitlab",
+		"index/projectFineGrainedTokenScope",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
 		"index/projectFreezePeriod",
 		&module{version},
 	)
@@ -778,6 +799,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"gitlab",
 		"index/projectIntegrationMicrosoftTeams",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
+		"index/projectIntegrationPackagist",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -912,6 +938,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"gitlab",
+		"index/projectSecurityAttribute",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
 		"index/projectSecurityPolicyAttachment",
 		&module{version},
 	)
@@ -957,6 +988,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"gitlab",
+		"index/projectWorkItemSavedView",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
 		"index/release",
 		&module{version},
 	)
@@ -993,6 +1029,26 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"gitlab",
 		"index/runnerControllerToken",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
+		"index/securityAttribute",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
+		"index/securityAttributeCategory",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
+		"index/subscriptionBudgetCap",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"gitlab",
+		"index/subscriptionBudgetCapUserOverride",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
