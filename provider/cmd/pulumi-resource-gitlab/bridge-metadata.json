@@ -577,6 +577,15 @@
                 "current": "gitlab:index/projectFeatureFlagUserList:ProjectFeatureFlagUserList",
                 "majorVersion": 10
             },
+            "gitlab_project_fine_grained_token_scope": {
+                "current": "gitlab:index/projectFineGrainedTokenScope:ProjectFineGrainedTokenScope",
+                "majorVersion": 10,
+                "fields": {
+                    "job_token_policies": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "gitlab_project_freeze_period": {
                 "current": "gitlab:index/projectFreezePeriod:ProjectFreezePeriod",
                 "majorVersion": 10
@@ -644,6 +653,10 @@
             },
             "gitlab_project_integration_microsoft_teams": {
                 "current": "gitlab:index/projectIntegrationMicrosoftTeams:ProjectIntegrationMicrosoftTeams",
+                "majorVersion": 10
+            },
+            "gitlab_project_integration_packagist": {
+                "current": "gitlab:index/projectIntegrationPackagist:ProjectIntegrationPackagist",
                 "majorVersion": 10
             },
             "gitlab_project_integration_pipelines_email": {
@@ -800,6 +813,15 @@
                 "current": "gitlab:index/projectSecureFile:ProjectSecureFile",
                 "majorVersion": 10
             },
+            "gitlab_project_security_attribute": {
+                "current": "gitlab:index/projectSecurityAttribute:ProjectSecurityAttribute",
+                "majorVersion": 10,
+                "fields": {
+                    "security_attribute_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "gitlab_project_security_policy_attachment": {
                 "current": "gitlab:index/projectSecurityPolicyAttachment:ProjectSecurityPolicyAttachment",
                 "majorVersion": 10
@@ -856,6 +878,10 @@
                 "current": "gitlab:index/projectWikiPage:ProjectWikiPage",
                 "majorVersion": 10
             },
+            "gitlab_project_work_item_saved_view": {
+                "current": "gitlab:index/projectWorkItemSavedView:ProjectWorkItemSavedView",
+                "majorVersion": 10
+            },
             "gitlab_release": {
                 "current": "gitlab:index/release:Release",
                 "majorVersion": 10,
@@ -903,6 +929,22 @@
             },
             "gitlab_runner_controller_token": {
                 "current": "gitlab:index/runnerControllerToken:RunnerControllerToken",
+                "majorVersion": 10
+            },
+            "gitlab_security_attribute": {
+                "current": "gitlab:index/securityAttribute:SecurityAttribute",
+                "majorVersion": 10
+            },
+            "gitlab_security_attribute_category": {
+                "current": "gitlab:index/securityAttributeCategory:SecurityAttributeCategory",
+                "majorVersion": 10
+            },
+            "gitlab_subscription_budget_cap": {
+                "current": "gitlab:index/subscriptionBudgetCap:SubscriptionBudgetCap",
+                "majorVersion": 10
+            },
+            "gitlab_subscription_budget_cap_user_override": {
+                "current": "gitlab:index/subscriptionBudgetCapUserOverride:SubscriptionBudgetCapUserOverride",
                 "majorVersion": 10
             },
             "gitlab_system_hook": {
@@ -1903,6 +1945,15 @@
                     }
                 }
             },
+            "gitlab_subscription_budget_caps": {
+                "current": "gitlab:index/getSubscriptionBudgetCaps:getSubscriptionBudgetCaps",
+                "majorVersion": 10,
+                "fields": {
+                    "user_overrides": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "gitlab_system_hook": {
                 "current": "gitlab:index/getSystemHook:getSystemHook",
                 "majorVersion": 10
@@ -2003,6 +2054,7 @@
             "gitlab_project_external_status_check": {},
             "gitlab_project_feature_flag": {},
             "gitlab_project_feature_flag_user_list": {},
+            "gitlab_project_fine_grained_token_scope": {},
             "gitlab_project_freeze_period": {},
             "gitlab_project_hook": {},
             "gitlab_project_integration_custom_issue_tracker": {},
@@ -2017,6 +2069,7 @@
             "gitlab_project_integration_matrix": {},
             "gitlab_project_integration_mattermost": {},
             "gitlab_project_integration_microsoft_teams": {},
+            "gitlab_project_integration_packagist": {},
             "gitlab_project_integration_pipelines_email": {},
             "gitlab_project_integration_redmine": {},
             "gitlab_project_integration_telegram": {},
@@ -2039,6 +2092,7 @@
             "gitlab_project_saved_reply": {},
             "gitlab_project_secret_detection_validity_checks": {},
             "gitlab_project_secure_file": {},
+            "gitlab_project_security_attribute": {},
             "gitlab_project_security_policy_attachment": {},
             "gitlab_project_security_settings": {},
             "gitlab_project_service_account": {},
@@ -2047,6 +2101,7 @@
             "gitlab_project_target_branch_rule": {},
             "gitlab_project_variable": {},
             "gitlab_project_wiki_page": {},
+            "gitlab_project_work_item_saved_view": {},
             "gitlab_release": {},
             "gitlab_release_link": {},
             "gitlab_repository_files": {},
@@ -2054,6 +2109,10 @@
             "gitlab_runner_controller_instance_scope": {},
             "gitlab_runner_controller_runner_scope": {},
             "gitlab_runner_controller_token": {},
+            "gitlab_security_attribute": {},
+            "gitlab_security_attribute_category": {},
+            "gitlab_subscription_budget_cap": {},
+            "gitlab_subscription_budget_cap_user_override": {},
             "gitlab_system_hook": {},
             "gitlab_tag_protection": {},
             "gitlab_user_avatar": {},
@@ -2140,6 +2199,7 @@
             "gitlab:index/projectExternalStatusCheck:ProjectExternalStatusCheck": 1,
             "gitlab:index/projectFeatureFlag:ProjectFeatureFlag": 1,
             "gitlab:index/projectFeatureFlagUserList:ProjectFeatureFlagUserList": 1,
+            "gitlab:index/projectFineGrainedTokenScope:ProjectFineGrainedTokenScope": 1,
             "gitlab:index/projectFreezePeriod:ProjectFreezePeriod": 1,
             "gitlab:index/projectHook:ProjectHook": 1,
             "gitlab:index/projectIntegrationCustomIssueTracker:ProjectIntegrationCustomIssueTracker": 1,
@@ -2154,6 +2214,7 @@
             "gitlab:index/projectIntegrationMatrix:ProjectIntegrationMatrix": 1,
             "gitlab:index/projectIntegrationMattermost:ProjectIntegrationMattermost": 1,
             "gitlab:index/projectIntegrationMicrosoftTeams:ProjectIntegrationMicrosoftTeams": 1,
+            "gitlab:index/projectIntegrationPackagist:ProjectIntegrationPackagist": 1,
             "gitlab:index/projectIntegrationPipelinesEmail:ProjectIntegrationPipelinesEmail": 1,
             "gitlab:index/projectIntegrationRedmine:ProjectIntegrationRedmine": 1,
             "gitlab:index/projectIntegrationTelegram:ProjectIntegrationTelegram": 1,
@@ -2180,6 +2241,7 @@
             "gitlab:index/projectSavedReply:ProjectSavedReply": 1,
             "gitlab:index/projectSecretDetectionValidityChecks:ProjectSecretDetectionValidityChecks": 1,
             "gitlab:index/projectSecureFile:ProjectSecureFile": 1,
+            "gitlab:index/projectSecurityAttribute:ProjectSecurityAttribute": 1,
             "gitlab:index/projectSecurityPolicyAttachment:ProjectSecurityPolicyAttachment": 1,
             "gitlab:index/projectSecuritySettings:ProjectSecuritySettings": 1,
             "gitlab:index/projectServiceAccount:ProjectServiceAccount": 1,
@@ -2189,6 +2251,7 @@
             "gitlab:index/projectTargetBranchRule:ProjectTargetBranchRule": 1,
             "gitlab:index/projectVariable:ProjectVariable": 1,
             "gitlab:index/projectWikiPage:ProjectWikiPage": 1,
+            "gitlab:index/projectWorkItemSavedView:ProjectWorkItemSavedView": 1,
             "gitlab:index/release:Release": 1,
             "gitlab:index/releaseLink:ReleaseLink": 1,
             "gitlab:index/repositoryFile:RepositoryFile": 0,
@@ -2197,6 +2260,10 @@
             "gitlab:index/runnerControllerInstanceScope:RunnerControllerInstanceScope": 1,
             "gitlab:index/runnerControllerRunnerScope:RunnerControllerRunnerScope": 1,
             "gitlab:index/runnerControllerToken:RunnerControllerToken": 1,
+            "gitlab:index/securityAttribute:SecurityAttribute": 1,
+            "gitlab:index/securityAttributeCategory:SecurityAttributeCategory": 1,
+            "gitlab:index/subscriptionBudgetCap:SubscriptionBudgetCap": 1,
+            "gitlab:index/subscriptionBudgetCapUserOverride:SubscriptionBudgetCapUserOverride": 1,
             "gitlab:index/systemHook:SystemHook": 1,
             "gitlab:index/tagProtection:TagProtection": 1,
             "gitlab:index/topic:Topic": 0,
@@ -2288,6 +2355,7 @@
             "gitlab:index/getRunnerControllers:getRunnerControllers": 1,
             "gitlab:index/getRunners:getRunners": 1,
             "gitlab:index/getSecurityPolicyDocument:getSecurityPolicyDocument": 1,
+            "gitlab:index/getSubscriptionBudgetCaps:getSubscriptionBudgetCaps": 1,
             "gitlab:index/getSystemHook:getSystemHook": 1,
             "gitlab:index/getSystemHooks:getSystemHooks": 1,
             "gitlab:index/getUser:getUser": 1,
