@@ -120,8 +120,8 @@ def get_compliance_framework_templates(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         template_id=pulumi.get(__ret__, 'template_id'),
         templates=pulumi.get(__ret__, 'templates'))
-def get_compliance_framework_templates_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              template_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compliance_framework_templates_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComplianceFrameworkTemplatesResult]:
     """
     The `get_compliance_framework_templates` data source allows details of the GitLab compliance framework templates to be retrieved given some optional filter criteria.
