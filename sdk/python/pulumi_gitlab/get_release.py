@@ -176,7 +176,7 @@ def get_release(assets: Optional[Union['GetReleaseAssetsArgs', 'GetReleaseAssets
         project_id=pulumi.get(__ret__, 'project_id'),
         released_at=pulumi.get(__ret__, 'released_at'),
         tag_name=pulumi.get(__ret__, 'tag_name'))
-def get_release_output(assets: pulumi.Input[Optional[Optional[Union['GetReleaseAssetsArgs', 'GetReleaseAssetsArgsDict', 'outputs.GetReleaseAssetsResult']]]] = None,
+def get_release_output(assets: pulumi.Input[Optional[Union['GetReleaseAssetsArgs', 'GetReleaseAssetsArgsDict', 'outputs.GetReleaseAssetsResult']]] = None,
                        project_id: pulumi.Input[Optional[_builtins.str]] = None,
                        tag_name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReleaseResult]:

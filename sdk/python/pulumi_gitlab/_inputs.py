@@ -5530,103 +5530,103 @@ class ValueStreamAnalyticsStageArgs:
 
 
 class GetGroupProvisionedUsersProvisionedUserArgsDict(TypedDict):
-    avatar_url: _builtins.str
+    avatar_url: pulumi.Input[_builtins.str]
     """
     The avatar URL of the provisioned user.
     """
-    bio: _builtins.str
+    bio: pulumi.Input[_builtins.str]
     """
     The bio of the provisioned user.
     """
-    bot: _builtins.bool
+    bot: pulumi.Input[_builtins.bool]
     """
     Whether the provisioned user is a bot.
     """
-    confirmed_at: _builtins.str
+    confirmed_at: pulumi.Input[_builtins.str]
     """
     The confirmation date of the provisioned user.
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     The creation date of the provisioned user.
     """
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     The email of the provisioned user.
     """
-    external: _builtins.bool
+    external: pulumi.Input[_builtins.bool]
     """
     Whether the provisioned user is external.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The ID of the provisioned user.
     """
-    job_title: _builtins.str
+    job_title: pulumi.Input[_builtins.str]
     """
     The job title of the provisioned user.
     """
-    last_activity_on: _builtins.str
+    last_activity_on: pulumi.Input[_builtins.str]
     """
     The last activity date of the provisioned user.
     """
-    last_sign_in_at: _builtins.str
+    last_sign_in_at: pulumi.Input[_builtins.str]
     """
     The last sign-in date of the provisioned user.
     """
-    linkedin: _builtins.str
+    linkedin: pulumi.Input[_builtins.str]
     """
     The LinkedIn ID of the provisioned user.
     """
-    location: _builtins.str
+    location: pulumi.Input[_builtins.str]
     """
     The location of the provisioned user.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the provisioned user.
     """
-    organization: _builtins.str
+    organization: pulumi.Input[_builtins.str]
     """
     The organization of the provisioned user.
     """
-    private_profile: _builtins.bool
+    private_profile: pulumi.Input[_builtins.bool]
     """
     Whether the provisioned user has a private profile.
     """
-    pronouns: _builtins.str
+    pronouns: pulumi.Input[_builtins.str]
     """
     The pronouns of the provisioned user.
     """
-    public_email: _builtins.str
+    public_email: pulumi.Input[_builtins.str]
     """
     The public email of the provisioned user.
     """
-    skype: _builtins.str
+    skype: pulumi.Input[_builtins.str]
     """
     The Skype ID of the provisioned user.
     """
-    state: _builtins.str
+    state: pulumi.Input[_builtins.str]
     """
     The state of the provisioned user.
     """
-    twitter: _builtins.str
+    twitter: pulumi.Input[_builtins.str]
     """
     The Twitter ID of the provisioned user.
     """
-    two_factor_enabled: _builtins.bool
+    two_factor_enabled: pulumi.Input[_builtins.bool]
     """
     Whether two-factor authentication is enabled for the provisioned user.
     """
-    username: _builtins.str
+    username: pulumi.Input[_builtins.str]
     """
     The username of the provisioned user.
     """
-    web_url: _builtins.str
+    web_url: pulumi.Input[_builtins.str]
     """
     The web URL of the provisioned user.
     """
-    website_url: _builtins.str
+    website_url: pulumi.Input[_builtins.str]
     """
     The website URL of the provisioned user.
     """
@@ -5634,57 +5634,57 @@ class GetGroupProvisionedUsersProvisionedUserArgsDict(TypedDict):
 @pulumi.input_type
 class GetGroupProvisionedUsersProvisionedUserArgs:
     def __init__(__self__, *,
-                 avatar_url: _builtins.str,
-                 bio: _builtins.str,
-                 bot: _builtins.bool,
-                 confirmed_at: _builtins.str,
-                 created_at: _builtins.str,
-                 email: _builtins.str,
-                 external: _builtins.bool,
-                 id: _builtins.str,
-                 job_title: _builtins.str,
-                 last_activity_on: _builtins.str,
-                 last_sign_in_at: _builtins.str,
-                 linkedin: _builtins.str,
-                 location: _builtins.str,
-                 name: _builtins.str,
-                 organization: _builtins.str,
-                 private_profile: _builtins.bool,
-                 pronouns: _builtins.str,
-                 public_email: _builtins.str,
-                 skype: _builtins.str,
-                 state: _builtins.str,
-                 twitter: _builtins.str,
-                 two_factor_enabled: _builtins.bool,
-                 username: _builtins.str,
-                 web_url: _builtins.str,
-                 website_url: _builtins.str):
+                 avatar_url: pulumi.Input[_builtins.str],
+                 bio: pulumi.Input[_builtins.str],
+                 bot: pulumi.Input[_builtins.bool],
+                 confirmed_at: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 email: pulumi.Input[_builtins.str],
+                 external: pulumi.Input[_builtins.bool],
+                 id: pulumi.Input[_builtins.str],
+                 job_title: pulumi.Input[_builtins.str],
+                 last_activity_on: pulumi.Input[_builtins.str],
+                 last_sign_in_at: pulumi.Input[_builtins.str],
+                 linkedin: pulumi.Input[_builtins.str],
+                 location: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 organization: pulumi.Input[_builtins.str],
+                 private_profile: pulumi.Input[_builtins.bool],
+                 pronouns: pulumi.Input[_builtins.str],
+                 public_email: pulumi.Input[_builtins.str],
+                 skype: pulumi.Input[_builtins.str],
+                 state: pulumi.Input[_builtins.str],
+                 twitter: pulumi.Input[_builtins.str],
+                 two_factor_enabled: pulumi.Input[_builtins.bool],
+                 username: pulumi.Input[_builtins.str],
+                 web_url: pulumi.Input[_builtins.str],
+                 website_url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str avatar_url: The avatar URL of the provisioned user.
-        :param _builtins.str bio: The bio of the provisioned user.
-        :param _builtins.bool bot: Whether the provisioned user is a bot.
-        :param _builtins.str confirmed_at: The confirmation date of the provisioned user.
-        :param _builtins.str created_at: The creation date of the provisioned user.
-        :param _builtins.str email: The email of the provisioned user.
-        :param _builtins.bool external: Whether the provisioned user is external.
-        :param _builtins.str id: The ID of the provisioned user.
-        :param _builtins.str job_title: The job title of the provisioned user.
-        :param _builtins.str last_activity_on: The last activity date of the provisioned user.
-        :param _builtins.str last_sign_in_at: The last sign-in date of the provisioned user.
-        :param _builtins.str linkedin: The LinkedIn ID of the provisioned user.
-        :param _builtins.str location: The location of the provisioned user.
-        :param _builtins.str name: The name of the provisioned user.
-        :param _builtins.str organization: The organization of the provisioned user.
-        :param _builtins.bool private_profile: Whether the provisioned user has a private profile.
-        :param _builtins.str pronouns: The pronouns of the provisioned user.
-        :param _builtins.str public_email: The public email of the provisioned user.
-        :param _builtins.str skype: The Skype ID of the provisioned user.
-        :param _builtins.str state: The state of the provisioned user.
-        :param _builtins.str twitter: The Twitter ID of the provisioned user.
-        :param _builtins.bool two_factor_enabled: Whether two-factor authentication is enabled for the provisioned user.
-        :param _builtins.str username: The username of the provisioned user.
-        :param _builtins.str web_url: The web URL of the provisioned user.
-        :param _builtins.str website_url: The website URL of the provisioned user.
+        :param pulumi.Input[_builtins.str] avatar_url: The avatar URL of the provisioned user.
+        :param pulumi.Input[_builtins.str] bio: The bio of the provisioned user.
+        :param pulumi.Input[_builtins.bool] bot: Whether the provisioned user is a bot.
+        :param pulumi.Input[_builtins.str] confirmed_at: The confirmation date of the provisioned user.
+        :param pulumi.Input[_builtins.str] created_at: The creation date of the provisioned user.
+        :param pulumi.Input[_builtins.str] email: The email of the provisioned user.
+        :param pulumi.Input[_builtins.bool] external: Whether the provisioned user is external.
+        :param pulumi.Input[_builtins.str] id: The ID of the provisioned user.
+        :param pulumi.Input[_builtins.str] job_title: The job title of the provisioned user.
+        :param pulumi.Input[_builtins.str] last_activity_on: The last activity date of the provisioned user.
+        :param pulumi.Input[_builtins.str] last_sign_in_at: The last sign-in date of the provisioned user.
+        :param pulumi.Input[_builtins.str] linkedin: The LinkedIn ID of the provisioned user.
+        :param pulumi.Input[_builtins.str] location: The location of the provisioned user.
+        :param pulumi.Input[_builtins.str] name: The name of the provisioned user.
+        :param pulumi.Input[_builtins.str] organization: The organization of the provisioned user.
+        :param pulumi.Input[_builtins.bool] private_profile: Whether the provisioned user has a private profile.
+        :param pulumi.Input[_builtins.str] pronouns: The pronouns of the provisioned user.
+        :param pulumi.Input[_builtins.str] public_email: The public email of the provisioned user.
+        :param pulumi.Input[_builtins.str] skype: The Skype ID of the provisioned user.
+        :param pulumi.Input[_builtins.str] state: The state of the provisioned user.
+        :param pulumi.Input[_builtins.str] twitter: The Twitter ID of the provisioned user.
+        :param pulumi.Input[_builtins.bool] two_factor_enabled: Whether two-factor authentication is enabled for the provisioned user.
+        :param pulumi.Input[_builtins.str] username: The username of the provisioned user.
+        :param pulumi.Input[_builtins.str] web_url: The web URL of the provisioned user.
+        :param pulumi.Input[_builtins.str] website_url: The website URL of the provisioned user.
         """
         pulumi.set(__self__, "avatar_url", avatar_url)
         pulumi.set(__self__, "bio", bio)
@@ -5714,343 +5714,343 @@ class GetGroupProvisionedUsersProvisionedUserArgs:
 
     @_builtins.property
     @pulumi.getter(name="avatarUrl")
-    def avatar_url(self) -> _builtins.str:
+    def avatar_url(self) -> pulumi.Input[_builtins.str]:
         """
         The avatar URL of the provisioned user.
         """
         return pulumi.get(self, "avatar_url")
 
     @avatar_url.setter
-    def avatar_url(self, value: _builtins.str):
+    def avatar_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "avatar_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def bio(self) -> _builtins.str:
+    def bio(self) -> pulumi.Input[_builtins.str]:
         """
         The bio of the provisioned user.
         """
         return pulumi.get(self, "bio")
 
     @bio.setter
-    def bio(self, value: _builtins.str):
+    def bio(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bio", value)
 
     @_builtins.property
     @pulumi.getter
-    def bot(self) -> _builtins.bool:
+    def bot(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the provisioned user is a bot.
         """
         return pulumi.get(self, "bot")
 
     @bot.setter
-    def bot(self, value: _builtins.bool):
+    def bot(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "bot", value)
 
     @_builtins.property
     @pulumi.getter(name="confirmedAt")
-    def confirmed_at(self) -> _builtins.str:
+    def confirmed_at(self) -> pulumi.Input[_builtins.str]:
         """
         The confirmation date of the provisioned user.
         """
         return pulumi.get(self, "confirmed_at")
 
     @confirmed_at.setter
-    def confirmed_at(self, value: _builtins.str):
+    def confirmed_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "confirmed_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         The creation date of the provisioned user.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         The email of the provisioned user.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter
-    def external(self) -> _builtins.bool:
+    def external(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the provisioned user is external.
         """
         return pulumi.get(self, "external")
 
     @external.setter
-    def external(self, value: _builtins.bool):
+    def external(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "external", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the provisioned user.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="jobTitle")
-    def job_title(self) -> _builtins.str:
+    def job_title(self) -> pulumi.Input[_builtins.str]:
         """
         The job title of the provisioned user.
         """
         return pulumi.get(self, "job_title")
 
     @job_title.setter
-    def job_title(self, value: _builtins.str):
+    def job_title(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "job_title", value)
 
     @_builtins.property
     @pulumi.getter(name="lastActivityOn")
-    def last_activity_on(self) -> _builtins.str:
+    def last_activity_on(self) -> pulumi.Input[_builtins.str]:
         """
         The last activity date of the provisioned user.
         """
         return pulumi.get(self, "last_activity_on")
 
     @last_activity_on.setter
-    def last_activity_on(self, value: _builtins.str):
+    def last_activity_on(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_activity_on", value)
 
     @_builtins.property
     @pulumi.getter(name="lastSignInAt")
-    def last_sign_in_at(self) -> _builtins.str:
+    def last_sign_in_at(self) -> pulumi.Input[_builtins.str]:
         """
         The last sign-in date of the provisioned user.
         """
         return pulumi.get(self, "last_sign_in_at")
 
     @last_sign_in_at.setter
-    def last_sign_in_at(self, value: _builtins.str):
+    def last_sign_in_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_sign_in_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def linkedin(self) -> _builtins.str:
+    def linkedin(self) -> pulumi.Input[_builtins.str]:
         """
         The LinkedIn ID of the provisioned user.
         """
         return pulumi.get(self, "linkedin")
 
     @linkedin.setter
-    def linkedin(self, value: _builtins.str):
+    def linkedin(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "linkedin", value)
 
     @_builtins.property
     @pulumi.getter
-    def location(self) -> _builtins.str:
+    def location(self) -> pulumi.Input[_builtins.str]:
         """
         The location of the provisioned user.
         """
         return pulumi.get(self, "location")
 
     @location.setter
-    def location(self, value: _builtins.str):
+    def location(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "location", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the provisioned user.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def organization(self) -> _builtins.str:
+    def organization(self) -> pulumi.Input[_builtins.str]:
         """
         The organization of the provisioned user.
         """
         return pulumi.get(self, "organization")
 
     @organization.setter
-    def organization(self, value: _builtins.str):
+    def organization(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "organization", value)
 
     @_builtins.property
     @pulumi.getter(name="privateProfile")
-    def private_profile(self) -> _builtins.bool:
+    def private_profile(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the provisioned user has a private profile.
         """
         return pulumi.get(self, "private_profile")
 
     @private_profile.setter
-    def private_profile(self, value: _builtins.bool):
+    def private_profile(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "private_profile", value)
 
     @_builtins.property
     @pulumi.getter
-    def pronouns(self) -> _builtins.str:
+    def pronouns(self) -> pulumi.Input[_builtins.str]:
         """
         The pronouns of the provisioned user.
         """
         return pulumi.get(self, "pronouns")
 
     @pronouns.setter
-    def pronouns(self, value: _builtins.str):
+    def pronouns(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "pronouns", value)
 
     @_builtins.property
     @pulumi.getter(name="publicEmail")
-    def public_email(self) -> _builtins.str:
+    def public_email(self) -> pulumi.Input[_builtins.str]:
         """
         The public email of the provisioned user.
         """
         return pulumi.get(self, "public_email")
 
     @public_email.setter
-    def public_email(self, value: _builtins.str):
+    def public_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "public_email", value)
 
     @_builtins.property
     @pulumi.getter
-    def skype(self) -> _builtins.str:
+    def skype(self) -> pulumi.Input[_builtins.str]:
         """
         The Skype ID of the provisioned user.
         """
         return pulumi.get(self, "skype")
 
     @skype.setter
-    def skype(self, value: _builtins.str):
+    def skype(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "skype", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> pulumi.Input[_builtins.str]:
         """
         The state of the provisioned user.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: _builtins.str):
+    def state(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter
-    def twitter(self) -> _builtins.str:
+    def twitter(self) -> pulumi.Input[_builtins.str]:
         """
         The Twitter ID of the provisioned user.
         """
         return pulumi.get(self, "twitter")
 
     @twitter.setter
-    def twitter(self, value: _builtins.str):
+    def twitter(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "twitter", value)
 
     @_builtins.property
     @pulumi.getter(name="twoFactorEnabled")
-    def two_factor_enabled(self) -> _builtins.bool:
+    def two_factor_enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether two-factor authentication is enabled for the provisioned user.
         """
         return pulumi.get(self, "two_factor_enabled")
 
     @two_factor_enabled.setter
-    def two_factor_enabled(self, value: _builtins.bool):
+    def two_factor_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "two_factor_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> _builtins.str:
+    def username(self) -> pulumi.Input[_builtins.str]:
         """
         The username of the provisioned user.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: _builtins.str):
+    def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
 
     @_builtins.property
     @pulumi.getter(name="webUrl")
-    def web_url(self) -> _builtins.str:
+    def web_url(self) -> pulumi.Input[_builtins.str]:
         """
         The web URL of the provisioned user.
         """
         return pulumi.get(self, "web_url")
 
     @web_url.setter
-    def web_url(self, value: _builtins.str):
+    def web_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "web_url", value)
 
     @_builtins.property
     @pulumi.getter(name="websiteUrl")
-    def website_url(self) -> _builtins.str:
+    def website_url(self) -> pulumi.Input[_builtins.str]:
         """
         The website URL of the provisioned user.
         """
         return pulumi.get(self, "website_url")
 
     @website_url.setter
-    def website_url(self, value: _builtins.str):
+    def website_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "website_url", value)
 
 
 class GetProjectApprovalRulesApprovalRuleArgsDict(TypedDict):
-    applies_to_all_protected_branches: _builtins.bool
+    applies_to_all_protected_branches: pulumi.Input[_builtins.bool]
     """
     If true, applies the rule to all protected branches, ignoring the protected branches attribute.
     """
-    approvals_required: _builtins.int
+    approvals_required: pulumi.Input[_builtins.int]
     """
     The number of approvals required for this rule.
     """
-    eligible_approver_ids: Sequence[_builtins.int]
+    eligible_approver_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
     List of all approver IDs that are eligible to approve this rule.
     """
-    group_ids: Sequence[_builtins.int]
+    group_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
     List of group IDs that are eligible to approve this rule.
     """
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of the approval rule.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the approval rule.
     """
-    protected_branch_ids: Sequence[_builtins.int]
+    protected_branch_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
     List of protected branch IDs that this rule applies to.
     """
-    report_type: _builtins.str
+    report_type: pulumi.Input[_builtins.str]
     """
     The report type. Required when the rule type is `report_approver`. The supported report types are `license_scanning` and `code_coverage`.
     """
-    rule_type: _builtins.str
+    rule_type: pulumi.Input[_builtins.str]
     """
     The type of the approval rule. Can be `any_approver`, `regular` or `report_approver`.
     """
-    user_ids: Sequence[_builtins.int]
+    user_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
     List of user IDs that are eligible to approve this rule.
     """
@@ -6058,27 +6058,27 @@ class GetProjectApprovalRulesApprovalRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectApprovalRulesApprovalRuleArgs:
     def __init__(__self__, *,
-                 applies_to_all_protected_branches: _builtins.bool,
-                 approvals_required: _builtins.int,
-                 eligible_approver_ids: Sequence[_builtins.int],
-                 group_ids: Sequence[_builtins.int],
-                 id: _builtins.int,
-                 name: _builtins.str,
-                 protected_branch_ids: Sequence[_builtins.int],
-                 report_type: _builtins.str,
-                 rule_type: _builtins.str,
-                 user_ids: Sequence[_builtins.int]):
+                 applies_to_all_protected_branches: pulumi.Input[_builtins.bool],
+                 approvals_required: pulumi.Input[_builtins.int],
+                 eligible_approver_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
+                 group_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
+                 id: pulumi.Input[_builtins.int],
+                 name: pulumi.Input[_builtins.str],
+                 protected_branch_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
+                 report_type: pulumi.Input[_builtins.str],
+                 rule_type: pulumi.Input[_builtins.str],
+                 user_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         """
-        :param _builtins.bool applies_to_all_protected_branches: If true, applies the rule to all protected branches, ignoring the protected branches attribute.
-        :param _builtins.int approvals_required: The number of approvals required for this rule.
-        :param Sequence[_builtins.int] eligible_approver_ids: List of all approver IDs that are eligible to approve this rule.
-        :param Sequence[_builtins.int] group_ids: List of group IDs that are eligible to approve this rule.
-        :param _builtins.int id: The ID of the approval rule.
-        :param _builtins.str name: The name of the approval rule.
-        :param Sequence[_builtins.int] protected_branch_ids: List of protected branch IDs that this rule applies to.
-        :param _builtins.str report_type: The report type. Required when the rule type is `report_approver`. The supported report types are `license_scanning` and `code_coverage`.
-        :param _builtins.str rule_type: The type of the approval rule. Can be `any_approver`, `regular` or `report_approver`.
-        :param Sequence[_builtins.int] user_ids: List of user IDs that are eligible to approve this rule.
+        :param pulumi.Input[_builtins.bool] applies_to_all_protected_branches: If true, applies the rule to all protected branches, ignoring the protected branches attribute.
+        :param pulumi.Input[_builtins.int] approvals_required: The number of approvals required for this rule.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] eligible_approver_ids: List of all approver IDs that are eligible to approve this rule.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] group_ids: List of group IDs that are eligible to approve this rule.
+        :param pulumi.Input[_builtins.int] id: The ID of the approval rule.
+        :param pulumi.Input[_builtins.str] name: The name of the approval rule.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] protected_branch_ids: List of protected branch IDs that this rule applies to.
+        :param pulumi.Input[_builtins.str] report_type: The report type. Required when the rule type is `report_approver`. The supported report types are `license_scanning` and `code_coverage`.
+        :param pulumi.Input[_builtins.str] rule_type: The type of the approval rule. Can be `any_approver`, `regular` or `report_approver`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] user_ids: List of user IDs that are eligible to approve this rule.
         """
         pulumi.set(__self__, "applies_to_all_protected_branches", applies_to_all_protected_branches)
         pulumi.set(__self__, "approvals_required", approvals_required)
@@ -6093,135 +6093,135 @@ class GetProjectApprovalRulesApprovalRuleArgs:
 
     @_builtins.property
     @pulumi.getter(name="appliesToAllProtectedBranches")
-    def applies_to_all_protected_branches(self) -> _builtins.bool:
+    def applies_to_all_protected_branches(self) -> pulumi.Input[_builtins.bool]:
         """
         If true, applies the rule to all protected branches, ignoring the protected branches attribute.
         """
         return pulumi.get(self, "applies_to_all_protected_branches")
 
     @applies_to_all_protected_branches.setter
-    def applies_to_all_protected_branches(self, value: _builtins.bool):
+    def applies_to_all_protected_branches(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "applies_to_all_protected_branches", value)
 
     @_builtins.property
     @pulumi.getter(name="approvalsRequired")
-    def approvals_required(self) -> _builtins.int:
+    def approvals_required(self) -> pulumi.Input[_builtins.int]:
         """
         The number of approvals required for this rule.
         """
         return pulumi.get(self, "approvals_required")
 
     @approvals_required.setter
-    def approvals_required(self, value: _builtins.int):
+    def approvals_required(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "approvals_required", value)
 
     @_builtins.property
     @pulumi.getter(name="eligibleApproverIds")
-    def eligible_approver_ids(self) -> Sequence[_builtins.int]:
+    def eligible_approver_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
         List of all approver IDs that are eligible to approve this rule.
         """
         return pulumi.get(self, "eligible_approver_ids")
 
     @eligible_approver_ids.setter
-    def eligible_approver_ids(self, value: Sequence[_builtins.int]):
+    def eligible_approver_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         pulumi.set(self, "eligible_approver_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="groupIds")
-    def group_ids(self) -> Sequence[_builtins.int]:
+    def group_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
         List of group IDs that are eligible to approve this rule.
         """
         return pulumi.get(self, "group_ids")
 
     @group_ids.setter
-    def group_ids(self, value: Sequence[_builtins.int]):
+    def group_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         pulumi.set(self, "group_ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of the approval rule.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the approval rule.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="protectedBranchIds")
-    def protected_branch_ids(self) -> Sequence[_builtins.int]:
+    def protected_branch_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
         List of protected branch IDs that this rule applies to.
         """
         return pulumi.get(self, "protected_branch_ids")
 
     @protected_branch_ids.setter
-    def protected_branch_ids(self, value: Sequence[_builtins.int]):
+    def protected_branch_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         pulumi.set(self, "protected_branch_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="reportType")
-    def report_type(self) -> _builtins.str:
+    def report_type(self) -> pulumi.Input[_builtins.str]:
         """
         The report type. Required when the rule type is `report_approver`. The supported report types are `license_scanning` and `code_coverage`.
         """
         return pulumi.get(self, "report_type")
 
     @report_type.setter
-    def report_type(self, value: _builtins.str):
+    def report_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "report_type", value)
 
     @_builtins.property
     @pulumi.getter(name="ruleType")
-    def rule_type(self) -> _builtins.str:
+    def rule_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the approval rule. Can be `any_approver`, `regular` or `report_approver`.
         """
         return pulumi.get(self, "rule_type")
 
     @rule_type.setter
-    def rule_type(self, value: _builtins.str):
+    def rule_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "rule_type", value)
 
     @_builtins.property
     @pulumi.getter(name="userIds")
-    def user_ids(self) -> Sequence[_builtins.int]:
+    def user_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
         List of user IDs that are eligible to approve this rule.
         """
         return pulumi.get(self, "user_ids")
 
     @user_ids.setter
-    def user_ids(self, value: Sequence[_builtins.int]):
+    def user_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         pulumi.set(self, "user_ids", value)
 
 
 class GetReleaseAssetsArgsDict(TypedDict):
-    count: _builtins.int
+    count: pulumi.Input[_builtins.int]
     """
     The number of assets for a release
     """
-    links: NotRequired[Sequence['GetReleaseAssetsLinkArgsDict']]
+    links: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsLinkArgsDict']]]]]
     """
     The links for a release
     """
-    sources: NotRequired[Sequence['GetReleaseAssetsSourceArgsDict']]
+    sources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsSourceArgsDict']]]]]
     """
     The sources for a release
     """
@@ -6229,13 +6229,13 @@ class GetReleaseAssetsArgsDict(TypedDict):
 @pulumi.input_type
 class GetReleaseAssetsArgs:
     def __init__(__self__, *,
-                 count: _builtins.int,
-                 links: Optional[Sequence['GetReleaseAssetsLinkArgs']] = None,
-                 sources: Optional[Sequence['GetReleaseAssetsSourceArgs']] = None):
+                 count: pulumi.Input[_builtins.int],
+                 links: pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsLinkArgs']]]] = None,
+                 sources: pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsSourceArgs']]]] = None):
         """
-        :param _builtins.int count: The number of assets for a release
-        :param Sequence['GetReleaseAssetsLinkArgs'] links: The links for a release
-        :param Sequence['GetReleaseAssetsSourceArgs'] sources: The sources for a release
+        :param pulumi.Input[_builtins.int] count: The number of assets for a release
+        :param pulumi.Input[Sequence[pulumi.Input['GetReleaseAssetsLinkArgs']]] links: The links for a release
+        :param pulumi.Input[Sequence[pulumi.Input['GetReleaseAssetsSourceArgs']]] sources: The sources for a release
         """
         pulumi.set(__self__, "count", count)
         if links is not None:
@@ -6245,55 +6245,55 @@ class GetReleaseAssetsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def count(self) -> _builtins.int:
+    def count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of assets for a release
         """
         return pulumi.get(self, "count")
 
     @count.setter
-    def count(self, value: _builtins.int):
+    def count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "count", value)
 
     @_builtins.property
     @pulumi.getter
-    def links(self) -> Optional[Sequence['GetReleaseAssetsLinkArgs']]:
+    def links(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsLinkArgs']]]]:
         """
         The links for a release
         """
         return pulumi.get(self, "links")
 
     @links.setter
-    def links(self, value: Optional[Sequence['GetReleaseAssetsLinkArgs']]):
+    def links(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsLinkArgs']]]]):
         pulumi.set(self, "links", value)
 
     @_builtins.property
     @pulumi.getter
-    def sources(self) -> Optional[Sequence['GetReleaseAssetsSourceArgs']]:
+    def sources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsSourceArgs']]]]:
         """
         The sources for a release
         """
         return pulumi.get(self, "sources")
 
     @sources.setter
-    def sources(self, value: Optional[Sequence['GetReleaseAssetsSourceArgs']]):
+    def sources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetReleaseAssetsSourceArgs']]]]):
         pulumi.set(self, "sources", value)
 
 
 class GetReleaseAssetsLinkArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of the link
     """
-    link_type: _builtins.str
+    link_type: pulumi.Input[_builtins.str]
     """
     The type of the link
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the link
     """
-    url: _builtins.str
+    url: pulumi.Input[_builtins.str]
     """
     The URL of the link
     """
@@ -6301,15 +6301,15 @@ class GetReleaseAssetsLinkArgsDict(TypedDict):
 @pulumi.input_type
 class GetReleaseAssetsLinkArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 link_type: _builtins.str,
-                 name: _builtins.str,
-                 url: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 link_type: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of the link
-        :param _builtins.str link_type: The type of the link
-        :param _builtins.str name: The name of the link
-        :param _builtins.str url: The URL of the link
+        :param pulumi.Input[_builtins.int] id: The ID of the link
+        :param pulumi.Input[_builtins.str] link_type: The type of the link
+        :param pulumi.Input[_builtins.str] name: The name of the link
+        :param pulumi.Input[_builtins.str] url: The URL of the link
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "link_type", link_type)
@@ -6318,59 +6318,59 @@ class GetReleaseAssetsLinkArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of the link
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="linkType")
-    def link_type(self) -> _builtins.str:
+    def link_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the link
         """
         return pulumi.get(self, "link_type")
 
     @link_type.setter
-    def link_type(self, value: _builtins.str):
+    def link_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "link_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the link
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         """
         The URL of the link
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
 
 class GetReleaseAssetsSourceArgsDict(TypedDict):
-    format: _builtins.str
+    format: pulumi.Input[_builtins.str]
     """
     The format of the source
     """
-    url: _builtins.str
+    url: pulumi.Input[_builtins.str]
     """
     The URL of the source
     """
@@ -6378,66 +6378,66 @@ class GetReleaseAssetsSourceArgsDict(TypedDict):
 @pulumi.input_type
 class GetReleaseAssetsSourceArgs:
     def __init__(__self__, *,
-                 format: _builtins.str,
-                 url: _builtins.str):
+                 format: pulumi.Input[_builtins.str],
+                 url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str format: The format of the source
-        :param _builtins.str url: The URL of the source
+        :param pulumi.Input[_builtins.str] format: The format of the source
+        :param pulumi.Input[_builtins.str] url: The URL of the source
         """
         pulumi.set(__self__, "format", format)
         pulumi.set(__self__, "url", url)
 
     @_builtins.property
     @pulumi.getter
-    def format(self) -> _builtins.str:
+    def format(self) -> pulumi.Input[_builtins.str]:
         """
         The format of the source
         """
         return pulumi.get(self, "format")
 
     @format.setter
-    def format(self, value: _builtins.str):
+    def format(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "format", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         """
         The URL of the source
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicyArgsDict(TypedDict):
-    actions: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyActionArgsDict']
+    actions: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyActionArgsDict']]]
     """
     Actions to execute when rules match. At least one action is required.
     """
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Whether the policy is enabled.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the scan execution policy.
     """
-    rules: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgsDict']
+    rules: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgsDict']]]
     """
     Rules that trigger the policy. At least one rule is required.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the scan execution policy.
     """
-    policy_scope: NotRequired['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgsDict']
+    policy_scope: NotRequired[pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgsDict']]]
     """
     Scope configuration to limit which projects the policy applies to.
     """
-    skip_ci: NotRequired['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgsDict']
+    skip_ci: NotRequired[pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgsDict']]]
     """
     Control whether users can use the skip-ci directive.
     """
@@ -6445,21 +6445,21 @@ class GetSecurityPolicyDocumentScanExecutionPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicyArgs:
     def __init__(__self__, *,
-                 actions: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs'],
-                 enabled: _builtins.bool,
-                 name: _builtins.str,
-                 rules: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs'],
-                 description: Optional[_builtins.str] = None,
-                 policy_scope: Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs'] = None,
-                 skip_ci: Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs'] = None):
+                 actions: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']]],
+                 enabled: pulumi.Input[_builtins.bool],
+                 name: pulumi.Input[_builtins.str],
+                 rules: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']]],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_scope: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs']] = None,
+                 skip_ci: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs']] = None):
         """
-        :param Sequence['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs'] actions: Actions to execute when rules match. At least one action is required.
-        :param _builtins.bool enabled: Whether the policy is enabled.
-        :param _builtins.str name: Name of the scan execution policy.
-        :param Sequence['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs'] rules: Rules that trigger the policy. At least one rule is required.
-        :param _builtins.str description: Description of the scan execution policy.
-        :param 'GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs' policy_scope: Scope configuration to limit which projects the policy applies to.
-        :param 'GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs' skip_ci: Control whether users can use the skip-ci directive.
+        :param pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']]] actions: Actions to execute when rules match. At least one action is required.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the policy is enabled.
+        :param pulumi.Input[_builtins.str] name: Name of the scan execution policy.
+        :param pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']]] rules: Rules that trigger the policy. At least one rule is required.
+        :param pulumi.Input[_builtins.str] description: Description of the scan execution policy.
+        :param pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs'] policy_scope: Scope configuration to limit which projects the policy applies to.
+        :param pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs'] skip_ci: Control whether users can use the skip-ci directive.
         """
         pulumi.set(__self__, "actions", actions)
         pulumi.set(__self__, "enabled", enabled)
@@ -6474,111 +6474,111 @@ class GetSecurityPolicyDocumentScanExecutionPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Sequence['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']:
+    def actions(self) -> pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']]]:
         """
         Actions to execute when rules match. At least one action is required.
         """
         return pulumi.get(self, "actions")
 
     @actions.setter
-    def actions(self, value: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']):
+    def actions(self, value: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyActionArgs']]]):
         pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the policy is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the scan execution policy.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> Sequence['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']:
+    def rules(self) -> pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']]]:
         """
         Rules that trigger the policy. At least one rule is required.
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: Sequence['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']):
+    def rules(self, value: pulumi.Input[Sequence[pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs']]]):
         pulumi.set(self, "rules", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the scan execution policy.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="policyScope")
-    def policy_scope(self) -> Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs']:
+    def policy_scope(self) -> pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs']]:
         """
         Scope configuration to limit which projects the policy applies to.
         """
         return pulumi.get(self, "policy_scope")
 
     @policy_scope.setter
-    def policy_scope(self, value: Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs']):
+    def policy_scope(self, value: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs']]):
         pulumi.set(self, "policy_scope", value)
 
     @_builtins.property
     @pulumi.getter(name="skipCi")
-    def skip_ci(self) -> Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs']:
+    def skip_ci(self) -> pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs']]:
         """
         Control whether users can use the skip-ci directive.
         """
         return pulumi.get(self, "skip_ci")
 
     @skip_ci.setter
-    def skip_ci(self, value: Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs']):
+    def skip_ci(self, value: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs']]):
         pulumi.set(self, "skip_ci", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicyActionArgsDict(TypedDict):
-    scan: _builtins.str
+    scan: pulumi.Input[_builtins.str]
     """
     Type of scan to run. Valid values: `sast`, `secret_detection`, `container_scanning`, `dependency_scanning`, `dast`, `sast_iac`, `cluster_image_scanning`, `api_fuzzing`, `coverage_fuzzing`.
     """
-    scanner_profile: NotRequired[_builtins.str]
+    scanner_profile: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Scanner profile to use for DAST scans.
     """
-    site_profile: NotRequired[_builtins.str]
+    site_profile: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Site profile to use for DAST scans.
     """
-    tags_to_excludes: NotRequired[Sequence[_builtins.str]]
+    tags_to_excludes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Tags to exclude from the scan.
     """
-    template: NotRequired[_builtins.str]
+    template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The template to use for the scan. Valid values: `default`, `latest`.
     """
-    variables: NotRequired[Mapping[str, _builtins.str]]
+    variables: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Environment variables to pass to the scan job.
     """
@@ -6586,19 +6586,19 @@ class GetSecurityPolicyDocumentScanExecutionPolicyActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicyActionArgs:
     def __init__(__self__, *,
-                 scan: _builtins.str,
-                 scanner_profile: Optional[_builtins.str] = None,
-                 site_profile: Optional[_builtins.str] = None,
-                 tags_to_excludes: Optional[Sequence[_builtins.str]] = None,
-                 template: Optional[_builtins.str] = None,
-                 variables: Optional[Mapping[str, _builtins.str]] = None):
+                 scan: pulumi.Input[_builtins.str],
+                 scanner_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags_to_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 template: pulumi.Input[Optional[_builtins.str]] = None,
+                 variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str scan: Type of scan to run. Valid values: `sast`, `secret_detection`, `container_scanning`, `dependency_scanning`, `dast`, `sast_iac`, `cluster_image_scanning`, `api_fuzzing`, `coverage_fuzzing`.
-        :param _builtins.str scanner_profile: Scanner profile to use for DAST scans.
-        :param _builtins.str site_profile: Site profile to use for DAST scans.
-        :param Sequence[_builtins.str] tags_to_excludes: Tags to exclude from the scan.
-        :param _builtins.str template: The template to use for the scan. Valid values: `default`, `latest`.
-        :param Mapping[str, _builtins.str] variables: Environment variables to pass to the scan job.
+        :param pulumi.Input[_builtins.str] scan: Type of scan to run. Valid values: `sast`, `secret_detection`, `container_scanning`, `dependency_scanning`, `dast`, `sast_iac`, `cluster_image_scanning`, `api_fuzzing`, `coverage_fuzzing`.
+        :param pulumi.Input[_builtins.str] scanner_profile: Scanner profile to use for DAST scans.
+        :param pulumi.Input[_builtins.str] site_profile: Site profile to use for DAST scans.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags_to_excludes: Tags to exclude from the scan.
+        :param pulumi.Input[_builtins.str] template: The template to use for the scan. Valid values: `default`, `latest`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variables: Environment variables to pass to the scan job.
         """
         pulumi.set(__self__, "scan", scan)
         if scanner_profile is not None:
@@ -6614,83 +6614,83 @@ class GetSecurityPolicyDocumentScanExecutionPolicyActionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def scan(self) -> _builtins.str:
+    def scan(self) -> pulumi.Input[_builtins.str]:
         """
         Type of scan to run. Valid values: `sast`, `secret_detection`, `container_scanning`, `dependency_scanning`, `dast`, `sast_iac`, `cluster_image_scanning`, `api_fuzzing`, `coverage_fuzzing`.
         """
         return pulumi.get(self, "scan")
 
     @scan.setter
-    def scan(self, value: _builtins.str):
+    def scan(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scan", value)
 
     @_builtins.property
     @pulumi.getter(name="scannerProfile")
-    def scanner_profile(self) -> Optional[_builtins.str]:
+    def scanner_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Scanner profile to use for DAST scans.
         """
         return pulumi.get(self, "scanner_profile")
 
     @scanner_profile.setter
-    def scanner_profile(self, value: Optional[_builtins.str]):
+    def scanner_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scanner_profile", value)
 
     @_builtins.property
     @pulumi.getter(name="siteProfile")
-    def site_profile(self) -> Optional[_builtins.str]:
+    def site_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Site profile to use for DAST scans.
         """
         return pulumi.get(self, "site_profile")
 
     @site_profile.setter
-    def site_profile(self, value: Optional[_builtins.str]):
+    def site_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "site_profile", value)
 
     @_builtins.property
     @pulumi.getter(name="tagsToExcludes")
-    def tags_to_excludes(self) -> Optional[Sequence[_builtins.str]]:
+    def tags_to_excludes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Tags to exclude from the scan.
         """
         return pulumi.get(self, "tags_to_excludes")
 
     @tags_to_excludes.setter
-    def tags_to_excludes(self, value: Optional[Sequence[_builtins.str]]):
+    def tags_to_excludes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags_to_excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def template(self) -> Optional[_builtins.str]:
+    def template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The template to use for the scan. Valid values: `default`, `latest`.
         """
         return pulumi.get(self, "template")
 
     @template.setter
-    def template(self, value: Optional[_builtins.str]):
+    def template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "template", value)
 
     @_builtins.property
     @pulumi.getter
-    def variables(self) -> Optional[Mapping[str, _builtins.str]]:
+    def variables(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Environment variables to pass to the scan job.
         """
         return pulumi.get(self, "variables")
 
     @variables.setter
-    def variables(self, value: Optional[Mapping[str, _builtins.str]]):
+    def variables(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "variables", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgsDict(TypedDict):
-    compliance_frameworks: NotRequired[Sequence[_builtins.str]]
+    compliance_frameworks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Compliance framework names to scope the policy to.
     """
-    projects: NotRequired['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgsDict']
+    projects: NotRequired[pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgsDict']]]
     """
     Project scope configuration.
     """
@@ -6698,11 +6698,11 @@ class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgsDict(TypedDict)
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs:
     def __init__(__self__, *,
-                 compliance_frameworks: Optional[Sequence[_builtins.str]] = None,
-                 projects: Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs'] = None):
+                 compliance_frameworks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 projects: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs']] = None):
         """
-        :param Sequence[_builtins.str] compliance_frameworks: Compliance framework names to scope the policy to.
-        :param 'GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs' projects: Project scope configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] compliance_frameworks: Compliance framework names to scope the policy to.
+        :param pulumi.Input['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs'] projects: Project scope configuration.
         """
         if compliance_frameworks is not None:
             pulumi.set(__self__, "compliance_frameworks", compliance_frameworks)
@@ -6711,35 +6711,35 @@ class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeArgs:
 
     @_builtins.property
     @pulumi.getter(name="complianceFrameworks")
-    def compliance_frameworks(self) -> Optional[Sequence[_builtins.str]]:
+    def compliance_frameworks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Compliance framework names to scope the policy to.
         """
         return pulumi.get(self, "compliance_frameworks")
 
     @compliance_frameworks.setter
-    def compliance_frameworks(self, value: Optional[Sequence[_builtins.str]]):
+    def compliance_frameworks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "compliance_frameworks", value)
 
     @_builtins.property
     @pulumi.getter
-    def projects(self) -> Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs']:
+    def projects(self) -> pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs']]:
         """
         Project scope configuration.
         """
         return pulumi.get(self, "projects")
 
     @projects.setter
-    def projects(self, value: Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs']):
+    def projects(self, value: pulumi.Input[Optional['GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs']]):
         pulumi.set(self, "projects", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgsDict(TypedDict):
-    excludings: NotRequired[Sequence[_builtins.int]]
+    excludings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     List of project IDs to exclude from this policy.
     """
-    includings: NotRequired[Sequence[_builtins.int]]
+    includings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     List of project IDs to explicitly include in this policy.
     """
@@ -6747,11 +6747,11 @@ class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgsDict(Ty
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs:
     def __init__(__self__, *,
-                 excludings: Optional[Sequence[_builtins.int]] = None,
-                 includings: Optional[Sequence[_builtins.int]] = None):
+                 excludings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 includings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None):
         """
-        :param Sequence[_builtins.int] excludings: List of project IDs to exclude from this policy.
-        :param Sequence[_builtins.int] includings: List of project IDs to explicitly include in this policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] excludings: List of project IDs to exclude from this policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] includings: List of project IDs to explicitly include in this policy.
         """
         if excludings is not None:
             pulumi.set(__self__, "excludings", excludings)
@@ -6760,51 +6760,51 @@ class GetSecurityPolicyDocumentScanExecutionPolicyPolicyScopeProjectsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def excludings(self) -> Optional[Sequence[_builtins.int]]:
+    def excludings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         List of project IDs to exclude from this policy.
         """
         return pulumi.get(self, "excludings")
 
     @excludings.setter
-    def excludings(self, value: Optional[Sequence[_builtins.int]]):
+    def excludings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "excludings", value)
 
     @_builtins.property
     @pulumi.getter
-    def includings(self) -> Optional[Sequence[_builtins.int]]:
+    def includings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         List of project IDs to explicitly include in this policy.
         """
         return pulumi.get(self, "includings")
 
     @includings.setter
-    def includings(self, value: Optional[Sequence[_builtins.int]]):
+    def includings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "includings", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicyRuleArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of rule. Valid values: `pipeline`, `schedule`, `agent`.
     """
-    agents: NotRequired[Mapping[str, _builtins.str]]
+    agents: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Kubernetes agents configuration for agent-based policies.
     """
-    branch_exceptions: NotRequired[Sequence[_builtins.str]]
+    branch_exceptions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Branches to exclude from the policy.
     """
-    branch_type: NotRequired[_builtins.str]
+    branch_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of branches to match. Valid values: `all`, `protected`, `default`.
     """
-    branches: NotRequired[Sequence[_builtins.str]]
+    branches: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Branch names or patterns to match.
     """
-    cadence: NotRequired[_builtins.str]
+    cadence: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cron expression for schedule type rules (e.g., `*/15 * * * *` for every 15 minutes).
     """
@@ -6812,19 +6812,19 @@ class GetSecurityPolicyDocumentScanExecutionPolicyRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 agents: Optional[Mapping[str, _builtins.str]] = None,
-                 branch_exceptions: Optional[Sequence[_builtins.str]] = None,
-                 branch_type: Optional[_builtins.str] = None,
-                 branches: Optional[Sequence[_builtins.str]] = None,
-                 cadence: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 agents: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 branch_exceptions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 branch_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 branches: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 cadence: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Type of rule. Valid values: `pipeline`, `schedule`, `agent`.
-        :param Mapping[str, _builtins.str] agents: Kubernetes agents configuration for agent-based policies.
-        :param Sequence[_builtins.str] branch_exceptions: Branches to exclude from the policy.
-        :param _builtins.str branch_type: Type of branches to match. Valid values: `all`, `protected`, `default`.
-        :param Sequence[_builtins.str] branches: Branch names or patterns to match.
-        :param _builtins.str cadence: Cron expression for schedule type rules (e.g., `*/15 * * * *` for every 15 minutes).
+        :param pulumi.Input[_builtins.str] type: Type of rule. Valid values: `pipeline`, `schedule`, `agent`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] agents: Kubernetes agents configuration for agent-based policies.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] branch_exceptions: Branches to exclude from the policy.
+        :param pulumi.Input[_builtins.str] branch_type: Type of branches to match. Valid values: `all`, `protected`, `default`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] branches: Branch names or patterns to match.
+        :param pulumi.Input[_builtins.str] cadence: Cron expression for schedule type rules (e.g., `*/15 * * * *` for every 15 minutes).
         """
         pulumi.set(__self__, "type", type)
         if agents is not None:
@@ -6840,79 +6840,79 @@ class GetSecurityPolicyDocumentScanExecutionPolicyRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of rule. Valid values: `pipeline`, `schedule`, `agent`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def agents(self) -> Optional[Mapping[str, _builtins.str]]:
+    def agents(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Kubernetes agents configuration for agent-based policies.
         """
         return pulumi.get(self, "agents")
 
     @agents.setter
-    def agents(self, value: Optional[Mapping[str, _builtins.str]]):
+    def agents(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "agents", value)
 
     @_builtins.property
     @pulumi.getter(name="branchExceptions")
-    def branch_exceptions(self) -> Optional[Sequence[_builtins.str]]:
+    def branch_exceptions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Branches to exclude from the policy.
         """
         return pulumi.get(self, "branch_exceptions")
 
     @branch_exceptions.setter
-    def branch_exceptions(self, value: Optional[Sequence[_builtins.str]]):
+    def branch_exceptions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "branch_exceptions", value)
 
     @_builtins.property
     @pulumi.getter(name="branchType")
-    def branch_type(self) -> Optional[_builtins.str]:
+    def branch_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of branches to match. Valid values: `all`, `protected`, `default`.
         """
         return pulumi.get(self, "branch_type")
 
     @branch_type.setter
-    def branch_type(self, value: Optional[_builtins.str]):
+    def branch_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def branches(self) -> Optional[Sequence[_builtins.str]]:
+    def branches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Branch names or patterns to match.
         """
         return pulumi.get(self, "branches")
 
     @branches.setter
-    def branches(self, value: Optional[Sequence[_builtins.str]]):
+    def branches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "branches", value)
 
     @_builtins.property
     @pulumi.getter
-    def cadence(self) -> Optional[_builtins.str]:
+    def cadence(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cron expression for schedule type rules (e.g., `*/15 * * * *` for every 15 minutes).
         """
         return pulumi.get(self, "cadence")
 
     @cadence.setter
-    def cadence(self, value: Optional[_builtins.str]):
+    def cadence(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cadence", value)
 
 
 class GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgsDict(TypedDict):
-    allowed: _builtins.bool
+    allowed: pulumi.Input[_builtins.bool]
     """
     Allow (true) or prevent (false) the use of skip-ci directive.
     """
@@ -6920,22 +6920,22 @@ class GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecurityPolicyDocumentScanExecutionPolicySkipCiArgs:
     def __init__(__self__, *,
-                 allowed: _builtins.bool):
+                 allowed: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.bool allowed: Allow (true) or prevent (false) the use of skip-ci directive.
+        :param pulumi.Input[_builtins.bool] allowed: Allow (true) or prevent (false) the use of skip-ci directive.
         """
         pulumi.set(__self__, "allowed", allowed)
 
     @_builtins.property
     @pulumi.getter
-    def allowed(self) -> _builtins.bool:
+    def allowed(self) -> pulumi.Input[_builtins.bool]:
         """
         Allow (true) or prevent (false) the use of skip-ci directive.
         """
         return pulumi.get(self, "allowed")
 
     @allowed.setter
-    def allowed(self, value: _builtins.bool):
+    def allowed(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "allowed", value)
 
 

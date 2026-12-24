@@ -136,7 +136,7 @@ def get_project_issue_label_events(issue_iid: Optional[_builtins.int] = None,
         pages_returned=pulumi.get(__ret__, 'pages_returned'),
         project=pulumi.get(__ret__, 'project'))
 def get_project_issue_label_events_output(issue_iid: pulumi.Input[Optional[_builtins.int]] = None,
-                                          pages_returned: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                          pages_returned: pulumi.Input[Optional[_builtins.int]] = None,
                                           project: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectIssueLabelEventsResult]:
     """

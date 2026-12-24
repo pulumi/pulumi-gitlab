@@ -2047,8 +2047,8 @@ def get_project(id: Optional[_builtins.str] = None,
         web_url=pulumi.get(__ret__, 'web_url'),
         wiki_access_level=pulumi.get(__ret__, 'wiki_access_level'),
         wiki_enabled=pulumi.get(__ret__, 'wiki_enabled'))
-def get_project_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       path_with_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_project_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                       path_with_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectResult]:
     """
     The `Project` data source allows details of a project to be retrieved by either its ID or its path with namespace.

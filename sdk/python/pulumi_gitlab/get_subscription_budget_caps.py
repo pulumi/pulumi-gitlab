@@ -163,7 +163,7 @@ def get_subscription_budget_caps(namespace_path: Optional[_builtins.str] = None,
         subscription_cap=pulumi.get(__ret__, 'subscription_cap'),
         subscription_cap_enabled=pulumi.get(__ret__, 'subscription_cap_enabled'),
         user_overrides=pulumi.get(__ret__, 'user_overrides'))
-def get_subscription_budget_caps_output(namespace_path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subscription_budget_caps_output(namespace_path: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscriptionBudgetCapsResult]:
     """
     The `get_subscription_budget_caps` data source retrieves the GitLab Credits budget caps of a subscription: the flat user cap, the subscription-level on-demand cap, and every per-user cap override.

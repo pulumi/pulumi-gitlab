@@ -153,9 +153,9 @@ def get_repository_tree(path: Optional[_builtins.str] = None,
         recursive=pulumi.get(__ret__, 'recursive'),
         ref=pulumi.get(__ret__, 'ref'),
         trees=pulumi.get(__ret__, 'trees'))
-def get_repository_tree_output(path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_tree_output(path: pulumi.Input[Optional[_builtins.str]] = None,
                                project: pulumi.Input[Optional[_builtins.str]] = None,
-                               recursive: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                               recursive: pulumi.Input[Optional[_builtins.bool]] = None,
                                ref: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryTreeResult]:
     """

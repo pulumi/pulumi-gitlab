@@ -141,10 +141,10 @@ def get_project_membership(inherited: Optional[_builtins.bool] = None,
         project=pulumi.get(__ret__, 'project'),
         query=pulumi.get(__ret__, 'query'),
         user_ids=pulumi.get(__ret__, 'user_ids'))
-def get_project_membership_output(inherited: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_project_membership_output(inherited: pulumi.Input[Optional[_builtins.bool]] = None,
                                   project: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  user_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.int]]]] = None,
+                                  query: pulumi.Input[Optional[_builtins.str]] = None,
+                                  user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectMembershipResult]:
     """
     The `ProjectMembership` data source allows you to list and filter all members of a project.
